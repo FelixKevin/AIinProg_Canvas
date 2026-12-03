@@ -57,12 +57,12 @@
   "module-6-oefeningen.md": {
     "page_id": 392228,
     "url": "oefeningen-module-6",
-    "hash": "c6273285ae38e3da39f6779bb94d4788fb92349d2f1c7f6d7c0f42ff80fa1469"
+    "hash": "90facf07cdebfeb3f2ec6e7a6561d4b0cd72215d075f8b873b3af48938bed297"
   },
   "module-6.md": {
     "page_id": 392227,
     "url": "module-6-tests-en-documentatie-met-ai",
-    "hash": "883562cd88fd2a6451859cfd42615522bf82f904723f6b9a075406370a4653d1"
+    "hash": "ac44ad0a51b5e2fd83dfc79cea884ef19ced7fbabc6cde6c73fabef290f7bc00"
   },
   "module-7-oefeningen.md": {
     "page_id": 392230,
@@ -149,6 +149,11 @@
       "hash": "ab1c517187411c83e7d3e5ee7a4207be2ad1f2bdf1d3a4df82c77e6f3bc31de4",
       "id": 4295904,
       "url": "https://canvas.ehb.be/courses/48518/files/4295904/preview"
+    },
+    "content/images/module-6/scorebord3.png": {
+      "hash": "821593f363956a8c132fa62a8453eea7156615ad1c926e27dbe910940e8a7d36",
+      "id": 4307369,
+      "url": "https://canvas.ehb.be/courses/48518/files/4307369/preview"
     }
   },
   "_quizzes": {
@@ -263,29 +268,29 @@
       "hash": "095d57f2e00a3eb2bea05d618ee390654f74b3f728e01f843398c5743071e8d3"
     },
     "module-6.md#test-jezelf-6-1-tests-laten-genereren": {
-      "id": "251817",
-      "url": "https://canvas.ehb.be/courses/48518/assignments/251817",
-      "hash": "91d87d0ed4ad52281c48b8d6a86190fa823c847daa17d4618696234b8e74ba3d"
+      "id": "253660",
+      "url": "https://canvas.ehb.be/courses/48518/assignments/253660",
+      "hash": "f9c4bb1f63d252ccda72d5c143b4759d500faeed1be9e02e866e29ba8526356c"
     },
     "module-6.md#test-jezelf-6-2-testdata-en-mock-data": {
-      "id": "251818",
-      "url": "https://canvas.ehb.be/courses/48518/assignments/251818",
-      "hash": "f66363f21f0d4b2402d7503a167181ca262ec490890aa85f5bdd7e3a396e0e4a"
+      "id": "253661",
+      "url": "https://canvas.ehb.be/courses/48518/assignments/253661",
+      "hash": "1c479b7404f39ef1a2eb7210888183989712de08e46a8e0679c298eb65939563"
     },
     "module-6.md#test-jezelf-6-3-goede-tests": {
-      "id": "251819",
-      "url": "https://canvas.ehb.be/courses/48518/assignments/251819",
-      "hash": "9c144b91657fd15df6d1c3304279a4ac185cd133766d6d814625af7e24809a19"
+      "id": "253662",
+      "url": "https://canvas.ehb.be/courses/48518/assignments/253662",
+      "hash": "863416df80b4e17e7594aa35c49ea3331b713d20475e7a1d1bc4f2df3c5c80d6"
     },
     "module-6.md#test-jezelf-6-4-documentatie-laten-genereren": {
-      "id": "251820",
-      "url": "https://canvas.ehb.be/courses/48518/assignments/251820",
-      "hash": "d9c775fd391dcb579527d53740487f136a9bc0c8231a925b4e43ef698646b03d"
+      "id": "253663",
+      "url": "https://canvas.ehb.be/courses/48518/assignments/253663",
+      "hash": "8676a406b928de20856e49097d4319b378b35c3d6671ec6e63a35650fafb3deb"
     },
     "module-6.md#test-jezelf-6-5-technische-communicatie": {
-      "id": "251821",
-      "url": "https://canvas.ehb.be/courses/48518/assignments/251821",
-      "hash": "3202f31735eaf6d07a6d52f1be6c6a2f372883b05cad062ee339e347d6718b20"
+      "id": "253664",
+      "url": "https://canvas.ehb.be/courses/48518/assignments/253664",
+      "hash": "2f9cb52d35dfb5712f8bacf335e0dea091f2f8acd4ff113ca33c91c719bfd359"
     },
     "module-7.md#test-jezelf-7-1-licenties-en-auteursrecht": {
       "id": "251822",
