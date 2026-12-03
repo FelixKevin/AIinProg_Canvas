@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Programming · Module 6 · Tests en documentatie met AI</title>
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+  /* Only for this deck */
+  /* Code is shown as typed: no ligatures, so >= stays two characters. */
+  pre, code, .mono, .prompt, .chip { font-variant-ligatures: none; }
+  pre.code-s { font-size: 27px; }
+  pre.code-xs { font-size: 24px; }
+  pre .hl { background: rgba(252, 211, 77, .16); border-radius: 6px; padding: 2px 4px; }
+  /* A failing test: red means wrong. */
+  pre.err { background: #140B0D; border-color: #4A2328; color: var(--red); }
+  img.shot { display: block; width: 100%; border-radius: 18px; border: 1px solid var(--line); }
+  /* A verdict in a table */
+  .verdict { display: inline-block; font-family: var(--mono); font-size: 26px; font-weight: 600; padding: 6px 16px; border-radius: 999px; white-space: nowrap; }
+  .verdict.good { color: var(--green); border: 1px solid rgba(134, 239, 172, .5); }
+  .verdict.warn { color: var(--amber); border: 1px solid rgba(252, 211, 77, .5); }
+  .verdict.bad { color: var(--red); border: 1px solid rgba(252, 165, 165, .5); }
+  table.t.tight td, table.t.tight th { padding: 14px 20px; font-size: 31px; }
+  table.t.tight td code { white-space: nowrap; }
+  .slide.exercise li code { white-space: nowrap; }
+  .slide.exercise ol.tight { font-size: 35px; }
+  .prompt.xs { font-size: 27px; line-height: 1.45; white-space: pre-wrap; padding: 20px 28px; }
+  .rules.compact { gap: 14px; }
+  .rules.compact > div { font-size: 36px; grid-template-columns: 66px 1fr; }
+  .rules.compact > div::before { font-size: 44px; }
+  .cards.tight .card { font-size: 30px; }
+  .src { font-size: 26px; color: var(--muted); margin-top: 26px; }
+  .note { font-size: 30px; color: var(--muted); margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- ===================== START ===================== -->
+
+<section class="slide title" data-section="">
+  <div class="kicker">Graduaat Programmeren · Erasmushogeschool Brussel</div>
+  <h1>AI in Programming</h1>
+  <div class="sub">Module 6 · Tests en documentatie met AI</div>
+  <div class="meta">Dimatri Godunov</div>
+</section>
+
+<section class="slide" data-section="Terugblik">
+  <div class="kicker">Terugblik · module 5</div>
+  <h2>Herhaling module 5: drie vragen</h2>
+  <div class="qa">
+    <div><span class="q">Wat is een regression test?</span><span class="a step">Een test voor een fout die al eens opgelost is. Ze bewaakt dat de fout niet terugkomt.</span></div>
+    <div><span class="q">Alle tests slagen. Wat weet je?</span><span class="a step">Dat de code doet wat de tests controleren. Niet meer.</span></div>
+    <div><span class="q">Waar komt de verwachte waarde van een test vandaan?</span><span class="a step">Uit de regels in <code>README.md</code>, niet uit de code.</span></div>
+  </div>
+</section>
+
+<section class="slide statement" data-section="Start">
+  <div class="kicker">Het project van vandaag</div>
+  <div class="big">Scorebord versie 3: een agent schreef <em>19 tests</em>. Alle 39 tests slagen.</div>
+  <div class="after step">Vandaag controleer je of die tests de regels in <code>README.md</code> volgen.</div>
+</section>
+
+<section class="slide" data-section="Start">
+  <div class="kicker">Voor we beginnen</div>
+  <h2>Zet alles klaar</h2>
+  <div class="rules">
+    <div class="step"><span><strong>Open je agent harness.</strong> Controleer je permissions en je model.</span></div>
+    <div class="step"><span><strong>Pak de startbestanden</strong> van module 6 uit. Open de map <code>scorebord3-e1</code>.</span></div>
+    <div class="step"><span><strong>Open een terminal.</strong> Typ <code>node --version</code>.</span></div>
+    <div class="step"><span><strong>Open het invulbestand</strong> van module 6.</span></div>
+  </div>
+  <p class="mt muted step">Vandaag werk je in de terminal: <code>node test.js</code> en <code>node check.js</code>. De browser is niet nodig.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vandaag</div>
+  <h2>Drie blokken, twee pauzes</h2>
+  <div class="agenda">
+    <div class="card accent"><div class="time">Blok 1 · 60 min</div><h3>Tests uit de regels</h3>Tests laten genereren en testdata kiezen</div>
+    <div class="pause">pauze<br>15 min</div>
+    <div class="card"><div class="time">Blok 2 · 45 min</div><h3>Tests beoordelen</h3>Documentatie: opschrijven of aan een agent vragen</div>
+    <div class="pause">pauze<br>15 min</div>
+    <div class="card"><div class="time">Blok 3 · 45 min</div><h3>Een wijziging uitleggen</h3>Documentatie controleren, een wijziging uitleggen, inleveren</div>
+  </div>
+  <p class="mt muted">Eén project, de hele les: versie 3 van het scorebord. Elke oefening zegt hoeveel prompts je hoogstens stuurt.</p>
+</section>
+
+<!-- ===================== 6.1 ===================== -->
+
+<section class="slide section" data-section="6.1 Tests laten genereren">
+  <div class="num">6.1</div>
+  <h2>Tests laten genereren: uit de code of uit de regels</h2>
+  <div class="q">De 39 tests slagen. Controleer of ze uit de regels komen.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Versie 3 van het scorebord</div>
+  <h2>Nieuw in versie 3: medailles, 19 tests en documentatie</h2>
+  <div class="cols middle">
+    <div>
+      <p class="lead">Medailles voor de beste spelers, en een controle van de scores.</p>
+      <ul>
+        <li class="step"><code>stats.js</code>: <code>getMedal</code> en <code>isValidScore</code>.</li>
+        <li class="step"><code>test.js</code>: 19 nieuwe tests, van een agent.</li>
+        <li class="step"><code>DOCUMENTATIE.md</code>: ook van een agent.</li>
+      </ul>
+    </div>
+    <div><img class="shot" src="img/scorebord3.png" alt="Het scorebord met acht torens. In het paneel staat een lijn met medailles, en in de lijst van de spelers staat achter drie namen zilver en achter één naam brons"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">README.md en stats.js</div>
+  <h2><code>getMedal(35)</code>: vergelijk de regel met de code</h2>
+  <div class="cols">
+    <div>
+      <div class="pre-label">README.md</div>
+      <div class="callout">Medailles: goud <strong>vanaf 35</strong> punten, zilver vanaf 30 punten, brons vanaf 25 punten. Met minder dan 25 punten krijg je geen medaille.</div>
+      <p class="mt step">Lees de code. Wat denk jij?</p>
+    </div>
+    <div>
+      <div class="pre-label">stats.js</div>
+<pre class="code-s"><span class="k">export</span> <span class="k">function</span> <span class="f">getMedal</span>(total) {
+  <span class="k">if</span> (total <span class="hl">&gt;</span> <span class="n">35</span>) {
+    <span class="k">return</span> <span class="s">'goud'</span>;
+  }
+  <span class="k">if</span> (total &gt;= <span class="n">30</span>) {
+    <span class="k">return</span> <span class="s">'zilver'</span>;
+  }
+  <span class="k">if</span> (total &gt;= <span class="n">25</span>) {
+    <span class="k">return</span> <span class="s">'brons'</span>;
+  }
+  <span class="k">return</span> <span class="k">null</span>;
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · node test.js in scorebord3</div>
+  <h2>Alle 39 tests slagen, ook de test met de fout</h2>
+  <div class="cols middle">
+    <div>
+      <div class="pre-label">node test.js</div>
+<pre class="out code-s">OK    getTotal telt de twee rondes op
+...
+OK    getMedal: 36 is goud
+<span class="hl">OK    getMedal: 35 is zilver</span>
+OK    getMedal: 27 is brons
+...
+
+Alle tests zijn geslaagd.</pre>
+    </div>
+    <div>
+      <ul>
+        <li class="step">De regel zegt: 35 punten is <strong>goud</strong>.</li>
+        <li class="step">De code zegt zilver. De test ook.</li>
+        <li class="step">De test komt uit de code. Daarom slaagt ze, ook met de fout.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Code, test en regels over 35 punten</div>
+  <h2>Code en test zeggen zilver, de regels zeggen goud</h2>
+  <div class="cards c3">
+    <div class="card"><h3>De code</h3><code>total &gt; 35</code><br>35 punten is zilver.</div>
+    <div class="card"><h3>De test</h3><code>'getMedal: 35 is zilver'</code><br>Slaagt.</div>
+    <div class="card accent step"><h3>De regels</h3>Goud <strong>vanaf</strong> 35.<br>De regels beslissen.</div>
+  </div>
+  <p class="mt step">De agent las alleen de code, en schreef op wat de code doet. De prompt was: “Schrijf tests voor de nieuwe functions in stats.js.”</p>
+</section>
+
+<section class="slide statement">
+  <div class="big">Een test die uit de code komt, slaagt ook als de code <em>fout</em> is.</div>
+  <div class="after step">Haal de verwachte waarde uit de <span class="term">specificatie</span>: de beschrijving van wat de code moet doen.<br>Bij het scorebord zijn dat de regels in <code>README.md</code>.</div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · een nieuw gesprek in scorebord3</div>
+  <h2>Tests laten schrijven uit README.md</h2>
+  <div class="prompt small">Verander stats.js niet. Lees de regels in README.md. Schrijf tests voor getMedal in test.js, met de function check. Haal elke verwachte waarde uit README.md, niet uit de code. Test de grenzen van elke medaille. Zegt README.md niet wat het juiste resultaat is, schrijf dan geen test, maar stel me een vraag.</div>
+  <div class="cols middle mt">
+    <div class="chips">
+      <span class="chip on step">verander de code niet</span>
+      <span class="chip on step">hoe je project test</span>
+      <span class="chip on step">uit README.md</span>
+      <span class="chip on step">de grenzen</span>
+      <span class="chip on step">stel een vraag</span>
+    </div>
+<pre class="err code-s step">FOUT  getMedal: 35 is goud
+      verwacht: goud
+      gekregen: zilver</pre>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Nu staan er twee tests voor 35 in test.js</div>
+  <h2>Twee tests voor 35 spreken elkaar tegen: README.md beslist</h2>
+<pre class="code-s"><span class="f">check</span>(<span class="s">'getMedal: 35 is zilver'</span>, <span class="f">getMedal</span>(<span class="n">35</span>), <span class="s">'zilver'</span>);   <span class="c">// from the code</span>
+<span class="f">check</span>(<span class="s">'getMedal: 35 is goud'</span>, <span class="f">getMedal</span>(<span class="n">35</span>), <span class="s">'goud'</span>);       <span class="c">// from README.md</span></pre>
+  <div class="cards c2 mt">
+    <div class="card step"><h3>README.md beslist</h3>De test die de code volgde, haal je weg als je de fout oplost. Dat doe je in 6.5.</div>
+    <div class="card step"><h3>Een agent ziet het soms zelf</h3>Leest hij de code én <code>README.md</code>, dan kan hij zeggen dat ze verschillen. Reken er niet op: zeg het in je prompt.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bij het schrijven van tests vind je regels die ontbreken</div>
+  <h2>Een gelijk totaal: README.md zegt niet wie wint</h2>
+  <div class="chat">
+    <div class="line you"><span class="who">Jij</span><span>Schrijf tests voor <code>findWinner</code>, uit <code>README.md</code>.</span></div>
+    <div class="line model step"><span class="who">Model</span><span>Twee spelers hebben allebei 34 punten. <code>README.md</code> zegt niet wie dan wint. Wat is de regel?</span></div>
+  </div>
+  <ul class="mt">
+    <li class="step">De code kiest wie eerst in de lijst staat. Dat staat niet in de regels.</li>
+    <li class="step">Het model kan een antwoord voorstellen. Wat de organisator wil, kan het niet weten.</li>
+  </ul>
+  <div class="callout mt step">De organisator beslist. Jij zet de regel in <code>README.md</code>. Pas dan schrijf je de test.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Info · als een agent zelf een manier van testen kiest</div>
+  <h2>Een test framework doet hetzelfde als <code>check</code></h2>
+  <div class="cols middle">
+<pre class="code-s"><span class="k">import</span> test <span class="k">from</span> <span class="s">'node:test'</span>;
+<span class="k">import</span> assert <span class="k">from</span> <span class="s">'node:assert'</span>;
+
+<span class="f">test</span>(<span class="s">'getMedal: 35 is goud'</span>, <span class="k">function</span> () {
+  assert.<span class="f">strictEqual</span>(<span class="f">getMedal</span>(<span class="n">35</span>), <span class="s">'goud'</span>);
+});</pre>
+    <div>
+      <ul>
+        <li><span class="term">Test framework</span>: software die tests uitvoert. <code>node:test</code>, Jest, Vitest.</li>
+        <li class="step"><span class="term">Assertion</span> <span class="nl">(bewering)</span>: een controle in een test.</li>
+      </ul>
+      <div class="callout warn mt step">Vraag je alleen “schrijf tests”, dan kiest een agent soms zelf een framework. Zeg hoe je project test.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6.2 ===================== -->
+
+<section class="slide section" data-section="6.2 Testdata: grenswaarden en edge cases">
+  <div class="num">6.2</div>
+  <h2>Testdata: grenswaarden en edge cases</h2>
+  <div class="q">31, 32 en 33 vinden de fout niet. Een test op 35 wel.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Getallen met hetzelfde resultaat vormen een groep</div>
+  <h2>Test aan de grens van elke groep</h2>
+  <table class="t tight">
+    <thead><tr><th>Groep</th><th>Totalen</th><th>Verwacht</th><th>Test aan de grens</th></tr></thead>
+    <tbody>
+      <tr><td>geen medaille</td><td>0 tot en met 24</td><td><code>null</code></td><td class="step">24</td></tr>
+      <tr><td>brons</td><td>25 tot en met 29</td><td><code>'brons'</code></td><td class="step">25 en 29</td></tr>
+      <tr><td>zilver</td><td>30 tot en met 34</td><td><code>'zilver'</code></td><td class="step">30 en 34</td></tr>
+      <tr class="hl"><td>goud</td><td>35 tot en met 40</td><td><code>'goud'</code></td><td class="step">35</td></tr>
+    </tbody>
+  </table>
+  <div class="callout mt step"><span class="term">Grenswaarden</span> <span class="nl">(boundary values)</span>: de waarden waar een groep eindigt en de volgende begint.</div>
+</section>
+
+<section class="slide statement">
+  <div class="big">Acht tests aan de grenzen vinden de <em>fout</em>.</div>
+  <div class="after step">De twee kanten van elke grens, plus 0 en 40.<br>Lees of de grens meetelt: “vanaf 35” en “tot en met 20” tellen mee.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Input die afwijkt van wat je normaal verwacht</div>
+  <h2>Edge cases van het scorebord</h2>
+  <table class="t tight">
+    <thead><tr><th>Edge case</th><th>Voorbeeld</th><th>Waarom</th></tr></thead>
+    <tbody>
+      <tr><td>een lege lijst</td><td><code>getHighest([])</code></td><td>niets te berekenen: <code>null</code></td></tr>
+      <tr class="step"><td>één speler</td><td><code>findWinner</code> met één speler</td><td>de eerste is ook de laatste</td></tr>
+      <tr class="step"><td>een gelijke stand</td><td>twee keer 34 punten</td><td>de regels zeggen niet wie wint</td></tr>
+      <tr class="step"><td>een gemiste ronde</td><td><code>rounds: [12, 0]</code></td><td>0 is een geldige score</td></tr>
+    </tbody>
+  </table>
+  <p class="mt muted step">-1, 0, 20 en 21 zijn geen edge cases, maar grenswaarden van een geldige score.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Gegenereerde testdata bevat soms alleen gewone gevallen</div>
+  <h2>Testdata moet lijken op echte input</h2>
+  <div class="cols middle">
+    <div>
+      <div class="chips">
+        <span class="chip">Player 1</span><span class="chip">Player 2</span><span class="chip">John Smith</span>
+      </div>
+      <div class="chips mt step">
+        <span class="chip on">Ségolène Van den Broeck</span><span class="chip on">Jan-Willem</span><span class="chip on">rounds: [12, 0]</span>
+      </div>
+      <p class="mt step"><span class="term">Representatief</span>: het lijkt op wat er in het echt binnenkomt.</p>
+    </div>
+    <div class="prompt small step">Verander niets. Geef testdata voor isValidScore. Lees de regel voor een geldige score in README.md. Geef per groep één waarde, en aan elke grens de waarden aan de twee kanten. Geef bij elke input de verwachte waarde en de zin uit README.md waar ze vandaan komt.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Info · als je code data vraagt aan een server</div>
+  <h2>Mock data: nagemaakte antwoorden</h2>
+  <div class="cards c3">
+    <div class="card bad"><h3>De echte weerdienst</h3>Traag, valt uit, en geeft elke dag ander weer. Een test die faalt, zegt dan niets over je code.</div>
+    <div class="card good step"><h3>Mock data</h3>Antwoorden die je zelf in de test zet. Het resultaat hangt alleen af van je code.</div>
+    <div class="card step"><h3>Ook zeldzame antwoorden</h3>Een fout, een leeg antwoord, een temperatuur als tekst. Representatief?</div>
+  </div>
+  <p class="mt muted step">Het scorebord heeft geen server. Oefening X4 gaat over een weerbericht.</p>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · zonder AI</div>
+  <h2><span class="badge">E1</span>Tests voor isValidScore uit de regels</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord3-e1</code>. Typ <code>node test.js</code>.</li>
+        <li><code>README.md</code>: welke score mag?</li>
+        <li>De tabel: -1, 0, 12, 20 en 21. Welke zijn een grens?</li>
+        <li>Vijf tests in <code>test.js</code>. Typ <code>node test.js</code>.</li>
+        <li>Welke test van de agent zegt het omgekeerde?</li>
+        <li>Lees <code>isValidScore</code>. Nog niet oplossen.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="12">12:00</div><button class="no-print">Start de timer</button><div class="how">Geen AI. Je lost de fout op in M4.</div></div>
+  </div>
+</section>
+
+<section class="slide exercise" data-section="6.1 Tests laten genereren">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">M1</span>Een gelijk totaal: kies wie wint en test het</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord3-m1</code>. Lees de regel over de winnaar.</li>
+        <li>Prompt 1 uit de opgave. Stelt de agent een vraag? Noteer ze.</li>
+        <li>Per test: welke zin uit <code>README.md</code>?</li>
+        <li>Meet een gelijke stand: wie wint?</li>
+        <li>Beslis de regel. Zet hem in <code>README.md</code>.</li>
+        <li>Prompt 2: twee tests, in twee volgordes. Welke faalt?</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="15">15:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens twee prompts. <code>stats.js</code> blijft zoals het is.</div></div>
+  </div>
+</section>
+
+<section class="slide break" data-section="Pauze">
+  <div class="kicker">Tot zo</div>
+  <h2>Pauze</h2>
+  <div class="clock" data-min="15">15:00</div>
+  <button class="no-print">Start de timer</button>
+</section>
+
+<!-- ===================== 6.3 ===================== -->
+
+<section class="slide section" data-section="6.3 Tests beoordelen">
+  <div class="num">6.3</div>
+  <h2>Tests beoordelen en overbodige tests weghalen</h2>
+  <div class="q">De 19 tests van de agent: welke houd je, welke haal je weg?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Voor elke test apart</div>
+  <h2>Drie vragen bij elke test</h2>
+  <div class="rules">
+    <div><span><strong>Is ze valide?</strong> Ze controleert wat haar naam zegt, en faalt als de code fout is.</span></div>
+    <div class="step"><span><strong>Is ze betrouwbaar?</strong> Altijd hetzelfde resultaat, zolang de code niet verandert.</span></div>
+    <div class="step"><span><strong>Voegt ze iets toe?</strong> Ze controleert iets wat geen andere test controleert.</span></div>
+  </div>
+  <p class="mt muted step">En alle tests samen: zijn ze <strong>volledig</strong>? De groepen, de grenzen en de edge cases uit 6.2.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">test.js · tien tests van de agent</div>
+  <h2>Beoordeel tien tests van de agent</h2>
+<pre class="code-s"><span class="f">check</span>(<span class="s">'getMedal geeft een tekst'</span>, <span class="k">typeof</span> <span class="f">getMedal</span>(<span class="n">31</span>), <span class="s">'string'</span>);
+<span class="f">check</span>(<span class="s">'getMedal: 31 is zilver'</span>, <span class="f">getMedal</span>(<span class="n">31</span>), <span class="s">'zilver'</span>);
+<span class="f">check</span>(<span class="s">'getMedal: 32 is zilver'</span>, <span class="f">getMedal</span>(<span class="n">32</span>), <span class="s">'zilver'</span>);
+<span class="f">check</span>(<span class="s">'getMedal: 33 is zilver'</span>, <span class="f">getMedal</span>(<span class="n">33</span>), <span class="s">'zilver'</span>);
+<span class="f">check</span>(<span class="s">'getMedal: 36 is goud'</span>, <span class="f">getMedal</span>(<span class="n">36</span>), <span class="s">'goud'</span>);
+<span class="f">check</span>(<span class="s">'getMedal: 35 is zilver'</span>, <span class="f">getMedal</span>(<span class="n">35</span>), <span class="s">'zilver'</span>);
+<span class="f">check</span>(<span class="s">'getMedal: 27 is brons'</span>, <span class="f">getMedal</span>(<span class="n">27</span>), <span class="s">'brons'</span>);
+<span class="f">check</span>(<span class="s">'getMedal: 10 is geen medaille'</span>, <span class="f">getMedal</span>(<span class="n">10</span>), <span class="k">null</span>);
+<span class="f">check</span>(<span class="s">'getMedal geeft iets terug'</span>, <span class="f">getMedal</span>(<span class="n">40</span>) !== <span class="k">undefined</span>, <span class="k">true</span>);
+<span class="f">check</span>(<span class="s">'de winnaar van de quizavond is Noor'</span>, <span class="f">findWinner</span>(players).name, <span class="s">'Noor'</span>);</pre>
+  <p class="mt muted step">Neem een minuut. Welke haal jij weg?</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">De drie vragen, test per test</div>
+  <h2>Beoordeling van de tien tests</h2>
+  <table class="t tight">
+    <thead><tr><th>Test</th><th>Oordeel</th></tr></thead>
+    <tbody>
+      <tr><td><code>geeft een tekst</code>, <code>geeft iets terug</code></td><td><span class="verdict bad">te zwak</span> slaagt ook voor <code>'brons'</code></td></tr>
+      <tr class="step"><td>31, 32 en 33</td><td><span class="verdict warn">voegt niets toe</span> drie keer dezelfde groep</td></tr>
+      <tr class="step"><td>36, 27 en 10</td><td><span class="verdict warn">geen grens</span> 35, 25 en 24 zeggen meer</td></tr>
+      <tr class="step"><td><code>35 is zilver</code></td><td><span class="verdict bad">niet valide</span> volgt de code, niet de regels</td></tr>
+      <tr class="step"><td><code>de winnaar is Noor</code></td><td><span class="verdict bad">niet betrouwbaar</span> <code>data.js</code> verandert na elke quizavond</td></tr>
+    </tbody>
+  </table>
+  <p class="mt step">Naast de acht tests van de grenzen voegt geen van de negen tests van <code>getMedal</code> nog iets toe.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een test die faalt zonder fout, ga je negeren</div>
+  <h2>Flaky tests en tests die niet betrouwbaar zijn</h2>
+  <div class="cols middle">
+    <div class="callout"><span class="term">Flaky test</span>: slaagt soms en faalt soms, terwijl er niets veranderde: niet de code, niet de input. Door de tijd, een willekeurig getal, een server.</div>
+    <ul>
+      <li class="step">De test met <code>data.js</code> is niet flaky, maar ook niet betrouwbaar: ze faalt na de volgende quizavond.</li>
+      <li class="step">Faalt ze ooit door een echte fout? Dan negeer je ze ook.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een agent schrijft in korte tijd een hele reeks tests per function</div>
+  <h2>Test bloat: overbodige tests</h2>
+  <div class="cards c3">
+    <div class="card"><h3>Wat een andere test al controleert</h3><code>typeof getMedal(31)</code>. De test <code>31 is zilver</code> controleert dat al: <code>check</code> vergelijkt ook de soort.</div>
+    <div class="card step"><h3>Dezelfde groep</h3>31, 32 en 33 vinden samen niet meer dan 31 alleen.</div>
+    <div class="card step"><h3>De vorm, niet het resultaat</h3>Tests die de vorm controleren, zoals de plaats van een lijn in het paneel. Zie de volgende slides.</div>
+  </div>
+  <div class="callout mt step"><span class="term">Test bloat</span>: tests die niets toevoegen, maar wel gelezen, uitgevoerd en aangepast moeten worden.</div>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Een wijziging in panel.js</div>
+  <div class="big">De lijn met de medailles komt <em>bovenaan</em> in het paneel.</div>
+  <div class="after step">Je verplaatst één <code>lines.push</code> in <code>panel.js</code>. Wat gebeurt er met de tests?</div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · in een kopie: de lijn met de medailles bovenaan in panel.js</div>
+  <h2>Eén lijn verschoven: zeven tests falen, de cijfers zijn juist</h2>
+  <div class="cols middle">
+    <div>
+      <div class="pre-label">node test.js</div>
+<pre class="err code-xs">FOUT  paneel: het aantal geslaagde spelers
+      verwacht: Geslaagd: 2 van 3
+      gekregen: Medailles: 0 goud, 1 zilver, 0 brons
+...
+FOUT  paneel: de winnaar
+      verwacht: Winnaar: Lina (35)
+      gekregen: Laagste totaal: 13
+
+Aantal tests met FOUT: 7</pre>
+    </div>
+    <div>
+      <ul>
+        <li class="step"><code>node check.js</code>: het paneel toont dezelfde, juiste cijfers.</li>
+        <li class="step">In module 5 was dat geen probleem: de volgorde lag vast. De tests controleren de plaats van een lijn in het paneel, niet de inhoud.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · in dezelfde kopie: één test herschrijven</div>
+  <h2>Test de inhoud, niet de plaats van een lijn</h2>
+  <div class="vs">
+    <div class="side a"><h3>✕ De plaats</h3>
+<pre class="code-xs"><span class="f">check</span>(<span class="s">'paneel: de winnaar'</span>,
+  lines[<span class="n">6</span>], <span class="s">'Winnaar: Lina (35)'</span>);</pre>
+      <p class="mt">Faalt als een lijn verschuift.</p></div>
+    <div class="side b step"><h3>✓ De inhoud</h3>
+<pre class="code-xs"><span class="f">check</span>(<span class="s">'paneel: de winnaar'</span>,
+  lines.<span class="f">includes</span>(<span class="s">'Winnaar: Lina (35)'</span>), <span class="k">true</span>);</pre>
+      <p class="mt">Faalt als de winnaar of zijn totaal fout is.</p></div>
+  </div>
+  <p class="mt muted step"><code>lines.includes(x)</code> geeft <code>true</code> als de lijst de tekst <code>x</code> bevat. De regels zeggen niets over de volgorde.</p>
+</section>
+
+<section class="slide statement">
+  <div class="big">Een test die faalt terwijl het gedrag juist is, is een <em>brittle test</em>.</div>
+  <div class="after step"><span class="term">Brittle test</span> <span class="nl">(broze test)</span>. Met veel brittle tests kan je bijna niets veranderen zonder dat tests falen.<br>Dan durft niemand iets te veranderen, of past iemand de tests aan tot ze slagen.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een test van het gedrag controleert input en output, niet hoe de code werkt</div>
+  <h2>Tests van het gedrag maken een herschrijving veilig</h2>
+  <div class="cards c2">
+    <div class="card"><h3>Bun, 2026</h3>Van Zig naar Rust herschreven, grotendeels door agents. De tests zijn in TypeScript: ze controleerden de oude én de nieuwe versie.</div>
+    <div class="card step"><h3>TypeScript 7, juli 2026</h3>De compiler werd overgezet naar Go. Het team vergeleek met ongeveer 20 000 bestaande tests.</div>
+  </div>
+  <p class="src">Bronnen: bun.com/blog/bun-in-rust · devblogs.microsoft.com/typescript</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tests controleren een verwachting. Verandert de verwachting, dan pas je de tests aan.</div>
+  <h2>Als een regel verandert: eerst README.md, dan de tests, dan de code</h2>
+  <div class="cards c2">
+    <div class="card"><h3>Een regel verandert</h3>“Zilver vanaf 28.” De tests van de grenzen falen, en dat is juist. Eerst de regel, dan de tests, dan de code.</div>
+    <div class="card step"><h3>Een grote herschrijving</h3>Sorteer de tests die je erft. Een regel die blijft: houden. Een vorm die verandert: aanpassen, in een aparte stap.</div>
+  </div>
+  <div class="callout mt step">Tests bewijzen alleen wat ze testen. Houd de tests van regels die blijven.</div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · optioneel · een nieuw gesprek in scorebord3</div>
+  <h2>Laat een agent zoeken naar ontbrekende en dubbele tests</h2>
+  <div class="prompt small">Verander niets. Lees de regels in README.md en de tests van getMedal in test.js. Welke regels of grenzen testen deze tests niet? Welke tests controleren hetzelfde als een andere test? Welke test volgt de code en niet de regels?</div>
+  <div class="callout mt step">Je krijgt een lijst. Welke tests je toevoegt en welke je weghaalt, beslis jij, met de drie vragen.</div>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">M2</span>De tests van de agent beoordelen</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord3-m2</code>. Typ <code>node test.js</code>.</li>
+        <li>De tabel: vijf tests van <code>isValidScore</code> en <code>findInvalidScores</code>.</li>
+        <li>Welke twee volgen de code? Is de test met Noor betrouwbaar?</li>
+        <li>De prompt uit de opgave. Vergelijk met je tabel.</li>
+        <li>Zelf: hoogstens zes betere tests in de plaats.</li>
+        <li><code>node test.js</code>. Wat faalt, en waarom is dat goed?</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="14">14:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens één prompt. Je lost de code niet op.</div></div>
+  </div>
+</section>
+
+<!-- ===================== 6.4 ===================== -->
+
+<section class="slide section" data-section="6.4 Documentatie">
+  <div class="num">6.4</div>
+  <h2>Documentatie: wat je opschrijft en wat je aan een agent vraagt</h2>
+  <div class="q">Goede namen, uitleg van een agent, en wat je zelf opschrijft in README.md en AGENTS.md.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Duidelijke namen</div>
+  <h2>Namen die zeggen wat iets doet</h2>
+  <div class="vs">
+    <div class="side a"><h3>✕ Onduidelijke namen</h3>
+<pre class="code-s"><span class="k">function</span> <span class="f">f</span>(t) {
+  <span class="k">return</span> t &gt;= <span class="n">20</span>;
+}</pre></div>
+    <div class="side b step"><h3>✓ Duidelijke namen</h3>
+<pre class="code-s"><span class="k">function</span> <span class="f">hasPassed</span>(total) {
+  <span class="k">return</span> total &gt;= passMark;
+}</pre></div>
+  </div>
+  <ul class="mt">
+    <li class="step">Een agent leest de namen ook, als deel van zijn context. Bij <code>f</code> moet hij raden.</li>
+    <li class="step">Wat een naam niet kan zeggen: <strong>waarom</strong>. Daarvoor schrijf je een comment.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Documentatie: tekst over een project voor wie later komt, een mens of een agent</div>
+  <h2>Twee soorten uitleg</h2>
+  <div class="cols">
+    <div class="card"><h3>Wat de code doet: vraag het aan een agent</h3>Wat een function doet. Een agent leest de code van nu: zijn uitleg veroudert niet. Maar ze zegt wat de code doet, niet wat ze moet doen.</div>
+    <div class="card accent step"><h3>Wat niet in de code staat: schrijf het op</h3>Hoe je het start en test, de regels, de afspraken, en waarom iets beslist is. Dat staat niet in de code.</div>
+  </div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · een nieuw gesprek in scorebord3</div>
+  <h2>Een agent legt getMedal uit</h2>
+  <div class="prompt small">Verander niets. Leg in drie zinnen uit wat getMedal in stats.js doet, en wat ze teruggeeft.</div>
+  <ul class="mt">
+    <li class="step">Luister: hoe beschrijft hij de grens van goud?</li>
+    <li class="step">“Boven 35.” Ook een uitleg op vraag beschrijft de code, niet de regels.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Twee problemen met uitleg die in de code staat</div>
+  <h2>Gegenereerd commentaar bevat de fout, en commentaar veroudert</h2>
+  <div class="cols">
+    <div>
+      <div class="pre-label">Gegenereerd voor getMedal</div>
+<pre class="code-s"><span class="c">/**</span>
+<span class="c"> * Gives the medal for a total.</span>
+<span class="c"> * @param {number} total - The total</span>
+<span class="c"> * of a player, 0 to 40.</span>
+<span class="c"> * @returns {string|null} 'goud' for</span>
+<span class="c"> * a total <span class="hl">above 35</span>, 'zilver' from</span>
+<span class="c"> * 30, 'brons' from 25, otherwise null.</span>
+<span class="c"> */</span></pre>
+      <p class="mt small step">Uit de code, met de fout erin. Dit heet <span class="term">JSDoc</span>.</p>
+    </div>
+    <div class="step">
+      <div class="pre-label">Boven getHighest in stats.js</div>
+<pre class="code-s"><span class="c">// Finds the highest total.</span>
+<span class="c">// <span class="hl">Sorts the list first.</span></span></pre>
+      <p class="mt small">Sinds module 5 sorteert <code>getHighest</code> niets meer. De code veranderde, het commentaar niet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide statement">
+  <div class="big">Foute documentatie is erger dan <em>geen</em> documentatie.</div>
+  <div class="after step">Wie ze gelooft, leest de code niet meer.<br>Kies namen die zeggen wat iets is. Schrijf in de code alleen het <strong>waarom</strong>, en verander het mee met de code.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Wat een agent niet uit de code kan afleiden</div>
+  <h2>Wat je opschrijft, en in welk bestand</h2>
+  <table class="t tight">
+    <thead><tr><th>Wat</th><th>Waar</th><th>Uit het scorebord</th></tr></thead>
+    <tbody>
+      <tr><td>wat het is, hoe je het start en test</td><td><code>README.md</code></td><td><code>node test.js</code></td></tr>
+      <tr class="step"><td>de regels: de specificatie</td><td><code>README.md</code></td><td>goud vanaf 35 punten</td></tr>
+      <tr class="step"><td>de afspraken voor de code</td><td><code>AGENTS.md</code></td><td>geen three.js in <code>stats.js</code></td></tr>
+      <tr class="step"><td>een beslissing, en waarom</td><td>een decision record</td><td>een gemiste ronde telt als 0</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Ook: architecture decision record, of ADR</div>
+  <h2>Een <span class="term">decision record</span>: één beslissing</h2>
+  <div class="prompt small">Beslissing: een gemiste ronde telt als 0 punten.
+Waarom: de organisator wil dat elke speler in de rangschikking staat.
+Andere mogelijkheid: de speler telt niet mee voor het gemiddelde van die ronde.
+Wie en wanneer: de organisator, na de quizavond van november.</div>
+  <p class="mt step">In de code zie je alleen <code>0</code>. Zonder dit record vraagt een collega of een agent het opnieuw, of verandert hij het.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een agent harness zoals GitHub Copilot leest AGENTS.md bij elk gesprek</div>
+  <h2>AGENTS.md komt in elk gesprek in het context window</h2>
+  <ul>
+    <li>Daarom helpt het: met <code>README.md</code> erbij schreef de agent in 6.1 juiste tests.</li>
+    <li class="step">Maar elke zin in AGENTS.md komt in het context window, in elk gesprek.</li>
+    <li class="step">Wat de agent ook in de code kan lezen, kost context en veroudert.</li>
+  </ul>
+  <div class="callout mt step">Schrijf op wat de code niet zegt. Kort en juist. Hoe je dat doet in een groot project: module 8.</div>
+</section>
+
+<section class="slide break" data-section="Pauze">
+  <div class="kicker">Tot zo</div>
+  <h2>Pauze</h2>
+  <div class="clock" data-min="15">15:00</div>
+  <button class="no-print">Start de timer</button>
+</section>
+
+<section class="slide" data-section="6.4 Documentatie">
+  <div class="kicker">Een agent schrijft een goede eerste versie. Daarna controleer jij.</div>
+  <h2>Drie controles voor gegenereerde documentatie</h2>
+  <div class="cards c3">
+    <div class="card"><span class="icon">▶️</span><h3>Elk commando</h3>Voer het uit. Staat er <code>npm test</code>? Typ het.</div>
+    <div class="card step"><span class="icon">🔍</span><h3>Elke bewering</h3>Vergelijk met de code. Staat de grens echt op 35?</div>
+    <div class="card step"><span class="icon">❓</span><h3>Elke reden</h3>Waar komt ze vandaan? Staat ze nergens in het project, dan kan een model ze niet kennen.</div>
+  </div>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">M3</span>Documentatie: opvragen, controleren, kort opschrijven</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord3-m3</code> en <code>DOCUMENTATIE.md</code>. Noteer de laatste regel.</li>
+        <li>Zonder AI: drie beweringen. Werkt <code>npm test</code> niet? <code>npm.cmd test</code>.</li>
+        <li>Prompt 1: uitleg over <code>findInvalidScores</code>. Vergelijk met <code>DOCUMENTATIE.md</code>.</li>
+        <li>De reden bij <code>getMedal</code>: van wie komt ze?</li>
+        <li>Per deel: weg, fout of houden. Houden gaat naar <code>README.md</code>.</li>
+        <li>Prompt 2: vijf regels in <code>README.md</code>. Controleer ze.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="14">14:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens twee prompts. Elk commando, elke bewering, elke reden.</div></div>
+  </div>
+</section>
+
+<!-- ===================== 6.5 ===================== -->
+
+<section class="slide section" data-section="6.5 Een wijziging uitleggen">
+  <div class="num">6.5</div>
+  <h2>Een wijziging uitleggen</h2>
+  <div class="q">De fout in getMedal oplossen, en uitleggen aan drie lezers.</div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · stats.js, regel 105, in scorebord3</div>
+  <h2><code>&gt;</code> wordt <code>&gt;=</code>: nu faalt de test “35 is zilver”</h2>
+<pre class="code-s">  <span class="k">if</span> (total <span class="hl">&gt;=</span> <span class="n">35</span>) {</pre>
+  <div class="cols middle mt">
+    <div class="step">
+      <div class="pre-label">node test.js</div>
+<pre class="err code-s">FOUT  getMedal: 35 is zilver
+      verwacht: zilver
+      gekregen: goud</pre>
+    </div>
+    <ul>
+      <li class="step">Volgens <code>README.md</code> is goud juist.</li>
+      <li class="step">Je haalt die test weg. <code>35 is goud</code> slaagt nu.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Commit message: wat veranderde er, en waarom?</div>
+  <h2>Drie commit messages: alleen de derde zegt waarom</h2>
+  <div class="cols">
+    <div>
+      <div class="pre-label">zegt niets</div>
+<pre class="code-s">fix bug</pre>
+      <div class="pre-label step" style="margin-top: 30px">zegt wat, dat zie je ook in de code</div>
+<pre class="code-s step">Change > to >= in getMedal</pre>
+    </div>
+    <div class="step">
+      <div class="pre-label">zegt ook waarom</div>
+<pre class="code-xs">Fix gold medal for a total of exactly 35
+
+getMedal used > 35, so a player with 35
+points got silver. README.md says gold
+from 35 points. Added tests for the
+limits of every medal, and removed the
+test that expected silver for 35.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · een nieuw gesprek in scorebord3</div>
+  <h2>Een agent schrijft de commit message</h2>
+  <div class="prompt small">Verander niets. Ik veranderde in stats.js, in getMedal, total > 35 in total >= 35. In test.js voegde ik acht tests toe voor de grenzen van de medailles, en haalde ik de test "getMedal: 35 is zilver" weg. Schrijf een commit message.</div>
+  <div class="cards c2 mt">
+    <div class="card good step"><h3>Wat het model ziet</h3>Wat er veranderde. Dat beschrijft het goed.</div>
+    <div class="card step"><h3>Wat er misschien ontbreekt</h3>Waarom. Dat weet het alleen als het in de bestanden of in het gesprek staat. Voeg het toe.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Twee andere lezers</div>
+  <h2>Uitleg voor een reviewer en voor de organisator</h2>
+  <div class="cols">
+    <div>
+      <h3>Een <span class="term">pull request</span></h3>
+      <p class="small muted">Een voorstel om je wijziging samen te voegen, na een review.</p>
+      <ul>
+        <li>Wat verandert er, en waarom?</li>
+        <li>Hoe gecontroleerd?</li>
+        <li>Waar moet de reviewer op letten?</li>
+      </ul>
+    </div>
+    <div class="step">
+      <h3>De organisator</h3>
+      <div class="prompt small">Een speler met precies 35 punten krijgt nu goud, zoals in de regels. Eerst kreeg hij zilver. Op de laatste quizavond had niemand 35 punten, dus die uitslag verandert niet.</div>
+      <p class="mt small step">Klopt de laatste zin? Kijk in <code>data.js</code>: het hoogste totaal is 34.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide statement">
+  <div class="big">Pas je uitleg aan de <em>lezer</em> aan.</div>
+  <div class="after step">Een collega in Git: wat en waarom, kort, in het Engels. Een reviewer: wat, waarom, hoe gecontroleerd. De organisator: wat er voor hem verandert.<br>Laat een agent een eerste versie maken. Voeg toe wat alleen jij weet.</div>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">M4</span>Een fout oplossen en uitleggen</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord3-m4</code>. Twee tests erbij. Eén test faalt.</li>
+        <li>Zelf: <code>&lt;</code> wordt <code>&lt;=</code> in <code>isValidScore</code>.</li>
+        <li>Welke tests falen nu? Haal weg wat de regels niet volgt.</li>
+        <li><code>node check.js</code> en <code>data.js</code>: noteer wat er verandert.</li>
+        <li>Prompt 1: een commit message. Schrijf daarna je eigen.</li>
+        <li>Een bericht voor de organisator. Prompt 2: controle.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="15">15:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens twee prompts. De commit message in het Engels.</div></div>
+  </div>
+</section>
+
+<!-- ===================== AFSLUITING ===================== -->
+
+<section class="slide exercise" data-section="Afsluiting">
+  <div class="kicker">Jouw beurt · alleen</div>
+  <h2>Werk af en lever in</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol>
+        <li>Werk je invulbestand af: output, prompts en antwoorden.</li>
+        <li>Lever het in via de opdracht <strong>Oefeningen module 6</strong>.</li>
+        <li>Niet klaar? Werk thuis af. Alles staat in de opgave.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="3">03:00</div><button class="no-print">Start de timer</button><div class="how">Je levert alleen het invulbestand in.</div></div>
+  </div>
+</section>
+
+<section class="slide" data-section="Afsluiting">
+  <div class="kicker">Samenvatting</div>
+  <h2>Acht punten om te onthouden</h2>
+  <div class="rules" style="gap: 16px">
+    <div class="step"><span>De verwachte waarde komt uit de regels, niet uit de code.</span></div>
+    <div class="step"><span>Laat een agent vragen stellen over wat niet in de regels staat.</span></div>
+    <div class="step"><span>Eén test per groep, en de twee kanten van elke grens.</span></div>
+    <div class="step"><span>Valide, betrouwbaar, en voegt iets toe.</span></div>
+    <div class="step"><span>Test het gedrag, niet de plaats of de vorm.</span></div>
+    <div class="step"><span>Goede namen eerst. In commentaar staat het waarom.</span></div>
+    <div class="step"><span>Vraag een agent wat de code doet. Schrijf op wat er niet in staat.</span></div>
+    <div class="step"><span>Pas je uitleg aan de lezer aan, en voeg het waarom toe.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Voor de volgende les</div>
+  <h2>Na de les: oefeningen afwerken en Test jezelf</h2>
+  <div class="cards c3">
+    <div class="card accent"><span class="icon">✍️</span><h3>Oefeningen</h3>Nog niet klaar? Werk je invulbestand thuis af en lever het in via de opdracht <strong>Oefeningen module 6</strong>.</div>
+    <div class="card"><span class="icon">✅</span><h3>Test jezelf</h3>De quizzen 6.1 tot en met 6.5. Ze tellen niet mee.</div>
+    <div class="card"><span class="icon">🔎</span><h3>Extra oefeningen</h3>X3: een agent en tests die elkaar tegenspreken. X5: brittle tests herschrijven met <code>lines.includes</code>. X6: <code>stats.js</code> laten herschrijven en controleren met de tests.</div>
+  </div>
+  <p class="mt muted">Volgende les: <strong>module 7, Licenties, privacy en verantwoordelijkheid</strong>.</p>
+</section>
+
+<section class="slide title" data-section="">
+  <div class="kicker">AI in Programming · Module 6</div>
+  <h1>Vragen?</h1>
+  <div class="meta">dimatri.godunov@ehb.be</div>
+</section>
+
+</div></div>
+
+<script src="../shared/deck.js"></script>
+</body>
+</html>
