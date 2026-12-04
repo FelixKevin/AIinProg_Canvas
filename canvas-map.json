@@ -67,12 +67,12 @@
   "module-7-oefeningen.md": {
     "page_id": 392230,
     "url": "oefeningen-module-7",
-    "hash": "5ae1ad894f4461849c22847885e1752cff73f5f67f72b580ef203606be349bec"
+    "hash": "603e21560b07cd795ba148f2c2e357488812b3fcfda49acc98d0aafe9e552956"
   },
   "module-7.md": {
     "page_id": 392229,
     "url": "module-7-licenties-privacy-en-verantwoordelijkheid",
-    "hash": "8198f935be157b6241c2103747d75c861a02ec17db5a43904abbc26b382e3bf9"
+    "hash": "29c27a01b194f2f157344020b4afec84699067aba3f26bfa68bb814a222dbfbd"
   },
   "module-8-oefeningen.md": {
     "page_id": 392232,
@@ -154,6 +154,11 @@
       "hash": "821593f363956a8c132fa62a8453eea7156615ad1c926e27dbe910940e8a7d36",
       "id": 4307369,
       "url": "https://canvas.ehb.be/courses/48518/files/4307369/preview"
+    },
+    "content/images/module-7/scorebord4.png": {
+      "hash": "d8bddabe364f8b93d2a8454eb0437ea97f02da54e78fdb582f158d1f403750de",
+      "id": 4310258,
+      "url": "https://canvas.ehb.be/courses/48518/files/4310258/preview"
     }
   },
   "_quizzes": {
@@ -295,27 +300,22 @@
     "module-7.md#test-jezelf-7-1-licenties-en-auteursrecht": {
       "id": "251822",
       "url": "https://canvas.ehb.be/courses/48518/assignments/251822",
-      "hash": "af19f617d24778d7a11e92942a671817baaa6d71add30daef07980a13d08ee05"
+      "hash": "3dac700f942467dc5ccd82d8b43aae798202e68b49e1c96fae6fbb1de2e46994"
     },
     "module-7.md#test-jezelf-7-2-privacy-en-beveiliging": {
       "id": "251826",
       "url": "https://canvas.ehb.be/courses/48518/assignments/251826",
-      "hash": "f2e0f1fe88ea4966b94ddb34807104728cc316cd568cbdfe1751904dc6881803"
+      "hash": "5af85ad21c33aa368cc54a7f2ff90e0d45ecc743c49d702b2291ecaac88c0ec3"
     },
     "module-7.md#test-jezelf-7-3-richtlijnen-van-je-organisatie": {
       "id": "251827",
       "url": "https://canvas.ehb.be/courses/48518/assignments/251827",
-      "hash": "fc986324907bb1846e64969de8d254dd35158e73ed5530478e36f7d50da609df"
+      "hash": "71fd8a3356b3939c5837b23219a6d9e23a1de9b2bae552aa0f8187bb8498c001"
     },
     "module-7.md#test-jezelf-7-4-bronvermelding-en-transparantie": {
       "id": "251828",
       "url": "https://canvas.ehb.be/courses/48518/assignments/251828",
-      "hash": "bf667f4db21d063ee750e8f5d58c82874b221e576a3d7cb740c4688a25fd4dbc"
-    },
-    "module-7.md#test-jezelf-7-5-een-kritische-houding": {
-      "id": "251829",
-      "url": "https://canvas.ehb.be/courses/48518/assignments/251829",
-      "hash": "09e44efcaa5df67129f316e4f54497b594057ac64209cf509cf5a772b77bf3f9"
+      "hash": "9a19559c4df8055e6333656cc4be3935cc9034c9a84056ee4e4fdfda6ce17659"
     },
     "module-8.md#test-jezelf-8-1-van-chatvenster-naar-werkomgeving": {
       "id": "251830",
@@ -396,6 +396,11 @@
       "id": "252717",
       "url": "https://canvas.ehb.be/courses/48518/assignments/252717",
       "hash": "eaac0f5e583ee74a5fc6bb2e135d095f58d917d50c6a01aaaae284391c219f4c"
+    },
+    "module-7.md#test-jezelf-7-5-een-project-nakijken": {
+      "id": "253810",
+      "url": "https://canvas.ehb.be/courses/48518/assignments/253810",
+      "hash": "ba97f26820f71e257d61840c055767a8b8bceaed2a5f9eeca14af20cec334efe"
     }
   }
 }
