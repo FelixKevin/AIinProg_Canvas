@@ -20,6 +20,7 @@ Na deze module kan je:
 - de licenties in een project opzoeken, en zeggen wat ze vragen als je het project deelt;
 - uitleggen wat de GDPR vraagt, en wat dat betekent als je met gegevens van anderen en met een agent werkt;
 - uitleggen welke bestanden een agent te zien krijgt, en waarom gegevens van anderen niet in de map horen die je opent;
+- uitleggen waarom ook code vertrouwelijk kan zijn, en waarom een bedrijf AI vaak alleen toelaat met zijn eigen account of op servers die het zelf kiest;
 - persoonsgegevens herkennen, ook gevoelige gegevens zoals informatie over iemands gezondheid, en ze anonimiseren;
 - een AI-beleid toepassen op een situatie, en navragen wat het beleid niet zegt;
 - AI-gebruik vermelden in `README.md`, in een commit message en in een schoolopdracht;
@@ -281,6 +282,22 @@ Twee dingen helpen daar niet bij:
 
 Draaien het model en de agent harness allebei op je eigen computer, dan gaat er niets naar een server (zie [1.5](./module-1.md#1_5)). Maar de meeste agent harnesses werken met een model op een server, ook die van deze cursus.
 
+### Ook code kan vertrouwelijk zijn
+
+Niet alleen persoonsgegevens gaan naar een server. Ook de code zelf gaat mee, en elk ander bestand dat de agent leest. Voor het scorebord is dat geen probleem: de quizclub wil de code toch delen.
+
+Op een stage of in een job is dat anders. De code is dan van het bedrijf, of van een klant van het bedrijf. Vaak is ze **vertrouwelijk**: ze mag niet bij anderen terechtkomen. Dat geldt ook voor andere bestanden, zoals een ontwerp of een document van de klant. Dat staat vaak in het contract met de klant, en in je eigen contract of stageovereenkomst.
+
+Open je zo'n project met een AI-tool die het bedrijf niet toelaat, dan stuur je code van het bedrijf of van de klant naar een andere partij: de dienst achter de agent harness en het model. Daarmee kan het bedrijf zijn afspraken met de klant breken. Dat geldt ook als er geen persoonsgegevens in het project staan. Eén bestand uit de map halen helpt hier niet: het hele project mag dan niet naar die tool.
+
+Daarom laten veel bedrijven AI toe, maar alleen op de manier die ze zelf kozen. Drie voorbeelden:
+
+- Een account van het bedrijf, met een contract waarin staat wat de dienst met de code mag doen. Er staat bijvoorbeeld in dat de dienst er geen modellen mee traint.
+- Een model bij een cloudprovider (een bedrijf dat servers verhuurt), zoals Microsoft Azure. Het bedrijf heeft een contract met die provider, en kiest zelf waar de servers staan, bijvoorbeeld in een datacenter (een gebouw vol servers) in Europa.
+- Een model op servers van het bedrijf zelf. Dat heet **on-premise** (in eigen huis). Dan hoeft de code het bedrijf niet te verlaten.
+
+Met je eigen account gelden die afspraken niet, ook niet als het dezelfde tool is. Welke tool en welk account je mag gebruiken, staat in het AI-beleid (zie [7.3](#7_3)).
+
 ### data.js: welke gegevens heeft het scorebord nodig?
 
 Het scorebord toont voornamen en scores. De e-mailadressen gebruikt het nergens: ze staan erin om na de quizavond de resultaten te sturen. Dat is een andere taak. Volgens het principe van dataminimalisatie horen ze dus niet in het scorebord.
@@ -375,6 +392,20 @@ Feedback D: De regels gelden altijd, of iemand het merkt of niet (zie 7.2).
 
 Sectie: 7.2
 Type: meerkeuze
+Vraag: Je loopt stage. Je werkt aan de code van een klant. Er staan geen persoonsgegevens in het project. Het bedrijf laat alleen zijn eigen account van een AI-tool toe. Je opent het project toch met je eigen account van een andere AI-tool. Wat is het probleem? Kies één antwoord.
+Opties:
+  A. Er is geen probleem: er staan geen persoonsgegevens in het project.
+  B. De code van de klant gaat naar een dienst waarmee het bedrijf geen afspraken heeft.
+  C. Het is alleen een probleem als die tool slechtere code schrijft.
+  D. Het is alleen een probleem als je de code daarna op GitHub zet.
+Juist: B
+Feedback A: Ook code kan vertrouwelijk zijn. Ze is van de klant, en ze gaat naar een andere partij (zie 7.2).
+Feedback B: Juist. Bij het account van het bedrijf horen afspraken over wat de dienst met de code doet. Bij jouw account niet (zie 7.2).
+Feedback C: Het gaat niet om de kwaliteit van het antwoord, maar om waar de code terechtkomt (zie 7.2).
+Feedback D: De code verlaat het bedrijf al op het moment dat de agent ze leest (zie 7.2).
+
+Sectie: 7.2
+Type: meerkeuze
 Vraag: data.js bevat het e-mailadres van elke speler. Het scorebord gebruikt die adressen nergens. Wat doe je volgens het principe van dataminimalisatie? Kies één antwoord.
 Opties:
   A. De adressen laten staan, maar de agent vragen om data.js niet te lezen.
@@ -412,12 +443,12 @@ Feedback: .gitignore is er voor Git. Reken er niet op dat een agent harness een 
 
 Een school, een stagebedrijf, een werkgever of een club heeft vaak regels voor het gebruik van AI. Zo'n set regels heet een **AI-beleid**. Meestal staat erin:
 
-- welke tools je mag gebruiken;
-- welke gegevens nooit naar een AI-tool mogen;
+- welke tools je mag gebruiken, en met welk account;
+- welke gegevens en welke code nooit naar een AI-tool mogen;
 - hoe je controleert wat een agent maakt;
 - hoe je vermeldt wat met AI gemaakt is.
 
-Een bedrijf in de zorg of een bank heeft vaak strenge regels, omdat het met gevoelige gegevens werkt. Een ander bedrijf laat veel toe, maar alleen met de tools die het zelf betaalt en instelde.
+Een bedrijf in de zorg of een bank heeft vaak strenge regels, omdat het met gevoelige gegevens werkt. Een ander bedrijf laat veel toe, maar alleen met de tools die het zelf betaalt en instelde. Zo blijven de gegevens en de vertrouwelijke code bij een dienst waarmee het bedrijf afspraken heeft (zie [7.2](#7_2)).
 
 ### Het AI-beleid van de quizclub
 
@@ -793,6 +824,8 @@ Nieuwe termen:
 - dataminimalisatie: alleen de gegevens gebruiken die je echt nodig hebt voor een taak.
 - datalek: persoonsgegevens komen bij iemand die ze niet mag zien.
 - verwerkersovereenkomst: een contract tussen een organisatie en een dienst die persoonsgegevens voor haar verwerkt, zoals een AI-tool.
+- vertrouwelijk: mag niet bij anderen terechtkomen. Code van een bedrijf of van een klant is vaak vertrouwelijk.
+- on-premise: op servers van het bedrijf zelf, in plaats van bij een andere dienst.
 - anonimiseren: echte gegevens vervangen door verzonnen gegevens met dezelfde vorm.
 - AI-beleid: de regels van een organisatie voor het gebruik van AI.
 - injection: tekst van een gebruiker die als code uitgevoerd wordt, bijvoorbeeld via `innerHTML`.
@@ -804,6 +837,7 @@ Belangrijkste regels:
 - Volg de principes van de GDPR: gegevens alleen voor hun doel, alleen wat nodig is, niet langer dan nodig, en goed beschermd.
 - Zet een `LICENSE` in een project dat anderen mogen gebruiken. Ze moet passen bij de code van anderen in je project.
 - Een agent leest de bestanden in de map die je opent. Gegevens van anderen horen daar niet in.
+- Ook code kan vertrouwelijk zijn. Bij code van een bedrijf of van een klant gebruik je alleen de AI-tool en het account die het bedrijf toelaat.
 - Gebruik voor tests en voorbeelden verzonnen gegevens. Heb je echte gegevens nodig, anonimiseer ze dan.
 - Pas het AI-beleid van je organisatie toe. Zegt het niets, vraag het dan, en schrijf het antwoord op.
 - Vermeld AI-gebruik: welke tool, waarvoor, wat je controleerde en wat niet.
@@ -820,6 +854,8 @@ Belangrijkste regels:
 - De licentietekst weghalen uit een gekopieerd bestand. De licentie blijft gelden, en je schendt ze.
 - Een agent laten werken in een map met gegevens van anderen, omdat je er niet naar vraagt. Hij leest wat hij nodig denkt te hebben.
 - Rekenen op `.gitignore` of op "lees dit bestand niet" om gegevens weg te houden van een agent.
+- Denken dat een project zonder persoonsgegevens altijd naar een AI-tool mag. Ook de code kan vertrouwelijk zijn.
+- Je eigen account van een AI-tool gebruiken voor de code van je stagebedrijf, zonder te vragen of dat mag.
 - Gegevens bewaren die het project niet nodig heeft, zoals e-mailadressen in een scorebord.
 - "Getest" in een vermelding laten staan voor iets dat je alleen in de browser bekeek.
 - Denken dat code veilig is omdat ze werkt en de tests slagen.

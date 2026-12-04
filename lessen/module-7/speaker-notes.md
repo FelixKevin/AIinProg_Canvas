@@ -292,14 +292,17 @@ In plain words, step by step:
 
 **36 · Section.** What does the quiz club say about AI?
 
-**37 · Een AI-beleid: de regels voor AI in een organisatie.** *(3 steps; 1 min)*
-- A school, an internship, an employer or a club often has rules for AI: an AI policy. Usually four things: which tools, which data never, how you check, how you mention it.
-- A company in health care or at a bank often has strict rules, because it works with sensitive data. Link to slide 28: a company only allows tools it has a contract with. *(Cut if late.)*
+**37 · Een AI-beleid: de regels voor AI in een organisatie.** *(4 steps; 1.5 min)*
+- A school, an internship, an employer or a club often has rules for AI: an AI policy. Usually four things: which tools and with which account, which data and which code never, how you check, how you mention it.
+- Press → for the callout (the fourth step): not only personal data are sensitive. At an internship or a job the code belongs to the company or to a client of the company, and it is often confidential: the contract with the client often says it may not end up with others. An agent sends the files it reads to the service behind the agent harness and the model (slide 26). So if you open a client project with a tool the company did not allow, you send the client's code to another party. That can break the company's agreement with the client, even when there is no personal data in the project.
+- That is why many companies allow AI, but only their own way: a company account with a contract (for example: the service does not train on the code), a model at a cloud provider the company has a contract with, where the company chooses where the servers are, for example in a European datacenter, or a model on the company's own servers (**on-premise**), so the code does not have to leave the company. Your own account of the same tool does not have those agreements. The text has this in 7.2, under "Ook code kan vertrouwelijk zijn".
+- Only if you are early: a company in health care or at a bank often has strict rules, because it works with sensitive data. Link to slide 28: a company only allows tools it has a contract with. Otherwise skip it.
 
-**38 · Het AI-beleid van de quizclub.** *(no steps; 1.5 min)*
+**38 · Het AI-beleid van de quizclub.** *(no steps; 1 min)*
 - Point at the two yellow parts of rule 2: member data never go to an AI tool, but first names and scores on the scoreboard may. So the scoreboard itself is not forbidden: the e-mail addresses, gsm numbers, surnames and what members told about themselves are. They saw this rule in M1.
 - Rule 1 covers the scoreboard's code and texts. Rule 7 gives an address to ask: `bestuur@quizclub.example`. That is the board's address, not a member's data (M4 comes back to it).
 - Rule 6 is the one that is not clear. Do not say why yet: that is the next slide.
+- Keep this slide to one minute: the students already read rule 2 in M1. The half minute goes to the callout on slide 37, so 7.3 stays at 7 minutes.
 
 **39 · Een beleid toepassen: twee voorbeelden.** *(3 steps; about 2.5 min)*
 - Applying a policy is more than reading it: look at what you want to do, and find which rules are about it.
