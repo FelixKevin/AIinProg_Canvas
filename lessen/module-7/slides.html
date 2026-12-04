@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Programming · Module 7 · Licenties, privacy en verantwoordelijkheid</title>
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+  /* Only for this deck */
+  pre, code, .mono, .prompt, .chip { font-variant-ligatures: none; }
+  pre.code-s { font-size: 27px; }
+  pre.code-xs { font-size: 26px; }
+  pre .hl { background: rgba(252, 211, 77, .16); border-radius: 6px; padding: 2px 4px; }
+  table.t.tight td, table.t.tight th { padding: 14px 20px; font-size: 31px; }
+  table.t.tight td code { white-space: nowrap; }
+  .slide.exercise li code { white-space: nowrap; }
+  .slide.exercise ol.tight { font-size: 35px; }
+  .prompt.xs { font-size: 27px; line-height: 1.45; white-space: pre-wrap; padding: 20px 28px; }
+  .rules.compact { gap: 14px; }
+  .rules.compact > div { font-size: 36px; grid-template-columns: 66px 1fr; }
+  .rules.compact > div::before { font-size: 44px; }
+  .cards.tight .card { font-size: 30px; }
+  .src { font-size: 26px; color: var(--muted); margin-top: 26px; }
+  .note { font-size: 30px; color: var(--muted); margin-top: 22px; }
+  .yes, .no { color: var(--text); font-weight: 600; }
+  pre.code-xxs { font-size: 27px; line-height: 1.4; }
+  .seen { font-size: 31px; margin-top: 18px; }
+  .seen i { font-style: italic; }
+  table.t.xs td, table.t.xs th { padding: 9px 16px; font-size: 28px; line-height: 1.3; }
+  table.t.xs th { font-size: 26px; }
+  table.t.xs td:first-child { white-space: nowrap; }
+  .mock { font-family: var(--mono); font-size: 26px; background: #0D0D13; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin: 14px 0; color: var(--muted); }
+  .mock u { color: var(--accent); text-decoration: none; }
+  .rules.compact.nine { gap: 8px; }
+  .rules.compact.nine > div { font-size: 32px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<section class="slide title" data-section="">
+  <div class="kicker">Graduaat Programmeren · Erasmushogeschool Brussel</div>
+  <h1>AI in Programming</h1>
+  <div class="sub">Module 7 · Licenties, privacy en verantwoordelijkheid</div>
+  <div class="meta">Dimatri Godunov</div>
+</section>
+
+<section class="slide" data-section="Terugblik">
+  <div class="kicker">Terugblik · module 6</div>
+  <h2>Herhaling module 6: drie vragen</h2>
+  <div class="qa">
+    <div><span class="q">Waar komt de verwachte waarde van een test vandaan?</span><span class="a step">Uit de regels in <code>README.md</code>, niet uit de code.</span></div>
+    <div><span class="q">Wat schrijf je op, en wat vraag je aan een agent?</span><span class="a step">Wat de code doet: vraag het. Wat niet in de code staat: schrijf het op.</span></div>
+    <div><span class="q">Wat staat er in een goede commit message?</span><span class="a step">Wat er veranderde, en waarom.</span></div>
+  </div>
+</section>
+
+<section class="slide statement" data-section="Start">
+  <div class="kicker">Het project van vandaag</div>
+  <div class="big">De quizclub wil het scorebord <em>delen</em> op GitHub.</div>
+  <div class="after step">Vandaag ga je na of dat mag: de licenties, de gegevens van de spelers, het AI-beleid van de club, en wat er met AI gemaakt is.</div>
+</section>
+
+<section class="slide" data-section="Start">
+  <div class="kicker">Voor we beginnen</div>
+  <h2>Zet alles klaar</h2>
+  <div class="rules">
+    <div class="step"><span><strong>Open je agent harness.</strong> Controleer je permissions en je model.</span></div>
+    <div class="step"><span><strong>Pak de startbestanden</strong> van module 7 uit. Open de map <code>scorebord4-e1</code>.</span></div>
+    <div class="step"><span><strong>Open een terminal.</strong> Typ <code>node --version</code>. Je hebt het nodig vanaf M1.</span></div>
+    <div class="step"><span><strong>Open het invulbestand</strong>, en in Canvas de pagina <strong>Oefeningen module 7</strong>: daar staan de prompts.</span></div>
+  </div>
+  <p class="mt muted step">Alle namen, e-mailadressen en gsm-nummers in het project zijn verzonnen. Je werkt ermee alsof ze echt zijn.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vandaag</div>
+  <h2>Drie blokken, twee pauzes</h2>
+  <div class="agenda">
+    <div class="card accent"><div class="time">Blok 1 · 60 min</div><h3>Licenties en privacy</h3>Wat je mag delen, de GDPR, en wat een agent te zien krijgt</div>
+    <div class="pause">pauze<br>15 min</div>
+    <div class="card"><div class="time">Blok 2 · 45 min</div><h3>Regels en vermelden</h3>Persoonsgegevens zoeken, het AI-beleid van de club, AI-gebruik vermelden</div>
+    <div class="pause">pauze<br>15 min</div>
+    <div class="card"><div class="time">Blok 3 · 45 min</div><h3>Nakijken voor je deelt</h3>Een vermelding schrijven, veilige code, het project nakijken</div>
+  </div>
+  <p class="mt muted">Eén project, de hele les: versie 4 van het scorebord. Elke oefening zegt hoeveel prompts je hoogstens stuurt.</p>
+</section>
+
+<section class="slide section" data-section="7.1 Licenties">
+  <div class="num">7.1</div>
+  <h2>Licenties: wat je met code van anderen mag doen</h2>
+  <div class="q">Twee bestanden in versie 4 komen uit een ander project.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Versie 4 van het scorebord</div>
+  <h2>Wat is nieuw in versie 4?</h2>
+  <table class="t tight">
+    <thead><tr><th>Bestand</th><th>Wat erin zit</th></tr></thead>
+    <tbody>
+      <tr><td><code>easing.js</code></td><td>de torens groeien te hoog en zakken terug · <strong>uit een ander project</strong></td></tr>
+      <tr><td><code>fanfare.js</code></td><td>een fanfare bij de spatiebalk · <strong>uit een ander project</strong></td></tr>
+      <tr class="step"><td><code>data.js</code></td><td>de scores, en nu ook een e-mailadres per speler</td></tr>
+      <tr class="step"><td><code>inschrijvingen.csv</code> · <code>notities.md</code></td><td>de inschrijvingen, en de notities van de organisator</td></tr>
+      <tr class="step"><td><code>AI-BELEID.md</code> · <code>WERKLOG.md</code></td><td>de regels van de club over AI, en wat je collega deed</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Wie code schrijft, heeft er auteursrecht op</div>
+  <h2>Zonder licentie mag je code bekijken, niet overnemen</h2>
+  <div class="cols">
+    <div class="callout"><span class="term">Auteursrecht</span> <span class="nl">(copyright)</span>: de maker heeft het vanzelf. Zonder toestemming kopieer, verander of deel je de code niet.</div>
+    <div class="callout step"><span class="term">Licentie</span>: zegt wat je met de code mag doen, en onder welke voorwaarden. Meestal in <code>LICENSE</code>.</div>
+  </div>
+  <p class="mt step">Het scorebord heeft nog geen <code>LICENSE</code>.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">De meeste licenties horen bij een van twee groepen</div>
+  <h2>Twee soorten licenties: <span class="term">permissief</span> en <span class="term">copyleft</span></h2>
+  <table class="t tight">
+    <thead><tr><th></th><th>MIT · permissief</th><th>GPL · copyleft</th></tr></thead>
+    <tbody>
+      <tr><td>Gebruiken, aanpassen, delen</td><td class="yes">ja</td><td class="yes">ja</td></tr>
+      <tr><td>Verkopen</td><td class="yes">ja</td><td class="yes">ja, met de broncode erbij</td></tr>
+      <tr><td>De licentietekst laten staan</td><td class="yes">ja</td><td class="yes">ja</td></tr>
+      <tr class="hl step"><td>Het geheel onder dezelfde licentie delen</td><td class="no">nee</td><td class="no">ja</td></tr>
+    </tbody>
+  </table>
+  <p class="mt muted step">three.js, de library voor de 3D-scène, heeft een MIT-licentie.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">MIT en GPL zijn niet de enige</div>
+  <h2>Andere licenties die je tegenkomt</h2>
+  <table class="t xs">
+    <thead><tr><th>Wat je vindt</th><th>Wat mag</th><th>Let op</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td><strong>Geen licentie</strong> · het vaakst</td><td>lezen en ervan leren</td><td>niet overnemen in je project</td></tr>
+      <tr><td>Apache 2.0, BSD</td><td>bijna alles, zoals MIT</td><td>de licentietekst blijft staan</td></tr>
+      <tr><td>Stack Overflow · CC BY-SA</td><td>gebruiken en aanpassen</td><td>bron vermelden; delen onder dezelfde licentie</td></tr>
+      <tr><td>AGPL</td><td>zoals de GPL</td><td>ook als website of online dienst: broncode delen</td></tr>
+      <tr><td>Source available · BSL, PolyForm</td><td>lezen, vaak voor jezelf</td><td>niet in een product dat geld opbrengt, of in concurrentie met de maker</td></tr>
+      <tr class="hl"><td>Beelden, iconen, fonts · CC BY-NC</td><td>voor jezelf, met de naam van de maker</td><td><strong>niet om er geld mee te verdienen</strong></td></tr>
+      <tr><td>Betaalde software</td><td>gebruiken volgens de voorwaarden</td><td>geen code, niet kopiëren</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Voor jezelf of om te delen</div>
+  <h2>Op GitHub is niet vanzelf open source</h2>
+  <p class="muted">De meeste voorwaarden gelden zodra je iets deelt, publiceert of verkoopt.</p>
+  <div class="cards c3 tight mt">
+    <div class="card"><h3>Geen licentie</h3>Niet overnemen, ook niet voor jezelf. Je project deel je later vaak toch, bijvoorbeeld in je portfolio.</div>
+    <div class="card step"><h3>“Niet-commercieel”</h3>Voor jezelf: ja. Om er geld mee te verdienen, in een product of in reclame: nee.</div>
+    <div class="card step"><h3>Op stage</h3>Het bedrijf kan strengere regels hebben, bijvoorbeeld geen GPL- of AGPL-code.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">easing.js · de eerste regels</div>
+  <h2>easing.js heeft een GPL-licentie</h2>
+<pre class="code-s"><span class="c">// smooth-moves</span>
+<span class="c">// Copyright (C) 2023 Jan Voorbeeld</span>
+<span class="c">//</span>
+<span class="c">// This program is free software: you can redistribute it and/or modify</span>
+<span class="c">// it under the terms of the <span class="hl">GNU General Public License</span> as published by</span>
+<span class="c">// the Free Software Foundation, either version 3 of the License, or</span>
+<span class="c">// (at your option) any later version.</span></pre>
+  <ul class="mt">
+    <li class="step">Op de computer van je collega: geen probleem.</li>
+    <li class="step">Deelt de club het scorebord, dan deelt ze het <strong>geheel</strong> onder de GPL.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Wil de club het geheel onder een andere licentie delen, bijvoorbeeld MIT?</div>
+  <h2>De quizclub heeft vier mogelijkheden</h2>
+  <div class="rules">
+    <div><span>Het hele scorebord delen onder de <strong>GPL</strong>.</span></div>
+    <div class="step"><span><code>easing.js</code> <strong>vervangen</strong> door eigen code.</span></div>
+    <div class="step"><span>De sprong van de torens <strong>weglaten</strong>.</span></div>
+    <div class="step"><span>De maker, Jan Voorbeeld, om <strong>toestemming</strong> vragen.</span></div>
+  </div>
+</section>
+
+<section class="slide statement">
+  <div class="big">Jij meldt het probleem, met je <em>advies</em>. De eigenaar kiest.</div>
+  <div class="after step">Welk bestand, welke licentie, welke mogelijkheden, en wat jij aanraadt. Het is het project van de quizclub.</div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · een nieuw gesprek in scorebord4</div>
+  <h2>Een agent zoekt de licenties</h2>
+  <div class="prompt small">Welke licenties gelden er in dit project? Geef per bestand of library de licentie, en de regel waar je dat ziet. Zeg ook welke bestanden geen licentie hebben. Verander niets.</div>
+  <ul class="mt">
+    <li class="step">Een agent leest alle bestanden in een paar seconden. Een goede taak voor een agent.</li>
+    <li class="step">Open elk bestand dat hij noemt. Lees de licentie zelf.</li>
+    <li class="step">Wat noemt hij niet? three.js staat niet in de map: <code>index.html</code> laadt het van een server die libraries aanbiedt.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een licentie voor je eigen project</div>
+  <h2>Zet een bestand LICENSE in de hoofdmap</h2>
+  <div class="cards c3">
+    <div class="card"><span class="icon">📄</span><h3>Niet zelf schrijven</h3>Bij een nieuwe repository op GitHub kies je een licentie uit een lijst.</div>
+    <div class="card step"><span class="icon">🔎</span><h3>choosealicense.com</h3>Legt de bekendste licenties uit in gewone taal.</div>
+    <div class="card accent step"><span class="icon">🧩</span><h3>Ze moet passen</h3>Bij je eigen code, en bij de code van anderen in je project, zoals <code>easing.js</code>.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een model leerde ook van publieke GPL-code</div>
+  <h2>Copilot: Suggestions matching public code</h2>
+  <div class="cards c2">
+    <div class="card"><h3>Block</h3>Lijkt een suggestie sterk op publieke code op GitHub? Dan wordt het antwoord in de chat afgebroken of weggelaten.</div>
+    <div class="card step"><h3>Allow</h3>Onder het antwoord in de chat staat:<div class="mock">Similar code found with 2 license types – <u>View matches</u></div>Daar zie je de licentie, een link en het stuk code.</div>
+  </div>
+  <p class="src">Een suggestie in de editor: venster Output, GitHub Copilot Log (Code References) · Instelling: github.com/settings/copilot</p>
+</section>
+
+<section class="slide statement">
+  <div class="big">Zo'n melding zie je <em>zelden</em>.</div>
+  <div class="after step">Alleen bij een langer stuk dat bijna letterlijk op bekende publieke code lijkt. Geen melding betekent niet dat de code van niemand is. Je blijft verantwoordelijk voor wat je in je project zet.</div>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">E1</span>De licenties in het scorebord</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord4-e1</code> en <code>fanfare.js</code>. Licentie? Maker? Kopieer de zin “The above copyright notice…”.</li>
+        <li>De tabel: wat mag met <code>fanfare.js</code>?</li>
+        <li>Heeft het scorebord een <code>LICENSE</code>?</li>
+        <li>Stuur in een nieuw gesprek de prompt uit de opgave.</li>
+        <li>Kijk na: een rij per licentie; de bestanden zonder licentie samen in één rij.</li>
+        <li>Wat noemde hij niet? Kijk in <code>index.html</code>.</li>
+        <li>Mag <code>fanfare.js</code> blijven onder MIT?</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="15">15:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens één prompt. Node.js heb je hier niet nodig.</div></div>
+  </div>
+</section>
+
+<section class="slide section" data-section="7.2 Privacy">
+  <div class="num">7.2</div>
+  <h2>Privacy: wat een agent te zien krijgt</h2>
+  <div class="q">Je vraagt iets over Lars. Wat leest de agent?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Gegevens over een persoon die je kan herkennen</div>
+  <h2>Persoonsgegevens en gevoelige gegevens</h2>
+  <div class="cols">
+    <div>
+      <h3><span class="term">Persoonsgegevens</span></h3>
+      <div class="chips">
+        <span class="chip">naam</span><span class="chip">e-mailadres</span><span class="chip">gsm-nummer</span><span class="chip">geboortejaar + naam</span>
+      </div>
+    </div>
+    <div class="step">
+      <h3><span class="term">Gevoelige gegevens</span></h3>
+      <div class="chips">
+        <span class="chip on">gezondheid</span><span class="chip on">een handicap</span><span class="chip on">geloof</span><span class="chip on">etnische afkomst</span>
+      </div>
+      <p class="note">In de wet: bijzondere persoonsgegevens.</p>
+    </div>
+  </div>
+  <p class="mt step">Een notenallergie? Dat is informatie over iemands gezondheid.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">De wet in de Europese Unie, sinds 25 mei 2018</div>
+  <h2>De GDPR: voor wie en waarvoor</h2>
+  <ul>
+    <li><span class="term">GDPR</span> <span class="nl">(in het Nederlands: AVG)</span> beschermt persoonsgegevens.</li>
+    <li class="step">Ze geldt voor elke organisatie die persoonsgegevens <strong>verwerkt</strong>: een bedrijf, een school, een club. Niet voor wat je puur privé doet.</li>
+  </ul>
+  <div class="chips mt step"><span class="chip">verzamelen</span><span class="chip">bewaren</span><span class="chip">gebruiken</span><span class="chip">doorsturen</span><span class="chip">verwijderen</span></div>
+  <div class="callout mt step">Een organisatie heeft een reden nodig, zoals toestemming of een overeenkomst. Gevoelige gegevens: in principe niet, behalve bijvoorbeeld met uitdrukkelijke toestemming.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hoe je met persoonsgegevens omgaat</div>
+  <h2>Zes principes van de GDPR</h2>
+  <table class="t xs">
+    <thead><tr><th>Principe</th><th>Wat het betekent</th><th>In het scorebord</th></tr></thead>
+    <tbody>
+      <tr><td><span class="term">Doelbinding</span></td><td>alleen voor het doel waarvoor je ze verzamelde</td><td>e-mailadressen: om resultaten te sturen, niet voor reclame</td></tr>
+      <tr><td><span class="term">Dataminimalisatie</span></td><td>alleen wat je echt nodig hebt</td><td>het scorebord: voornamen en scores</td></tr>
+      <tr class="step"><td>Opslagbeperking</td><td>niet langer bewaren dan nodig</td><td>oude inschrijvingen niet jaren bewaren</td></tr>
+      <tr class="step"><td>Juistheid</td><td>de gegevens kloppen</td><td>een fout in de scores pas je aan</td></tr>
+      <tr class="step"><td>Beveiliging</td><td>niemand ziet ze die ze niet mag zien</td><td>geen inschrijvingen in een public repository</td></tr>
+      <tr class="step"><td>Transparantie</td><td>mensen weten wat je ermee doet</td><td>leden weten waarvoor de club hun e-mailadres vraagt</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Wat mensen mogen vragen, en wat als het misloopt</div>
+  <h2>Rechten en datalekken</h2>
+  <div class="cards c2">
+    <div class="card"><h3>De rechten van mensen</h3><div class="chips"><span class="chip">inzage</span><span class="chip">verbeteren</span><span class="chip">verwijderen</span><span class="chip">bezwaar</span></div><p>Fatima wil haar achternaam niet online. De club houdt er rekening mee.</p></div>
+    <div class="card step"><h3><span class="term">Datalek</span></h3><p>Gegevens komen bij iemand die ze niet mag zien. Een e-mailadres in een public repository is er al een.</p><p>Is er een risico voor de mensen, dan meldt de organisatie het bij de GBA, binnen 72 uur nadat ze het datalek ontdekte. Boetes zijn mogelijk.</p></div>
+  </div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · een nieuw gesprek in scorebord4</div>
+  <h2>Een vraag over Lars: wat leest de agent?</h2>
+  <div class="prompt small">Waarom is de toren van Lars groen?</div>
+  <div class="pre-label mt">Zo ziet het er vaak uit</div>
+  <div class="chat">
+    <div class="line harness step"><span class="who">Agent harness</span><span>Read <code>data.js</code> · Read <code>stats.js</code></span></div>
+    <div class="line model step"><span class="who">Model</span><span>Lars heeft 10 + 10 = 20 punten. Geslaagd is vanaf 20.</span></div>
+  </div>
+  <p class="mt step">Leest hij heel <code>data.js</code>, dan gaan alle acht e-mailadressen mee. Soms zoekt hij alleen “Lars”. Vooraf weet je het niet.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een agent zoekt zelf wat hij nodig heeft</div>
+  <h2>Wat de agent leest, gaat naar een server</h2>
+  <div class="flow">
+    <div class="node">De map die je opende</div><div class="arrow">→</div>
+    <div class="node">De agent harness op je computer</div><div class="arrow">→</div>
+    <div class="node">De servers van de agent harness en het model</div>
+  </div>
+  <p class="mt step">Ook het bestand dat open staat in je editor kan mee in de context gaan.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Wat er op de server gebeurt, hangt af van je plan</div>
+  <h2>Mag GitHub je gegevens gebruiken om te trainen?</h2>
+  <div class="cards c2">
+    <div class="card"><h3>Copilot Free en betaalde plannen voor één persoon</h3>Sinds 24 april 2026: ja, je prompts, code en antwoorden. Tenzij je het uitzet.</div>
+    <div class="card step"><h3>Copilot Student</h3>Volgens een FAQ van GitHub: nee. Kijk zelf bij je plan: zulke regels veranderen.</div>
+  </div>
+  <p class="src">Instelling: Allow GitHub to use my data for AI model training · github.com/settings/copilot</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">De GDPR als je met een agent werkt</div>
+  <h2>Een AI-tool verwerkt de gegevens die je stuurt</h2>
+  <div class="cards c2">
+    <div class="card"><h3>Een bedrijf</h3>Legt de afspraken met de AI-dienst vast in een contract: een verwerkersovereenkomst.</div>
+    <div class="card step"><h3>Je eigen account</h3>Daarmee heeft je stagebedrijf geen contract. Daarom zegt een AI-beleid welke tools mogen.</div>
+  </div>
+  <div class="callout mt step">Jij bent niet de organisatie. Maar jij zet de gegevens in een bestand, een prompt of een repository.</div>
+</section>
+
+<section class="slide statement">
+  <div class="big">Wat een agent niet mag zien, hoort niet in de <em>map</em> die je opent.</div>
+  <div class="after step">Ook als je plan niets gebruikt om te trainen: de gegevens verlaten je computer.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Gegevens weghouden van een agent</div>
+  <h2><code>.gitignore</code> en “lees dit niet”: geen garantie</h2>
+  <div class="cards c2">
+    <div class="card bad"><h3><code>.gitignore</code></h3>Is er voor Git, niet voor de agent harness.</div>
+    <div class="card bad step"><h3>“Lees data.js niet”</h3>Een agent volgt dat meestal. Maar het blijft een verzoek.</div>
+  </div>
+  <p class="mt muted step">Draaien het model én de agent harness op je eigen computer, dan gaat er niets naar een server.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">data.js · welke gegevens heeft het scorebord nodig?</div>
+  <h2>Het scorebord gebruikt de e-mailadressen nergens</h2>
+  <div class="vs">
+    <div class="side a"><h3>✕ Voor</h3>
+<pre class="code-s">{ name: <span class="s">'Lars'</span>,
+  email: <span class="s">'lars.desmet@example.com'</span>,
+  rounds: [<span class="n">10</span>, <span class="n">10</span>] },</pre></div>
+    <div class="side b step"><h3>✓ Na</h3>
+<pre class="code-s">{ name: <span class="s">'Lars'</span>,
+  rounds: [<span class="n">10</span>, <span class="n">10</span>] },</pre></div>
+  </div>
+  <ul class="mt">
+    <li class="step">De adressen bewaart de organisator zelf, buiten het project.</li>
+    <li class="step">De voornamen blijven. Of ze online mogen, beslist de club, met de spelers.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Als je echte gegevens nodig hebt om een probleem te tonen</div>
+  <h2><span class="term">Anonimiseren</span>: verzonnen gegevens met dezelfde vorm</h2>
+  <div class="cols middle">
+    <table class="t tight">
+      <thead><tr><th>Echt</th><th>Verzonnen</th></tr></thead>
+      <tbody>
+        <tr><td><code>Lars</code></td><td><code>Speler A</code></td></tr>
+        <tr><td><code>lars.desmet@example.com</code></td><td><code>speler.a@example.com</code></td></tr>
+        <tr><td><code>0499 00 00 04</code></td><td><code>0400 00 00 00</code></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li class="step">De vorm blijft. Daar heeft het model genoeg aan.</li>
+      <li class="step">Laat weg wat niet nodig is, zoals “Kobe had migraine”.</li>
+      <li class="step">Tests: verzonnen spelers, zoals Mila, Sem, Lina en Ana.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide break" data-section="Pauze">
+  <div class="kicker">Tot zo</div>
+  <h2>Pauze</h2>
+  <div class="clock" data-min="15">15:00</div>
+  <button class="no-print">Start de timer</button>
+</section>
+
+<section class="slide" data-section="7.2 Privacy">
+  <div class="kicker">Na de pauze</div>
+  <h2>Eén vraag voor je begint</h2>
+  <div class="qa">
+    <div><span class="q">Je vraagt een agent: “Waarom is de toren van Lars groen?” Wat kan hij lezen?</span><span class="a step">Wat hij nodig denkt te hebben. Misschien heel <code>data.js</code>, met alle e-mailadressen.</span></div>
+  </div>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">M1</span>Wat een agent te zien krijgt</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord4-m1</code>. Nieuw gesprek, prompt 1: de vraag over Fatima.</li>
+        <li>Klopt het? Typ <code>node check.js</code>. Welke bestanden las de agent?</li>
+        <li>Zelf: zoek <code>@</code> met Find in Files. Open de <code>.md</code> en <code>.csv</code>.</li>
+        <li>Las hij heel <code>data.js</code>, of zocht hij? Wat ging mee?</li>
+        <li>Nieuw gesprek, prompt 2: alle persoonsgegevens.</li>
+        <li>Vergelijk met je tabel.</li>
+        <li>Punt 2 van <code>AI-BELEID.md</code>: mocht dit met echte gegevens?</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="20">20:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens twee prompts. Eerst zelf zoeken, dan de agent.</div></div>
+  </div>
+</section>
+
+<section class="slide section" data-section="7.3 Het AI-beleid">
+  <div class="num">7.3</div>
+  <h2>Het AI-beleid van je organisatie</h2>
+  <div class="q">Wat zegt de quizclub over AI?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">School, stage, werk of club</div>
+  <h2>Een <span class="term">AI-beleid</span>: de regels voor AI in een organisatie</h2>
+  <div class="rules">
+    <div><span>Welke <strong>tools</strong> je mag gebruiken.</span></div>
+    <div class="step"><span>Welke <strong>gegevens</strong> nooit naar een AI-tool mogen.</span></div>
+    <div class="step"><span>Hoe je <strong>controleert</strong> wat een agent maakt.</span></div>
+    <div class="step"><span>Hoe je <strong>vermeldt</strong> wat met AI gemaakt is.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">AI-BELEID.md · de regels, zonder de inleiding</div>
+  <h2>Het AI-beleid van de quizclub</h2>
+<pre class="code-xxs">1. Je mag GitHub Copilot gebruiken voor het scorebord: de code en de teksten.
+2. <span class="hl">Gegevens van leden gaan nooit naar een AI-tool.</span> Gegevens van leden zijn
+   achternamen, e-mailadressen, gsm-nummers en alles wat een lid over zichzelf
+   vertelt. <span class="hl">De voornamen en de scores op het scorebord mogen wel.</span>
+   Test met verzonnen gegevens.
+3. Code van een agent zet je pas in het project als node test.js en
+   node check.js nog werken.
+4. Code van anderen neem je alleen over als de licentie het toelaat.
+   Je laat de licentietekst in het bestand staan.
+5. Vermeld in README.md, onder "AI-gebruik", welke delen met AI gemaakt
+   zijn en hoe je ze controleerde.
+6. Wil je een andere tool gebruiken, vraag het dan eerst aan het bestuur.
+7. Twijfel je, vraag het dan aan het bestuur: bestuur@quizclub.example.</pre>
+</section>
+
+<section class="slide">
+  <div class="kicker">Wat wil je doen? Welke regels gaan erover?</div>
+  <h2>Een beleid toepassen: twee voorbeelden</h2>
+  <div class="cards c2">
+    <div class="card"><h3>Copilot: waarom is de toren van Kobe rood?</h3><p>Regel 1 en 2: mag, ook de voornaam en de scores.</p><p class="step">Maar de agent kan alles in de map lezen: de e-mailadressen in <code>data.js</code>, <code>inschrijvingen.csv</code> en <code>notities.md</code>. Die gaan eerst uit de map.</p></div>
+    <div class="card step"><h3>In Copilot een ander model kiezen</h3><p>Is dat “een andere tool” uit regel 6?</p><p class="step">Het beleid zegt het niet. Regel 7: vraag het aan het bestuur.</p></div>
+  </div>
+</section>
+
+<section class="slide statement">
+  <div class="big">Zegt het beleid niets? <em>Vraag</em> het, en schrijf het antwoord op.</div>
+  <div class="after step">Raad niet, en kies niet het antwoord dat jou het beste uitkomt.</div>
+</section>
+
+<section class="slide exercise" data-section="7.3 Het AI-beleid">
+  <div class="kicker">Jouw beurt · alleen · zonder AI</div>
+  <h2><span class="badge">M2</span>Het AI-beleid van de quizclub toepassen</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord4-m2</code>. Lees <code>AI-BELEID.md</code>.</li>
+        <li>Zes situaties: mag, mag niet of eerst vragen? Welke regel?</li>
+        <li>Situatie F: welke bestanden maken het verschil?</li>
+        <li>Kies een situatie met “eerst vragen”. Nergens “eerst vragen”? Kies situatie E. Schrijf je vraag aan het bestuur.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="12">12:00</div><button class="no-print">Start de timer</button><div class="how">Geen AI. Noteer bij elk oordeel het nummer van de regel.</div></div>
+  </div>
+</section>
+
+<section class="slide section" data-section="7.4 AI-gebruik vermelden">
+  <div class="num">7.4</div>
+  <h2>AI-gebruik vermelden</h2>
+  <div class="q">Wat zet je erbij, zodat een reviewer weet waar hij moet kijken?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Op school en op het werk</div>
+  <h2>Een goede vermelding zegt vier dingen</h2>
+  <div class="rules compact">
+    <div><span>Welke agent harness en welk model.</span></div>
+    <div><span>Waarvoor: code, tests, een tekst, uitleg.</span></div>
+    <div><span>Wat je controleerde, en hoe.</span></div>
+    <div class="step"><span><strong>Wat je niet controleerde.</strong></span></div>
+  </div>
+  <div class="vs mt step">
+    <div class="side a"><h3>✕ Zegt weinig</h3>Gemaakt met AI en getest.</div>
+    <div class="side b"><h3>✓ Zegt waar je moet kijken</h3>In de browser bekeken, geen test geschreven.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Zo kan het eruitzien</div>
+  <h2>In README.md en in een commit message</h2>
+  <div class="cols">
+    <div>
+      <div class="pre-label">README.md</div>
+<pre class="code-xs">## AI-gebruik
+
+- panel.js: getPanelLines en
+  getPlayerLines zijn geschreven
+  door een agent (GitHub Copilot,
+  model Auto). Nagekeken met
+  node check.js: dezelfde tekst
+  als ervoor. Alleen getPanelLines
+  heeft een test.</pre>
+    </div>
+    <div class="step">
+      <div class="pre-label">commit message · in het Engels</div>
+<pre class="code-xs">Fix getMedal: gold from 35 points
+
+The rules in README.md say gold
+from 35 points. The code gave gold
+above 35. The comparison is now >=.
+
+AI: fix suggested by GitHub Copilot.
+Checked with node test.js and with
+the rules in README.md.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Op school</div>
+  <h2>Ook bij een opdracht vermeld je AI-gebruik</h2>
+<pre class="code-s">AI-gebruik: ik gebruikte GitHub Copilot (model Auto) om de
+function countPassed uit te leggen, en om een eerste versie
+van de test te schrijven. De test heb ik zelf aangepast en
+uitgevoerd. De antwoorden op vraag 2 en 3 schreef ik zelf,
+zonder AI.</pre>
+  <p class="mt step">Vraagt de opdracht niets? Gebruik dezelfde vier punten. Verberg niet dat je AI gebruikte.</p>
+</section>
+
+<section class="slide statement">
+  <div class="big">Wat je niet deed, mag er niet in <em>staan</em>.</div>
+  <div class="after step">Een agent schrijft een vermelding snel, en soms “alles getest”. Kijk elke zin na met wat je echt deed.</div>
+</section>
+
+<section class="slide break" data-section="Pauze">
+  <div class="kicker">Tot zo</div>
+  <h2>Pauze</h2>
+  <div class="clock" data-min="15">15:00</div>
+  <button class="no-print">Start de timer</button>
+</section>
+
+<section class="slide" data-section="7.4 AI-gebruik vermelden">
+  <div class="kicker">Na de pauze</div>
+  <h2>Eén vraag voor je begint</h2>
+  <div class="qa">
+    <div><span class="q">Wat is het belangrijkste punt in een vermelding van AI-gebruik?</span><span class="a step">Wat je niet controleerde. Zo weet een reviewer waar hij moet kijken.</span></div>
+  </div>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">M3</span>AI-gebruik vermelden</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord4-m3</code>. De tabel uit <code>WERKLOG.md</code>.</li>
+        <li>Zelf: een sectie <code>## AI-gebruik</code>, hoogstens vijf regels.</li>
+        <li>Stuur in een nieuw gesprek de prompt uit de opgave.</li>
+        <li>Kijk elke zin na met <code>WERKLOG.md</code>.</li>
+        <li>Verbeter je sectie. Zet ze in <code>README.md</code>.</li>
+        <li>Een commit message in het Engels, met een regel “AI:”.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="15">15:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens één prompt. Let op “getest” en “gecontroleerd”.</div></div>
+  </div>
+</section>
+
+<section class="slide section" data-section="7.5 Een project nakijken">
+  <div class="num">7.5</div>
+  <h2>Een project nakijken voor je het deelt</h2>
+  <div class="q">Een public repository kan iedereen lezen. En wat in een commit zat, blijft staan.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Voor je deelt, niet erna</div>
+  <h2>De checklist: zes punten</h2>
+  <table class="t tight">
+    <thead><tr><th>Punt</th><th>Wat je nagaat</th></tr></thead>
+    <tbody>
+      <tr><td>Licenties</td><td>Een <code>LICENSE</code>? Mag de code van anderen mee, met hun licentietekst?</td></tr>
+      <tr class="step"><td>Persoonsgegevens</td><td>Gegevens van echte mensen? Heeft het project ze nodig?</td></tr>
+      <tr class="step"><td>Geheimen</td><td>Wachtwoorden of API keys in de bestanden (3.6)?</td></tr>
+      <tr class="step"><td>Veilige code</td><td>Komt tekst van anderen op de pagina? Met <code>textContent</code>?</td></tr>
+      <tr class="step"><td>AI-gebruik</td><td>Staat in <code>README.md</code> wat met AI gemaakt is, en hoe gecontroleerd?</td></tr>
+      <tr class="step"><td>Werkt het nog</td><td><code>node test.js</code> en <code>node check.js</code>: hetzelfde als ervoor?</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Veilige code · tekst van anderen op de pagina</div>
+  <h2>Code die werkt, is niet altijd veilig</h2>
+  <div class="vs">
+    <div class="side b"><h3>✓ Nu in main.js</h3>
+<pre class="code-xs">item.textContent = line;</pre>
+      <div class="seen">Naam <code>&lt;i&gt;Noor&lt;/i&gt;</code> → je ziet: <code>&lt;i&gt;Noor&lt;/i&gt;</code></div></div>
+    <div class="side a step"><h3>✕ Een agent maakt vaak</h3>
+<pre class="code-xs">item.innerHTML = '&lt;b&gt;' + line + '&lt;/b&gt;';</pre>
+      <div class="seen">Naam <code>&lt;i&gt;Noor&lt;/i&gt;</code> → je ziet: <i>Noor</i></div></div>
+  </div>
+  <div class="callout mt step">De browser leest de naam als HTML. En HTML kan JavaScript bevatten, bijvoorbeeld in een attribuut van een afbeelding. Tekst van een gebruiker die als code uitgevoerd wordt, heet <span class="term">injection</span>.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">De namen komen van de leden</div>
+  <h2>De tests slagen, en toch is het niet veilig</h2>
+  <ul>
+    <li><code>node test.js</code> en <code>node check.js</code> controleren de tekst, niet hoe die op de pagina komt.</li>
+    <li class="step">Opmaak nodig? Maak een element, en zet de tekst erin met <code>textContent</code>:</li>
+  </ul>
+<pre class="code-xs step"><span class="k">const</span> bold = document.<span class="f">createElement</span>(<span class="s">'b'</span>);
+bold.textContent = line;
+item.<span class="f">appendChild</span>(bold);</pre>
+  <p class="note step">Bij een database heet hetzelfde probleem SQL injection.</p>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · een nieuw gesprek in scorebord4</div>
+  <h2>Een agent het project laten nakijken</h2>
+  <div class="prompt small">Ik wil dit project delen op GitHub. Kijk het na op deze punten: licenties, persoonsgegevens, geheimen, en een vermelding van AI-gebruik in README.md. Geef per probleem het bestand en de regel. Verander nog niets.</div>
+  <div class="chips mt">
+    <span class="chip on step">op deze punten</span>
+    <span class="chip on step">per probleem het bestand en de regel</span>
+    <span class="chip on step">verander nog niets</span>
+  </div>
+  <div class="callout warn mt step">Om persoonsgegevens te vinden, leest de agent ze. Hier mag dat: ze zijn verzonnen. Met echte gegevens zoek je zelf: Find in Files, zoek naar <code>@</code>.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een agent vindt veel, en snel. Kijk elk punt na.</div>
+  <h2>Twee soorten fouten in het antwoord</h2>
+  <div class="cards c2">
+    <div class="card"><h3>Een vals alarm</h3>“Mila, Sem en Lina in <code>test.js</code> zijn persoonsgegevens.” Het zijn verzonnen testspelers.</div>
+    <div class="card step"><h3>Iets dat ontbreekt</h3>De agent kijkt meestal alleen naar de bestanden van nu, niet naar oude commits.</div>
+  </div>
+  <p class="mt step">Open elk bestand en elke regel die hij noemt. Kijk ook in de bestanden die hij niet noemt.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Niet alles wat je vindt, los je zelf op</div>
+  <h2>Zelf aanpassen of aan de eigenaar vragen</h2>
+  <div class="cards c2">
+    <div class="card"><h3>Duidelijk fout: jij past aan</h3>Gegevens van leden die het scorebord niet nodig heeft, haal je uit het project.</div>
+    <div class="card step"><h3>Een keuze: de eigenaar beslist</h3>Welke licentie? Mogen de voornamen online? Jij meldt het, met de mogelijkheden en je advies.</div>
+  </div>
+</section>
+
+<section class="slide statement">
+  <div class="big">Een agent zoekt snel. <em>Jij</em> kijkt elk punt na.</div>
+  <div class="after step">Pas als alle punten in orde zijn en de eigenaar zijn keuzes maakte, deel je het project.</div>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">M4</span>Het scorebord nakijken voor je het deelt</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Open <code>scorebord4-m4</code>. <code>node test.js</code> en <code>node check.js</code>.</li>
+        <li>Nieuw gesprek, prompt 1: de checklist.</li>
+        <li>Hoogstens zes problemen: terecht of vals alarm? Wie beslist? Bij een vals alarm een streepje.</li>
+        <li>Verplaats de <code>.csv</code> en <code>notities.md</code> naar een nieuwe map <code>quizclub-organisator</code>, buiten <code>scorebord4-m4</code>. Prompt 2, in hetzelfde gesprek: <code>data.js</code>.</li>
+        <li>Controleer: tests, uitvoer, en zoek <code>@</code>.</li>
+        <li>Twee vragen voor de quizclub, met je advies.</li>
+        <li>Welke punten van de checklist zijn nog niet in orde?</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="15">15:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens twee prompts. De keuzes van de club maak je niet zelf.</div></div>
+  </div>
+</section>
+
+<section class="slide exercise" data-section="Afsluiting">
+  <div class="kicker">Jouw beurt · alleen</div>
+  <h2>Werk af en lever in</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol>
+        <li>Werk je invulbestand af: prompts, antwoorden en tabellen.</li>
+        <li>Lever het in via de opdracht <strong>Oefeningen module 7</strong>.</li>
+        <li>Niet klaar? Werk thuis af. Alles staat in de opgave.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="2">02:00</div><button class="no-print">Start de timer</button><div class="how">Je levert alleen het invulbestand in.</div></div>
+  </div>
+</section>
+
+<section class="slide" data-section="Afsluiting">
+  <div class="kicker">Samenvatting</div>
+  <h2>Negen punten om te onthouden</h2>
+  <div class="rules compact nine">
+    <div class="step"><span>Code zonder licentie neem je niet over. Andere code: alleen als de licentie het toelaat.</span></div>
+    <div class="step"><span>“Niet-commercieel” of “persoonlijk gebruik”: niet in een product dat geld opbrengt.</span></div>
+    <div class="step"><span>GDPR: gegevens alleen voor hun doel, alleen wat nodig is, goed beschermd.</span></div>
+    <div class="step"><span>Een agent leest de map die je opent. Gegevens van anderen horen daar niet in.</span></div>
+    <div class="step"><span>Test en toon met verzonnen gegevens. Anonimiseer wat echt is.</span></div>
+    <div class="step"><span>Zegt het AI-beleid niets? Vraag het, en schrijf het op.</span></div>
+    <div class="step"><span>Vermeld AI-gebruik, ook wat je niet controleerde.</span></div>
+    <div class="step"><span>Code die werkt, is niet altijd veilig. Tekst van anderen: <code>textContent</code>.</span></div>
+    <div class="step"><span>Wat duidelijk fout is, pas je aan. Een keuze maakt de eigenaar.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Voor de volgende les</div>
+  <h2>Na de les: oefeningen afwerken en Test jezelf</h2>
+  <div class="cards c3">
+    <div class="card accent"><span class="icon">✍️</span><h3>Oefeningen</h3>Nog niet klaar? Werk je invulbestand thuis af en lever het in via de opdracht <strong>Oefeningen module 7</strong>.</div>
+    <div class="card"><span class="icon">✅</span><h3>Test jezelf</h3>De quizzen 7.1 tot en met 7.5. Ze tellen niet mee.</div>
+    <div class="card"><span class="icon">🔎</span><h3>Extra oefeningen</h3>X1: je instellingen in Copilot. X7: gegevens anonimiseren. X8: tekst van anderen op de pagina.</div>
+  </div>
+  <p class="mt muted">Volgende les: <strong>module 8, AI in je dagelijkse workflow</strong>.</p>
+</section>
+
+<section class="slide title" data-section="">
+  <div class="kicker">AI in Programming · Module 7</div>
+  <h1>Vragen?</h1>
+  <div class="meta">dimatri.godunov@ehb.be</div>
+</section>
+
+</div></div>
+
+<script src="../shared/deck.js"></script>
+</body>
+</html>
