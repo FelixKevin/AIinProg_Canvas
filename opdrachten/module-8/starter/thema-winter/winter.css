@@ -1,0 +1,15 @@
+/* Winter theme for the scoreboard. Load this file after style.css. */
+
+#panel {
+  background: rgba(232, 241, 251, 0.92);
+  border: 1px solid #9db8d6;
+  color: #0b1d33;
+}
+
+#panel h2 {
+  color: #3d5a7a;
+}
+
+#panel .hint {
+  color: #3d5a7a;
+}
