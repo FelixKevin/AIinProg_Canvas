@@ -9,7 +9,7 @@ published: true
 
 In module 8 nam je de website van de quizclub over, in je eigen fork, en maakte je ze klaar voor een collega en een agent. In deze module werk je verder in die fork.
 
-Tot nu toe gebruikte je de agent harness vooral als een chat met een agent die bestanden leest, aanpast en commando's uitvoert. Een agent harness kan meer. Je kan het gesprek sturen met commando's. Je kan een werkwijze één keer opschrijven, zodat de agent ze altijd op dezelfde manier volgt. En je kan de agent nieuwe tools geven: om in een archief te zoeken, een schema te tekenen of een kaart op een bord in Trello te zetten. De twee belangrijkste uitbreidingen zijn **skills** en **MCP**. Een skill beschrijft de stappen van een taak die je vaak doet. Een MCP server geeft de agent nieuwe tools, om met andere programma's en diensten te werken. In deze module leer je hoe ze werken, wat ze opleveren en hoe je ze samen gebruikt. Op het einde zie je hoe een agent met MCP kan misgaan, hoe je veilig werkt, en hoe een agent je helpt om zwakke plekken in je code te vinden.
+Tot nu toe gebruikte je de agent harness vooral als een chat met een agent die bestanden leest, aanpast en commando's uitvoert. Een agent harness kan meer. Je kan het gesprek sturen met commando's. Je kan een werkwijze één keer opschrijven, zodat de agent ze altijd op dezelfde manier volgt. En je kan de agent nieuwe tools geven: om in een archief te zoeken, een schema te tekenen of een kaart op een bord in Trello te zetten. De twee belangrijkste uitbreidingen zijn **skills** en **MCP** (Model Context Protocol, zie [9.4](#9_4)). Een skill beschrijft de stappen van een taak die je vaak doet. Een MCP server geeft de agent nieuwe tools, om met andere programma's en diensten te werken. In deze module leer je hoe ze werken, wat ze opleveren en hoe je ze samen gebruikt. Op het einde zie je hoe een agent met MCP kan misgaan, hoe je veilig werkt, en hoe een agent je helpt om zwakke plekken in je code te vinden.
 
 ### Leerdoelen
 
@@ -234,7 +234,7 @@ description: Legt een beslissing van het bestuur vast in docs/beslissingen/ en i
    aanpaste.
 ```
 
-Het deel tussen de twee lijnen `---` heet de **front matter**. Twee velden zijn verplicht:
+Bovenaan `SKILL.md` staan, tussen twee lijnen `---`, de instellingen van de skill. Dat deel heet de **front matter**. Twee velden zijn verplicht:
 
 - **`name`**: de naam van de skill. Alleen kleine letters, cijfers en streepjes, en precies dezelfde naam als de map. Klopt dat niet, dan laadt de skill misschien niet, en in de chat zie je geen foutmelding. Kijk dan in het venster **Agent Customizations**, bij **Skills**, of hij er staat.
 - **`description`**: wat de skill doet, en wanneer de agent hem gebruikt. Hierop kiest de agent. Een vage beschrijving, zoals "Helpt met documentatie", wordt nooit of te vaak gebruikt.
@@ -253,14 +253,24 @@ Zo kan je veel skills hebben, zonder dat je context vol raakt. Dat is het versch
 
 ### Wie start de skill?
 
-Je kiest in de front matter wie een skill mag starten:
+Een skill kan op twee manieren starten:
 
-| Wat zet je in de front matter? | Wie start de skill? | Voorbeeld |
-| --- | --- | --- |
-| niets | de agent als je vraag over die taak gaat, en jij met `/naam` | een werkwijze voor een soort taak, zoals een beslissing vastleggen |
-| `disable-model-invocation: true` | alleen jij, met `/naam` | een werkwijze die je zelf wil starten, zoals een controle voor een commit |
+- **De agent start hem**, als je vraag over de taak in de beschrijving gaat. Je schrijft bijvoorbeeld "Het bestuur besliste dat ...", en de agent laadt `beslissing-vastleggen`.
+- **Jij start hem**, met `/naam` in de chat, bijvoorbeeld `/beslissing-vastleggen`.
 
-Een skill die alleen jij start, is een vaste **workflow**: een reeks stappen die je met één commando laat uitvoeren.
+Zonder extra instelling kan het allebei. Wil je dat alleen jij de skill start, zet dan in de front matter ook `disable-model-invocation: true`. Zo ziet dat eruit voor de skill `controleer` uit de oefeningen:
+
+```markdown
+---
+name: controleer
+description: Controleert de wijzigingen sinds de laatste commit, voor de gebruiker een commit maakt. Verandert niets.
+disable-model-invocation: true
+---
+```
+
+`disable-model-invocation: true` betekent: het model mag deze skill niet zelf starten. De agent volgt de stappen alleen als jij `/controleer` typt.
+
+Waarom zou je dat willen? Sommige stappen wil je alleen op een moment dat jij kiest. Een controle voor een commit doe je net voor je commit, niet midden in een andere taak. Een skill die alleen jij start, heet een vaste **workflow**: een reeks stappen die je met één commando laat uitvoeren.
 
 ### Een skill testen
 
@@ -351,7 +361,7 @@ Feedback D: Een andere naam verandert niets aan wat het script doet (zie 9.3).
 
 De ingebouwde tools van een agent harness werken met je bestanden, je terminal en het web. Wil je dat een agent met een ander programma of een andere dienst werkt, zoals Trello, GitHub, een database of een tekenprogramma, dan heeft hij daar tools voor nodig. Daarvoor is er MCP. Een skill beschrijft de stappen van een taak, maar geeft de agent geen nieuwe tools. Een MCP server doet dat wel.
 
-**MCP** (Model Context Protocol) is een open standaard: een afspraak over hoe een agent harness en een ander programma met elkaar praten. Het programma heet een **MCP server**. Het biedt tools aan. De agent harness heet de **MCP client**: hij vraagt welke tools er zijn, en roept ze op. Elke tool heeft een naam, een beschrijving en een input.
+**MCP** (Model Context Protocol) is een open standaard: een afspraak over hoe een agent harness en een ander programma met elkaar praten. De naam zegt wat het doet: een *protocol* is een vaste afspraak over hoe twee programma's berichten uitwisselen, en die afspraak brengt extra *context* naar het *model*: welke tools er zijn, en wat ze teruggeven. Het programma heet een **MCP server**. Het biedt tools aan. De agent harness heet de **MCP client**: hij vraagt welke tools er zijn, en roept ze op. Elke tool heeft een naam, een beschrijving en een input.
 
 ### Hoe een tool call verloopt
 
@@ -379,16 +389,16 @@ Een lokale server kan alles wat een programma op je computer kan: bestanden leze
 
 ### Waarom een tool en geen script?
 
-In [8.3](./module-8.md#8_3) zag je drie manieren om een vraag over het archief te beantwoorden. Met MCP komt er een vierde bij:
+In [8.3](./module-8.md#8_3) zag je drie manieren om een vraag over het archief te beantwoorden, zoals "Wie haalde het vaakst goud?". Met MCP komt er een vierde bij. Het grote verschil is wie het tellen doet:
 
-| Wat de agent doet | Wat er in de context komt | Het antwoord |
-| --- | --- | --- |
-| het hele bestand lezen en zelf tellen | alle 2 135 regels | onzeker: een LLM is geen rekenmachine |
-| in het bestand zoeken | de regels die hij vindt | goed voor een vraag over één speler of één avond |
-| een klein script schrijven en uitvoeren | het script en de uitvoer | exact, als het script klopt. Elke keer een nieuw script |
-| een tool van een MCP server gebruiken | de tool call en het antwoord: een paar regels | exact, als de tool klopt. Altijd dezelfde berekening, die je één keer controleerde |
+| Wat de agent doet | Wie telt? | Wat komt er in de context? | Kan je het antwoord vertrouwen? |
+| --- | --- | --- | --- |
+| alle 2 135 regels lezen | het model zelf | alle 2 135 regels | niet zeker: een LLM is geen rekenmachine |
+| in het bestand zoeken | het model, met de regels die hij vond | de regels die hij vindt | voor een vraag over één speler of één avond wel |
+| een klein script schrijven en uitvoeren | een script dat de agent op dat moment schrijft | het script en de uitvoer | alleen als het script klopt. Elke vraag geeft een nieuw script, dat je opnieuw controleert |
+| een tool van een MCP server gebruiken | de code van de MCP server | de tool call en het antwoord: een paar regels | ja, als de tool klopt. Die code controleer je één keer, en ze is bij elke vraag dezelfde |
 
-Een tool is dus een script dat je één keer schrijft en controleert, met een beschrijving voor het model. De agent hoeft het niet te zoeken: de tool staat in zijn lijst.
+Met een tool controleer je de berekening dus één keer, bijvoorbeeld met `probeer.js` (zie [9.5](#9_5)). Daarna gebruikt de agent bij elke vraag dezelfde code. Hij hoeft die code niet te zoeken of te schrijven: de tool staat in zijn lijst.
 
 ### Waarom MCP?
 

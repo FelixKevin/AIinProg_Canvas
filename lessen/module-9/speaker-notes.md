@@ -97,11 +97,11 @@ Prompts per exercise: E1 two, M1 two, M2 one, M3 two, M4 four, M5 none, M6 four.
 
 **18 · A skill example.** The `beslissing-vastleggen` skill from the text. Point at the last line: change no code, no commit.
 
-**19 · `name` and `description`** (1 step). The name equals the folder, lowercase. The description is what the agent chooses on.
+**19 · `name` and `description`** (1 step). The front matter is the block at the top of `SKILL.md`, between two `---` lines: the settings of the skill. Every course page in this repo has one too. The name equals the folder, lowercase. The description is what the agent chooses on.
 
 **20 · Three steps into the context** (steps).
 
-**21 · Who starts the skill** (2 steps). `disable-model-invocation: true`: only you. That is a workflow.
+**21 · Who starts the skill** (2 steps). Two ways to start a skill: the agent starts it when the question is about that task, or you type `/naam`. Without an extra setting both work. `disable-model-invocation: true` means the model may not start it by itself: only you, with `/naam`. Why: some steps belong at a moment you choose, such as a check right before a commit. A skill only you start is a workflow. M1 asks students why `controleer` has this line.
 
 **22 · M1, 20 min, two prompts.** Watch for: the skill not in the `/` list (folder name, `name` in the front matter); "Klaar voor een commit" despite Emma's 21: that is the learning point of step 4, a check by a model is not a test. Students throw the change to `scores.json` away with Discard Changes or `git restore`: that is intended.
 
@@ -119,7 +119,7 @@ Prompts per exercise: E1 two, M1 two, M2 one, M3 two, M4 four, M5 none, M6 four.
 
 **29 · Local or remote** (1 step). Cut when late.
 
-**30 · A fourth way** (1 step). The 8.3 table plus a tool. "A script you check once, with a description for the model."
+**30 · A fourth way** (1 step). The 8.3 question ("Wie haalde het vaakst goud?") answered four ways. Read the middle column, "Wie telt?": the model itself, the model on what it found, a script the agent writes now, or the code of the MCP server. Only the last one is code you checked once (in M2 with `probeer.js`) that stays the same for every question. A new script must be checked every time.
 
 **31 · Section 9.5.** Explain once why this server exists: we wrote it for the course, it is small, they can read it and test it without an agent.
 

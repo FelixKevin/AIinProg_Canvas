@@ -222,7 +222,7 @@
 </section>
 
 <section class="slide">
-  <div class="kicker">De <span class="term">front matter</span>: het deel tussen de twee lijnen ---</div>
+  <div class="kicker">Bovenaan SKILL.md, tussen twee lijnen ---: de <span class="term">front matter</span></div>
   <h2>Op de naam en de beschrijving kiest de agent</h2>
   <div class="cards c2">
     <div class="card"><h3><code>name</code></h3>Kleine letters, cijfers en streepjes. Precies de naam van de map. Anders laadt de skill misschien niet, zonder foutmelding.</div>
@@ -244,13 +244,10 @@
 <section class="slide">
   <div class="kicker">Wie start de skill?</div>
   <h2>Een vaste <span class="term">workflow</span> start je zelf</h2>
-  <table class="t tight">
-    <thead><tr><th>Wat zet je in de front matter?</th><th>Wie start hem?</th><th>Voorbeeld</th></tr></thead>
-    <tbody>
-      <tr><td>niets</td><td>de agent als je vraag over die taak gaat, en jij met <code>/naam</code></td><td>een beslissing vastleggen</td></tr>
-      <tr class="step hl"><td><code>disable-model-invocation: true</code></td><td>alleen jij, met <code>/naam</code></td><td>een controle voor een commit</td></tr>
-    </tbody>
-  </table>
+  <div class="cards c2">
+    <div class="card"><h3>Zonder extra instelling</h3>De agent start de skill als je vraag over die taak gaat. Jij kan hem ook starten, met <code>/naam</code>.</div>
+    <div class="card accent step"><h3><code>disable-model-invocation: true</code></h3>Het model mag de skill niet zelf starten. Alleen jij, met <code>/naam</code>. Zoals een controle voor een commit.</div>
+  </div>
   <p class="mt muted step">Ook een skill is geen garantie. Je kijkt nog altijd na wat de agent deed.</p>
 </section>
 
@@ -338,15 +335,15 @@
 </section>
 
 <section class="slide">
-  <div class="kicker">In 8.3 waren er drie manieren. Nu een vierde.</div>
-  <h2>Een tool is een script dat je één keer controleert</h2>
+  <div class="kicker">In 8.3 zag je drie manieren om een vraag over het archief te beantwoorden. Nu een vierde.</div>
+  <h2>Met een tool telt code die je één keer controleerde</h2>
   <table class="t tight">
-    <thead><tr><th>Wat de agent doet</th><th>In de context</th><th>Het antwoord</th></tr></thead>
+    <thead><tr><th>Wat de agent doet</th><th>Wie telt?</th><th>Kan je het antwoord vertrouwen?</th></tr></thead>
     <tbody>
-      <tr><td>alles lezen en tellen</td><td>2 135 regels</td><td>onzeker</td></tr>
-      <tr><td>zoeken</td><td>de regels die hij vindt</td><td>goed voor één speler</td></tr>
-      <tr><td>een script schrijven</td><td>het script en de uitvoer</td><td>exact, elke keer een nieuw script</td></tr>
-      <tr class="hl step"><td>een tool gebruiken</td><td>de tool call en het antwoord</td><td>exact, altijd dezelfde berekening</td></tr>
+      <tr><td>alle 2 135 regels lezen</td><td>het model zelf</td><td>niet zeker: een model telt niet betrouwbaar</td></tr>
+      <tr><td>zoeken in het bestand</td><td>het model, met de regels die hij vond</td><td>voor één speler of één avond wel</td></tr>
+      <tr><td>een script schrijven</td><td>een script dat de agent nu schrijft</td><td>alleen als je dat nieuwe script controleert, elke keer</td></tr>
+      <tr class="hl step"><td>een tool gebruiken</td><td>de code van de MCP server</td><td>ja: je controleerde die code één keer, en ze is altijd dezelfde</td></tr>
     </tbody>
   </table>
 </section>
