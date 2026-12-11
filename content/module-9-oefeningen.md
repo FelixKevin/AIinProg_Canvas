@@ -213,7 +213,7 @@ Je maakt een skill die een spelersprofiel maakt, met de cijfers van de MCP serve
 ```markdown
 ---
 name: spelersprofiel
-description: {wat de skill maakt}. Gebruik dit als {wanneer de skill past}.
+description: {wat de skill maakt}. Gebruik dit als {voor welke taak de skill is}.
 argument-hint: {wat de gebruiker na /spelersprofiel typt}
 ---
 
@@ -260,7 +260,7 @@ In M5 van module 8 bouwde je een quizspel. Elke quizavond heeft nieuwe vragen no
 
 1. **Begin op `main`, en maak de branch `skill-quiz`.** Is je spel uit module 8 nog niet af? Maak het eerst af, tot en met de merge.
 2. **Doe het eerst zonder skill.** Laat elke quiz in een eigen bestand komen, bijvoorbeeld `quizzen/dieren.json`. Leest je spel maar één bestand? Laat de agent dan eerst een keuze toevoegen: welke quiz speel je? Vraag de agent daarna om tien vragen over een onderwerp, in de vorm die je spel leest. Doe het nog eens, met een ander onderwerp. Wat moest je de tweede keer opnieuw typen? Noteer het.
-3. **Maak er een skill van**: `.github/skills/quiz-maken/SKILL.md`. Zet erin wat je telkens opnieuw typte: waar de quiz komt, in welke vorm, hoeveel vragen, en wat de agent niet mag doen. Schrijf een `description` die zegt wanneer de skill past.
+3. **Maak er een skill van**: `.github/skills/quiz-maken/SKILL.md`. Zet erin wat je telkens opnieuw typte: waar de quiz komt, in welke vorm, hoeveel vragen, en wat de agent niet mag doen. Schrijf een `description` die zegt voor welke taak de skill is.
 4. **Een skill kan ook met een tekst van jou werken.** Zet een artikel, bijvoorbeeld van Wikipedia, in een bestand in je project, en laat de skill er vragen over maken. Zet in de skill dat elk antwoord in die tekst moet staan, en dat de agent niets verzint. Een tekst van iemand anders heeft een licentie: zet de bron in het quizbestand (zie [7.1](./module-7.md#7_1)).
 5. **Controleer.** Kies drie vragen. Staat het juiste antwoord echt in de tekst? Speel de quiz in je spel. Typ `git status`: veranderde de skill alleen wat hij mocht?
 6. Maak een commit, voeg de branch bij `main`, en push.

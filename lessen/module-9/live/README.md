@@ -75,7 +75,7 @@ Type in the chat:
 - The agent harness loads the skill. The model calls `avond_uitslag` with `datum: 2024-03-15`: approve. Expected result: Marie and Arne both have 32. Marie stands first: 19 in round 2 against Arne's 16. Say: "The server applies the tie rule from the README, not the model."
 - Then `speler_overzicht` with `naam: Marie`: 48 quiz nights, best total 40 (2021-03-19), 17 gold, 20 silver, 11 bronze.
 - The agent writes `blog/2024-03-15.md`. Run `git status --short`: only `?? blog/`. Open the file and check two numbers against the tool answers in the chat.
-- If the agent writes a weetje that is not in the tool answers: "Step 4 of the skill says: only names and numbers from the tools. A skill is a request to the model, not a boundary. This is why you check."
+- If the agent writes a weetje that is not in the tool answers: "Step 4 of the skill says: only names and numbers from the tools. What is in a skill is no guarantee: the model usually follows it, not always. This is why you check."
 
 ## Slide 55 · an agent looks for weak spots (about 4 min)
 

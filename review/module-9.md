@@ -41,6 +41,16 @@ Four review agents (didactics and accuracy, for modules 8 and 9) read the draft.
 - **`node_modules`:** `git status` folds a new untracked folder into one line (`?? mcp/`), so the old check could never show `mcp/node_modules/`. The starter now ships `mcp/.gitignore` with `node_modules/`, and the text and M2 use `git check-ignore mcp/node_modules`. Tested in a fresh clone: it prints `mcp/node_modules`, and `git add -n .` lists only the five `mcp` files.
 - **Exercises:** honest times, Excalidraw moved forward (it is now M3, the skill is M4), M2 checks one package and has no decision record, M4 has a SKILL.md skeleton, M5 is homework, and "Kom je net van module 8?" gets students onto a clean `main`.
 
+## Plain wording (teacher request, 2026-12-11)
+
+Several phrases were confusing in Dutch, also for the teacher, so they are replaced with literal wording. Text, slides, speaker notes, quizzes 9.1, 9.3, 9.4, 9.6 and 9.7 (ids unchanged, no attempts yet) and the exercise page.
+
+- "Een regel is geen grens" / "Een grens stelt de agent harness": "regel" also means a line of text, "grens" is not natural here, and the word order is ambiguous. Now: "Wat in `AGENTS.md` staat, is geen garantie. Wat de agent zeker niet mag doen, stel je in in de agent harness: je permissions, en welke tools aan staan."
+- "Een skill is het recept, MCP geeft de agent extra handen" (intro, slide 4, slide 25, heading 9.6, summary, quiz 9.6 feedback): metaphors removed. Now: a skill describes the steps, a MCP server gives the agent new tools. Heading 9.6 is "Skills en MCP samen" (anchor `#9_6` unchanged).
+- "als de taak past", "wanneer de skill past": now "als je vraag over die taak gaat", "voor welke taak de skill is". "Die regel past de server toe": now "Die regel zit in de server, niet in het model".
+- Slides: "beslissen alles", "niets extra / Past bij", "Dan mag het langer", "Hoe nuttiger, hoe beter je nakijkt", "Goed / Mis", "het lukt niet meer", "Commit voor, diff na" rewritten in full sentences.
+- Not changed: "regels" for lines of a file and "de regels van de quiz" are used course-wide; once the `AGENTS.md` statement no longer says "regel", the two meanings no longer meet in one sentence.
+
 ## Facts checked against the documentation (2026-12-05, rechecked 2026-12-10)
 
 - **VS Code 1.143 (2026-10-21)** made the new Copilot harness the default. **1.146** deprecated the old harness, now called "Local", which will be removed in February 2027. 1.150 is current (2026-12-09).

@@ -4,7 +4,7 @@ Notes for the lecturer. Slides: [slides.html](slides.html). Slide numbers match 
 
 **What this lecture covers.** The afternoon after module 8, in the same fork of the quiz club website. Students extend their agent harness, and end with security:
 
-1. **The parts** (9.1): a tool is an action the agent harness runs for the model; `AGENTS.md`, skills and MCP servers, and when each comes into the context; a rule is not a boundary.
+1. **The parts** (9.1): a tool is an action the agent harness runs for the model; `AGENTS.md`, skills and MCP servers, and when each comes into the context; what is in `AGENTS.md` is no guarantee.
 2. **Commands and context** (9.2): `/plan`, `/compact` with focus text, `/clear`; a new chat is not empty; choosing tools.
 3. **Skills** (9.3): a folder with `SKILL.md`; `name` and `description`; progressive loading; a workflow you start yourself with `disable-model-invocation: true`.
 4. **MCP** (9.4): MCP gives the agent tools for other programs; server, client, tool call; local and remote; why a tool and not a script.
@@ -17,7 +17,7 @@ The order in class differs from the text in one place: 9.7 (Excalidraw) comes be
 
 **Why our own MCP server?** `opdrachten/module-9/starter/mcp/server.js` is a small server (about 160 lines) written for this course. Students do not write it: they copy the folder, run `probeer.js`, and add ten lines of `.mcp.json`. It is the only MCP server they can see completely: they can open the code, test it without an agent, and it answers the archive question from 8.3 exactly. It needs no account, no network and no money. Excalidraw then shows the same idea with a server on the internet.
 
-**The image that ties it together.** Slide 4: a skill is the recipe, MCP gives the agent extra hands. Slide titles stay literal; the image is for what you say.
+**The idea that ties it together.** Slide 4: a skill describes the steps, MCP gives the agent new tools. The slides use no metaphors (no "recipe" or "hands"): many students are not native speakers, and a Dutch metaphor costs them more than it helps.
 
 **Hands-on.** About 80 minutes of student work in class: E1 15, M1 20, M2 30, M3 15. M4 (own skill with tools, about 30 minutes), M5 (review a server of another club, no AI) and M6 (a skill that makes a new quiz for their own quiz game from module 8 M5, also from a pasted article) are homework. No debrief: when the timer ends, move on.
 
@@ -67,7 +67,7 @@ Prompts per exercise: E1 two, M1 two, M2 one, M3 two, M4 four, M5 none, M6 four.
 
 **3 · Clean `main`** (3 steps). Give them two minutes to do it now. `.env` in the list? First a `.gitignore` (by now the evidence from module 8 E1 is already in their fill-in file). Work in progress goes in a commit on a branch, not on `main`. Then `git switch main`.
 
-**4 · Statement: recipe and extra hands** (1 step). The idea of the afternoon.
+**4 · Statement: a skill describes the steps, MCP gives new tools** (1 step). The idea of the afternoon.
 
 **5 · Agenda.** The `mcp` folder from the starter files is only needed in M2. M4, M5 and M6 are homework.
 
@@ -77,7 +77,7 @@ Prompts per exercise: E1 two, M1 two, M2 one, M3 two, M4 four, M5 none, M6 four.
 
 **8 · Three parts** (2 steps). `AGENTS.md`, skill, MCP server, and when each is in the context. Custom agents exist too: extra X5.
 
-**9 · Statement: a rule is not a boundary** (1 step). A rule in `AGENTS.md` or a skill is a request. Permissions and tool selection are enforced by the agent harness.
+**9 · Statement: what is in `AGENTS.md` is no guarantee** (1 step). The model usually follows what is in `AGENTS.md` or a skill, but not always. What the agent must never do, you set in the agent harness: permissions and which tools are on. The harness enforces those, whatever the model does. Example: "Verander server.js niet" in `AGENTS.md` is text in the context; a custom agent without an edit tool cannot change the file at all. Link back to this morning: the winter theme's hidden instruction was also just text in the context.
 
 **10 · Check the date of what you read** (1 step). Most material online is about the old harness, Local. Cut when late.
 
@@ -109,7 +109,7 @@ Prompts per exercise: E1 two, M1 two, M2 one, M3 two, M4 four, M5 none, M6 four.
 
 **24 · Section 9.4.** Ask the question: in E1 the agent read or searched 2 135 lines. Can that be faster, and surely right?
 
-**25 · Tools for other programs** (2 steps). Built-in tools, a skill (the recipe), MCP (extra hands).
+**25 · Tools for other programs** (2 steps). Built-in tools; a skill (the steps of a task, in a file); MCP (new tools for another program or service).
 
 **26 · MCP, server, client** (2 steps). An open standard; the same server works in other agent harnesses.
 
@@ -151,7 +151,7 @@ Prompts per exercise: E1 two, M1 two, M2 one, M3 two, M4 four, M5 none, M6 four.
 
 **43 · M3, 15 min, two prompts.** The exercise page gives the full `.mcp.json` with both servers. Watch for students who still have an absolute path from M2: they keep it.
 
-**44 · Section 9.6.** Back to the recipe and the hands.
+**44 · Section 9.6.** Back to slide 4: the skill gives the steps, the tools give the numbers.
 
 **45 · Three approaches** (2 steps). Only a skill with tools gives the same form and exact numbers.
 

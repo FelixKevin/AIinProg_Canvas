@@ -9,7 +9,7 @@ published: true
 
 In module 8 nam je de website van de quizclub over, in je eigen fork, en maakte je ze klaar voor een collega en een agent. In deze module werk je verder in die fork.
 
-Tot nu toe gebruikte je de agent harness vooral als een chat met een agent die bestanden leest, aanpast en commando's uitvoert. Een agent harness kan meer. Je kan het gesprek sturen met commando's. Je kan een werkwijze één keer opschrijven, zodat de agent ze altijd op dezelfde manier volgt. En je kan de agent nieuwe tools geven: om in een archief te zoeken, een schema te tekenen of een kaart op een bord in Trello te zetten. De twee belangrijkste uitbreidingen zijn **skills** en **MCP**. Een skill is een recept: de stappen van een taak die je vaak doet. MCP geeft de agent extra handen: tools om met andere programma's en diensten te werken. In deze module leer je hoe ze werken, wat ze opleveren en hoe je ze samen gebruikt. Op het einde zie je hoe een agent met MCP kan misgaan, hoe je veilig werkt, en hoe een agent je helpt om zwakke plekken in je code te vinden.
+Tot nu toe gebruikte je de agent harness vooral als een chat met een agent die bestanden leest, aanpast en commando's uitvoert. Een agent harness kan meer. Je kan het gesprek sturen met commando's. Je kan een werkwijze één keer opschrijven, zodat de agent ze altijd op dezelfde manier volgt. En je kan de agent nieuwe tools geven: om in een archief te zoeken, een schema te tekenen of een kaart op een bord in Trello te zetten. De twee belangrijkste uitbreidingen zijn **skills** en **MCP**. Een skill beschrijft de stappen van een taak die je vaak doet. Een MCP server geeft de agent nieuwe tools, om met andere programma's en diensten te werken. In deze module leer je hoe ze werken, wat ze opleveren en hoe je ze samen gebruikt. Op het einde zie je hoe een agent met MCP kan misgaan, hoe je veilig werkt, en hoe een agent je helpt om zwakke plekken in je code te vinden.
 
 ### Leerdoelen
 
@@ -17,7 +17,7 @@ Na deze module kan je:
 
 - de onderdelen van een agent harness benoemen, en zeggen wanneer ze in de context komen;
 - met commando's in de chat een plan vragen, een gesprek samenvatten of opnieuw beginnen;
-- een skill schrijven, met een beschrijving die zegt wanneer de skill past;
+- een skill schrijven, met een beschrijving die zegt voor welke taak de skill is;
 - uitleggen wat MCP is: wat een MCP server, een tool en een MCP client zijn, en hoe een tool call verloopt;
 - een MCP server aansluiten op je project, hem testen zonder agent, en zijn antwoorden controleren;
 - een skill schrijven die de tools van een MCP server gebruikt, en uitleggen wat dat oplevert;
@@ -37,7 +37,7 @@ Je kan de agent harness uitbreiden met bestanden in je project:
 | Onderdeel | Wat het is | Waar het staat | Wanneer het in de context komt |
 | --- | --- | --- | --- |
 | instructiebestand | vaste afspraken voor het project | `AGENTS.md` | bij elk gesprek, volledig |
-| skill | een werkwijze voor één soort taak, met bestanden erbij | `.github/skills/naam/SKILL.md` | eerst alleen de naam en de beschrijving. De rest als de taak past, of als jij `/naam` typt |
+| skill | een werkwijze voor één soort taak, met bestanden erbij | `.github/skills/naam/SKILL.md` | eerst alleen de naam en de beschrijving. De rest als je vraag over die taak gaat, of als jij `/naam` typt |
 | MCP server | een programma dat de agent nieuwe tools geeft | `.mcp.json` | de beschrijving van elke tool, bij elk gesprek. Het resultaat als de agent een tool gebruikt |
 
 Het `AGENTS.md` ken je uit [8.2](./module-8.md#8_2). Skills en MCP servers zijn het onderwerp van deze module: skills in [9.3](#9_3), MCP in [9.4](#9_4) en [9.5](#9_5), en hoe ze samenwerken in [9.6](#9_6). Er bestaan nog andere onderdelen, zoals een **custom agent**: een agent met een eigen rol en een beperkte set tools. Die zie je in de extra oefeningen.
@@ -46,7 +46,7 @@ Drie dingen gelden voor alle onderdelen.
 
 - **Het zijn tekstbestanden in je repository.** Ze zitten in Git, je ziet elke wijziging in de diff, en een collega krijgt ze mee (zie [8.1](./module-8.md#8_1)).
 - **Alles wat in de context komt, kost plaats en tokens** (zie [1.4](./module-1.md#1_4)). Daarom laadt een skill pas volledig als hij nodig is. En daarom zet je alleen de tools aan die je nodig hebt.
-- **Een regel is geen grens.** Een regel in `AGENTS.md` of in een skill is een vraag aan het model: het volgt ze meestal, maar niet altijd (zie [8.5](./module-8.md#8_5)). Een custom agent zonder tool om bestanden aan te passen, kan geen bestanden aanpassen: dat regelt de agent harness zelf.
+- **Wat in `AGENTS.md` staat, is geen garantie.** Het model volgt wat in `AGENTS.md` of in een skill staat meestal, maar niet altijd (zie [8.5](./module-8.md#8_5)). Wat de agent zeker niet mag doen, stel je in in de agent harness: je permissions, en welke tools aan staan. Een custom agent zonder tool om bestanden aan te passen, kan geen bestanden aanpassen. Dat regelt de agent harness zelf, wat het model ook doet.
 
 ::: info
 **Zoek je online uitleg op?** Sinds oktober 2026 gebruikt Visual Studio Code standaard een nieuwe versie van de agent harness van GitHub Copilot. De oude versie heet nu **Local**, en verdwijnt in februari 2027. Veel uitleg online gaat nog over die oude versie. In de nieuwe versie gebruik je skills in plaats van prompt files (`.prompt.md`), en `.mcp.json` in plaats van `.vscode/mcp.json`. `@workspace` heb je niet nodig: de agent zoekt zelf in je project.
@@ -65,7 +65,7 @@ Vraag: Wanneer komt dit in de context van het model?
 Indeling:
   AGENTS.md → bij elk gesprek
   De naam en de beschrijving van een skill → bij elk gesprek
-  De stappen in SKILL.md → alleen als de taak past, of als je /naam typt
+  De stappen in SKILL.md → alleen als je vraag over die taak gaat, of als je /naam typt
   Het antwoord van een tool van een MCP server → alleen als de agent die tool gebruikt
   De beschrijving van een tool die aan staat → bij elk gesprek
 Feedback: AGENTS.md (volledig), de naam en beschrijving van elke skill en de beschrijving van elke tool die aan staat, zitten bij elk gesprek in de context. De stappen van een skill en het antwoord van een tool komen er pas in als ze nodig zijn (zie 9.1).
@@ -88,15 +88,15 @@ Sectie: 9.1
 Type: meerkeuze
 Vraag: In AGENTS.md staat "Verander server.js niet." Je wil zeker zijn dat een agent dat bestand niet aanpast. Wat is juist? Kies één antwoord.
 Opties:
-  A. De regel in AGENTS.md is genoeg: een agent volgt elke regel.
-  B. De regel helpt, maar het is een vraag aan het model. Een grens stel je in met de agent harness, bijvoorbeeld met je permissions of met een custom agent zonder tool om bestanden aan te passen.
+  A. Die zin in AGENTS.md is genoeg: een agent volgt alles wat in AGENTS.md staat.
+  B. De zin helpt, maar het is geen garantie: het model volgt hem meestal, niet altijd. Zeker ben je pas met een instelling in de agent harness, bijvoorbeeld je permissions of een custom agent zonder tool om bestanden aan te passen.
   C. Je zet server.js in de .gitignore.
-  D. Je schrijft de regel twee keer in AGENTS.md.
+  D. Je schrijft de zin twee keer in AGENTS.md.
 Juist: B
-Feedback A: Een model volgt een regel meestal, maar niet altijd (zie 9.1 en 8.5).
-Feedback B: Juist. Een regel is geen grens. Wat de agent harness zelf regelt, kan het model niet overslaan (zie 9.1).
+Feedback A: Een model volgt wat in AGENTS.md staat meestal, maar niet altijd (zie 9.1 en 8.5).
+Feedback B: Juist. Wat in AGENTS.md staat, is geen garantie. Wat de agent harness zelf regelt, kan het model niet overslaan (zie 9.1).
 Feedback C: De .gitignore is er voor Git. Een agent kan het bestand nog altijd lezen en aanpassen (zie 8.1).
-Feedback D: Een regel twee keer schrijven maakt ze niet sterker. Het kost wel plaats in de context (zie 9.1).
+Feedback D: Een zin twee keer schrijven maakt hem niet sterker. Het kost wel plaats in de context (zie 9.1).
 
 Sectie: 9.1
 Type: juist/fout
@@ -246,7 +246,7 @@ Daaronder staan de stappen. Je schrijft ze zoals een goede prompt (zie [2.1](./m
 Een skill komt in drie stappen in de context:
 
 1. Bij het begin van elk gesprek krijgt het model alleen de naam en de beschrijving van elke skill. Dat zijn een paar regels per skill.
-2. Past een vraag bij de beschrijving, dan laadt de agent de rest van `SKILL.md`. Jij kan dat ook vragen, met `/beslissing-vastleggen` in de chat.
+2. Gaat je vraag over de taak in de beschrijving, dan laadt de agent de rest van `SKILL.md`. Jij kan dat ook vragen, met `/beslissing-vastleggen` in de chat.
 3. Verwijst `SKILL.md` naar een ander bestand, zoals `sjabloon.md`, dan leest de agent dat bestand pas als hij het nodig heeft.
 
 Zo kan je veel skills hebben, zonder dat je context vol raakt. Dat is het verschil met `AGENTS.md`: dat staat altijd volledig in de context. Zet in `AGENTS.md` dus wat altijd geldt, en in een skill wat bij één soort taak hoort.
@@ -255,9 +255,9 @@ Zo kan je veel skills hebben, zonder dat je context vol raakt. Dat is het versch
 
 Je kiest in de front matter wie een skill mag starten:
 
-| Front matter | Wie start de skill? | Past bij |
+| Wat zet je in de front matter? | Wie start de skill? | Voorbeeld |
 | --- | --- | --- |
-| niets extra | de agent als de vraag past, en jij met `/naam` | een werkwijze voor een soort taak, zoals een beslissing vastleggen |
+| niets | de agent als je vraag over die taak gaat, en jij met `/naam` | een werkwijze voor een soort taak, zoals een beslissing vastleggen |
 | `disable-model-invocation: true` | alleen jij, met `/naam` | een werkwijze die je zelf wil starten, zoals een controle voor een commit |
 
 Een skill die alleen jij start, is een vaste **workflow**: een reeks stappen die je met één commando laat uitvoeren.
@@ -289,7 +289,7 @@ Een skill blijft een vraag aan het model (zie [9.1](#9_1)). Je kijkt dus nog alt
 
 Je vindt skills van anderen online, en in de **Customization Marketplace** van Visual Studio Code. Een skill kan scripts bevatten die de agent uitvoert. Een skill van iemand anders is dus code van iemand anders: je leest alle bestanden voor je hem toevoegt, en je kijkt naar de licentie (zie [7.1](./module-7.md#7_1) en [8.5](./module-8.md#8_5)).
 
-Dit betekent voor jou: typ je dezelfde stappen voor de derde keer in een prompt, maak er dan een skill van. Hou `SKILL.md` kort en concreet, schrijf een beschrijving die zegt wanneer de skill past, en test hem in een nieuw gesprek.
+Dit betekent voor jou: typ je dezelfde stappen voor de derde keer in een prompt, maak er dan een skill van. Hou `SKILL.md` kort en concreet, schrijf een beschrijving die zegt voor welke taak de skill is, en test hem in een nieuw gesprek.
 
 ### Test jezelf 9.3 – Skills {#test-jezelf-9-3-skills}
 
@@ -313,11 +313,11 @@ Type: meerkeuze
 Vraag: Waarop beslist de agent of hij een skill gebruikt? Kies één antwoord.
 Opties:
   A. Op de naam van de map alleen.
-  B. Op de beschrijving in de front matter: wat de skill doet en wanneer hij past.
+  B. Op de beschrijving in de front matter: wat de skill doet en voor welke taak hij is.
   C. Op de lengte van SKILL.md.
   D. Op de datum waarop je de skill maakte.
 Juist: B
-Feedback A: De naam helpt, maar de beschrijving zegt wanneer de skill past (zie 9.3).
+Feedback A: De naam helpt, maar de beschrijving zegt voor welke taak de skill is (zie 9.3).
 Feedback B: Juist. Bij het begin van het gesprek ziet het model alleen de naam en de beschrijving. Daarop kiest het (zie 9.3).
 Feedback C: De rest van SKILL.md ziet het model pas als het de skill al koos (zie 9.3).
 Feedback D: De datum speelt geen rol (zie 9.3).
@@ -349,7 +349,7 @@ Feedback D: Een andere naam verandert niets aan wat het script doet (zie 9.3).
 
 ## 9.4 MCP: nieuwe tools voor je agent
 
-De ingebouwde tools van een agent harness werken met je bestanden, je terminal en het web. Wil je dat een agent met een ander programma of een andere dienst werkt, zoals Trello, GitHub, een database of een tekenprogramma, dan heeft hij daar tools voor nodig. Daarvoor is er MCP. Een skill is het recept, en de ingebouwde tools zijn de handen van de agent. MCP geeft hem extra handen.
+De ingebouwde tools van een agent harness werken met je bestanden, je terminal en het web. Wil je dat een agent met een ander programma of een andere dienst werkt, zoals Trello, GitHub, een database of een tekenprogramma, dan heeft hij daar tools voor nodig. Daarvoor is er MCP. Een skill beschrijft de stappen van een taak, maar geeft de agent geen nieuwe tools. Een MCP server doet dat wel.
 
 **MCP** (Model Context Protocol) is een open standaard: een afspraak over hoe een agent harness en een ander programma met elkaar praten. Het programma heet een **MCP server**. Het biedt tools aan. De agent harness heet de **MCP client**: hij vraagt welke tools er zijn, en roept ze op. Elke tool heeft een naam, een beschrijving en een input.
 
@@ -359,7 +359,7 @@ In [9.5](#9_5) krijgt je fork een MCP server voor het archief van de quizclub. H
 
 1. De agent harness start de MCP server, en vraagt welke tools hij heeft.
 2. De namen en de beschrijvingen van die tools komen in de context, bij elke vraag.
-3. Je vraagt: "Hoeveel quizavonden speelde Emma mee?" Het model ziet dat `speler_overzicht` past, en schrijft een verzoek: de tool `speler_overzicht`, met als input `naam: Emma`. Dat verzoek heet een **tool call**.
+3. Je vraagt: "Hoeveel quizavonden speelde Emma mee?" Het model ziet dat `speler_overzicht` bij die vraag hoort, en schrijft een verzoek: de tool `speler_overzicht`, met als input `naam: Emma`. Dat verzoek heet een **tool call**.
 4. De agent harness toont je de tool call, en vraagt je toestemming.
 5. De MCP server voert de tool uit, en geeft een tekst terug.
 6. Die tekst komt in de context. Het model schrijft daarmee zijn antwoord.
@@ -421,7 +421,7 @@ Type: meerkeuze
 Vraag: Een MCP server heeft een tool met de naam "doe_iets" en de beschrijving "Hulptool". De agent gebruikt de tool nooit. Wat is de meest waarschijnlijke oorzaak? Kies één antwoord.
 Opties:
   A. De server is te klein.
-  B. Het model kiest een tool op de naam en de beschrijving. Die zeggen niet wat de tool doet of wanneer hij past.
+  B. Het model kiest een tool op de naam en de beschrijving. Die zeggen niet wat de tool doet, of wanneer de agent hem gebruikt.
   C. Een agent gebruikt alleen ingebouwde tools.
   D. De tool moet in AGENTS.md staan.
 Juist: B
@@ -638,12 +638,12 @@ Indeling:
 Feedback: Een tool die alleen leest en die je kent, mag langer goedgekeurd blijven. Een tool die iets verandert, uitvoert of verstuurt, lees je elke keer. Wat je niet kent, voer je niet uit (zie 9.5 en 8.5).
 ```
 
-## 9.6 Skills en MCP samen: het recept en de handen
+## 9.6 Skills en MCP samen
 
 Skills en MCP lossen elk een ander probleem op.
 
-- Een **skill** zegt *hoe* de agent een taak aanpakt: welke stappen, in welke volgorde, met welk sjabloon, en wat hij controleert. Het is het recept.
-- Een **MCP server** zegt *wat* de agent kan: welke tools hij heeft om iets op te zoeken of te doen buiten je bestanden. Het zijn de extra handen.
+- Een **skill** zegt *hoe* de agent een taak aanpakt: welke stappen, in welke volgorde, met welk sjabloon, en wat hij controleert.
+- Een **MCP server** zegt *wat* de agent kan: welke tools hij heeft om iets op te zoeken of te doen buiten je bestanden.
 
 Samen maken ze van een taak die je elke week doet, een vaste werkwijze met juiste feiten.
 
@@ -718,7 +718,7 @@ Je start de skill met een commando en een datum:
 Dit gebeurt er:
 
 1. De agent harness laadt `SKILL.md` in de context.
-2. Het model roept `avond_uitslag` op, met `datum: 2024-03-15`. Je keurt de tool call goed. Op die avond hadden Marie en Arne allebei 32 punten. Marie staat eerst, want ze haalde meer punten in ronde 2. Die regel past de server toe, niet het model.
+2. Het model roept `avond_uitslag` op, met `datum: 2024-03-15`. Je keurt de tool call goed. Op die avond hadden Marie en Arne allebei 32 punten. Marie staat eerst, want ze haalde meer punten in ronde 2. Die regel zit in de server, niet in het model.
 3. Het model roept `speler_overzicht` op, met `naam: Marie`. Het antwoord: 48 quizavonden, 17 keer goud.
 4. Het model leest `sjabloon.md`, en schrijft `blog/2024-03-15.md`.
 
@@ -747,7 +747,7 @@ Indeling:
   de uitslag van een avond berekenen → de MCP server
   bij een gelijk totaal de winnaar bepalen → de MCP server
   zeggen dat de agent geen andere bestanden aanpast → de skill
-Feedback: De skill is het recept: de stappen, het sjabloon en de grenzen. De MCP server geeft de agent extra handen: hij zoekt op en berekent (zie 9.6).
+Feedback: De skill beschrijft de stappen, het sjabloon en wat de agent niet mag aanpassen. De MCP server geeft de agent tools: hij zoekt op en berekent (zie 9.6).
 
 Sectie: 9.6
 Type: meerkeuze
@@ -852,7 +852,7 @@ Opties:
   C. Je zet je GitHub-wachtwoord in .mcp.json.
   D. Je maakt je fork privé.
 Juist: B
-Feedback A: Een vraag in je prompt is geen grens. Met de volledige server kan de agent ook bestanden en pull requests aanpassen (zie 9.7 en 9.1).
+Feedback A: Een vraag in je prompt is geen garantie. Met de volledige server kan de agent ook bestanden en pull requests aanpassen (zie 9.7 en 9.1).
 Feedback B: Juist. Zet alleen aan wat je nodig hebt (zie 9.7).
 Feedback C: Een wachtwoord hoort nooit in een bestand in Git. Je meldt je aan via de agent harness (zie 9.7).
 Feedback D: Een fork van een publieke repository kan niet privé, en dat beperkt de server niet (zie 8.1).
@@ -1070,14 +1070,14 @@ Opnieuw gebruikt: model, agent harness, agent (1.3), context window (1.4), injec
 
 Belangrijkste regels:
 
-- Een regel in `AGENTS.md` of in een skill is een vraag aan het model. Een grens stel je in met de agent harness.
+- Wat in `AGENTS.md` of in een skill staat, is geen garantie. Wat de agent zeker niet mag doen, stel je in in de agent harness.
 - Vraag een plan met `/plan`. Begin een nieuwe taak met `/clear`. Zeg bij `/compact` wat de samenvatting moet bewaren.
 - Zet alleen de tools aan die je voor je taak nodig hebt.
-- Maak een skill van stappen die je vaak herhaalt. De naam is gelijk aan de map, de beschrijving zegt wanneer de skill past.
+- Maak een skill van stappen die je vaak herhaalt. De naam is gelijk aan de map, de beschrijving zegt voor welke taak de skill is.
 - Test een skill en een MCP server in een nieuw gesprek, en een MCP server ook zonder agent.
 - Lees elke tool call voor je ze goedkeurt. Controleer het antwoord met een bron buiten de agent.
 - Herstart een MCP server nadat je hem aanpaste.
-- Een skill is het recept, een MCP server geeft de agent extra handen. Laat de feiten in een skill uit tools komen.
+- Een skill beschrijft de stappen, een MCP server geeft de agent tools. Laat een skill de cijfers uit de tools halen, en kijk ze na.
 - Kijk een skill of een MCP server van iemand anders na voor je hem toevoegt: wie, welke tools, welke versie, waar gaan je gegevens naartoe?
 - Zet nooit een geheim in `.mcp.json`.
 - Privégegevens, tekst van anderen en iets naar buiten sturen: geef een agent nooit alle drie tegelijk.
@@ -1085,7 +1085,7 @@ Belangrijkste regels:
 
 ## Veelgemaakte fouten
 
-- Denken dat een regel in `AGENTS.md` een grens is die de agent niet kan overslaan.
+- Denken dat de agent alles volgt wat in `AGENTS.md` staat. Het model kan een zin overslaan. Wat zeker niet mag, stel je in in de agent harness.
 - Een nieuwe taak beginnen in een lang gesprek, in plaats van met `/clear`.
 - Een skill een naam geven die niet gelijk is aan de map, of met hoofdletters. De skill laadt dan misschien niet, en de chat toont geen foutmelding.
 - Een vage beschrijving schrijven voor een skill of een tool, zodat de agent ze niet gebruikt.
