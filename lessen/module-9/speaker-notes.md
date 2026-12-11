@@ -9,11 +9,11 @@ Notes for the lecturer. Slides: [slides.html](slides.html). Slide numbers match 
 3. **Skills** (9.3): a folder with `SKILL.md`; `name` and `description`; progressive loading; a workflow you start yourself with `disable-model-invocation: true`.
 4. **MCP** (9.4): MCP gives the agent tools for other programs; server, client, tool call; local and remote; why a tool and not a script.
 5. **Connecting the archive server** (9.5): `probeer.js` first, then `.mcp.json`, then a question with a tool (live), approval choices.
-6. **Other people's servers** (9.7): Excalidraw (live, then M3), Trello, GitHub, and what else exists.
+6. **Other people's servers** (9.7): Trello as a kanban board (M3), GitHub, and what else exists.
 7. **Skills and MCP together** (9.6): `/quizverslag` (live). Students build their own in M4 at home.
 8. **AI and security** (9.8): injection in code and in an agent; five ways MCP goes wrong; the dangerous combination of three; how to work safely; the seven questions; an agent that looks for weak spots (live).
 
-The order in class differs from the text in one place: 9.7 (Excalidraw) comes before 9.6, so the most visible moment is not at the end of the day. The exercise page follows the class order.
+The order in class differs from the text in one place: 9.7 (Trello) comes before 9.6, so the most visible moment is not at the end of the day. The exercise page follows the class order.
 
 **Why our own MCP server?** `opdrachten/module-9/starter/mcp/server.js` is a small server (about 160 lines) written for this course. Students do not write it: they copy the folder, run `probeer.js`, and add ten lines of `.mcp.json`. It is the only MCP server they can see completely: they can open the code, test it without an agent, and it answers the archive question from 8.3 exactly. It needs no account, no network and no money. Excalidraw then shows the same idea with a server on the internet.
 
@@ -25,12 +25,13 @@ Prompts per exercise: E1 two, M1 two, M2 one, M3 two, M4 four, M5 none, M6 four.
 
 **Students arrive with an unfinished fork.** That is expected. Slide 3 gets everyone onto a clean `main`. The MCP server finds the archive in `data/` or in the root, so it works in every state of a fork.
 
-**What "LIVE" means.** Four live moments: slides 35, 42, 47 and 55. You work in a prepared copy of `lessen/module-9/live/quizclub-website` that already has the MCP server, `.mcp.json` and the `quizverslag` skill. Setup, prompts, expected answers and what to say when something differs are in [live/README.md](live/README.md). **Rehearse all four tonight**, and choose only **Allow Once** while rehearsing.
+**What "LIVE" means.** Three live moments: slides 35, 47 and 55. You work in a prepared copy of `lessen/module-9/live/quizclub-website` that already has the MCP server, `.mcp.json` and the `quizverslag` skill. Setup, prompts, expected answers and what to say when something differs are in [live/README.md](live/README.md). **Rehearse all three tonight**, and choose only **Allow Once** while rehearsing.
 
 ## Before class
 
 1. Update Visual Studio Code to the newest version. Check that the chat uses the **Copilot** agent harness, not **Local**.
-2. Prepare and rehearse the live copy as in [live/README.md](live/README.md). While rehearsing, also check the four `[CONTROLEREN]` places in the module (List Servers, the MCP Apps setting, Session Target, custom agent X5), and whether the relative path `mcp/server.js` in `.mcp.json` works. If it works, the absolute-path fallback in M2 step 5 is only a rescue.
+   Ask students in advance (Canvas announcement) to make a free account on trello.com before class: M3 needs it, and signing up in class costs time.
+2. Prepare and rehearse the live copy as in [live/README.md](live/README.md). While rehearsing, also check the three places marked `[CONTROLEREN]` before publishing (List Servers, Session Target, custom agent X5), and whether the relative path `mcp/server.js` in `.mcp.json` works. If it works, the absolute-path fallback in M2 step 5 is only a rescue.
 3. Put the assignment in Canvas: **Oefeningen module 9**, submission type File upload (`docx,pdf`), with the fill-in file and the starter zip (`mcp/` and `mcp-andere-club/`). The fork URL goes at the top of the fill-in file; no separate text field. Replace the `[LINK …]` placeholders in `opdrachten/module-9/opdracht-module-9.html`. Remove the four `[CONTROLEREN]` markers after your rehearsal: a page with a marker is not published. Then publish both module 9 pages.
 4. Open `slides.html`, press F.
 
@@ -49,10 +50,10 @@ Prompts per exercise: E1 two, M1 two, M2 one, M3 two, M4 four, M5 none, M6 four.
 | 2 | 31–36 | 9.5 the archive server, with the live tool call | 7 |
 | 2 | 37 | **M2** | 30 |
 | | 38 | break | 15 |
-| 3 | 39–42 | 9.7 other servers, live Excalidraw | 6 |
-| 3 | 43 | **M3** | 15 |
-| 3 | 44–47 | 9.6 skills and MCP together, live `/quizverslag` | 6 |
-| 3 | 48–56 | 9.8 AI and security, live security review | 14 |
+| 3 | 39–42 | 9.7 other servers, the kanban board | 5 |
+| 3 | 43 | **M3** | 20 |
+| 3 | 44–47 | 9.6 skills and MCP together, live `/quizverslag` | 5 |
+| 3 | 48–56 | 9.8 AI and security, live security review | 12 |
 | 3 | 57–59 | summary, homework | 3 |
 
 **Late?** Cut slide 10 (the Local info box: it is in the text), slide 29 (local or remote), slide 41 (other servers) and slide 53 (it overlaps slide 54, and M5 uses the seven questions). In 9.8, never cut slides 50 and 52: they are the core. **Early?** Let students start M4 in class.
@@ -141,15 +142,19 @@ Prompts per exercise: E1 two, M1 two, M2 one, M3 two, M4 four, M5 none, M6 four.
 
 **38 · Break.**
 
-**39 · Section 9.7.** "A diagram of your project, drawn in the chat?"
+**39 · Section 9.7.** "An agent that puts the tasks of your project on a board?"
 
-**40 · Three remote servers** (2 steps). Excalidraw without an account, Trello with a free account, GitHub with your own account. Trello and GitHub are extras X1–X3.
+**40 · Two remote servers** (2 steps). Trello with a free account (M3), GitHub with your own account (extra X3).
 
 **41 · Other servers** (1 step). Playwright, Netlify, PostHog, Blender. Blender runs Python on your computer. "More useful means: check more carefully" leads to 9.8. Cut when late.
 
-**42 · LIVE: Excalidraw** (2 steps). See [live/README.md](live/README.md). If no drawing appears, say MCP Apps are experimental and go to M3.
+**42 · A kanban board** (4 steps). Not a live moment: a demo would need your own Trello account, and students do it themselves right after. Explain the three lists: every task is a card; when you start it, it moves to Bezig; when it is done, to Klaar. Many teams plan their work this way. The board and the lists are made by hand on trello.com: the Trello MCP server can make and move cards, but its tool list has no tool to create lists. Then the two points: every card is a tool call to read, and what is on the board is online at Trello.
 
-**43 · M3, 15 min, two prompts.** The exercise page gives the full `.mcp.json` with both servers. Watch for students who still have an absolute path from M2: they keep it.
+**43 · M3, 20 min, two prompts.** Students make the board and lists by hand first, pick three open points from the module 8 checklist, then connect Trello. The exercise page gives the full `.mcp.json` with both servers. Watch for:
+- students without a Trello account: they sign up now (e-mail or Google), which costs a few minutes;
+- the sign-in page: the agent needs write access to make and move cards;
+- students who still have an absolute path from M2: they keep it;
+- cards that do not show up: refresh the board on trello.com, and check the agent used the board name `Quizclub-website`.
 
 **44 · Section 9.6.** Back to slide 4: the skill gives the steps, the tools give the numbers.
 

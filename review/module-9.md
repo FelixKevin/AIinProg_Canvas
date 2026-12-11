@@ -53,6 +53,17 @@ Several phrases were confusing in Dutch, also for the teacher, so they are repla
 - 9.4 table and slide 30 "Een tool is een script dat je één keer controleert": the title did not follow from the table. The table now has a column "Wie telt?" (the model, the model on what it found, a script the agent writes now, the code of the MCP server) and "Kan je het antwoord vertrouwen?". Title: "Met een tool telt code die je één keer controleerde".
 - Not changed: "regels" for lines of a file and "de regels van de quiz" are used course-wide; once the `AGENTS.md` statement no longer says "regel", the two meanings no longer meet in one sentence.
 
+## Excalidraw replaced by Trello (2026-12-11)
+
+The teacher found that the Excalidraw MCP server now asks for a workspace, which is a paid service. Trello works with `https://mcp.trello.com/v1` and a free account. So Trello is now the core remote server:
+
+- **M3** is "Een kanban board in Trello": students make a board `Quizclub-website` with the lists Te doen, Bezig and Klaar by hand (the Trello MCP tools create and move cards, not lists), pick three open points from the module 8 checklist "Je fork is af als...", let the agent put them in Te doen, and move one to Bezig. 20 minutes, two prompts. "Voor je begint" and the assignment ask for a free Trello account before class.
+- **X1** is now "Je kanban board bijhouden": the agent checks which cards in Bezig are done in the fork and moves them to Klaar with the commit. The old X1 used `NOTES.txt`, which may still hold the club code in an unfinished fork: that would put a secret on an online board.
+- **Text 9.7:** Excalidraw and the MCP App idea are gone; Trello is explained as a **kanban board** (new term, replaces "MCP App" in the Samenvatting). Title "9.7 MCP servers van anderen: Trello en GitHub" (anchor unchanged). Learning goal and the 9.4 table updated.
+- **Quiz 9.7** (id unchanged, no attempts): the Excalidraw question and the MCP App question are replaced by a Trello question (what goes to Trello's server) and a true/false on read-only access.
+- **Slides:** 39 and 40 updated, slide 42 is a normal slide about the kanban board (not live: a Trello demo would need the lecturer's own account, which the live rule in AGENTS.md does not allow), slide 43 is the new M3 with a 20-minute timer. Block 3 timing: 9.7 5, M3 20, 9.6 5, 9.8 12. Three live moments remain (35, 47, 55). The live copy's `.mcp.json` has only `quizarchief`.
+- **Fill-in file:** M3 section and the X1 title rewritten (python-docx; open it in Word once to check).
+
 ## Facts checked against the documentation (2026-12-05, rechecked 2026-12-10)
 
 - **VS Code 1.143 (2026-10-21)** made the new Copilot harness the default. **1.146** deprecated the old harness, now called "Local", which will be removed in February 2027. 1.150 is current (2026-12-09).
@@ -81,7 +92,7 @@ Several phrases were confusing in Dutch, also for the teacher, so they are repla
 | MCP client | de | MCP clients | – |
 | tool call | de | tool calls | – |
 | custom agent | de | custom agents | – |
-| MCP App | de | MCP Apps | – |
+| kanban board | het | kanban boards | – |
 | omgevingsvariabele | de | omgevingsvariabelen | – |
 | stdio, HTTP | – | – | – |
 
@@ -106,7 +117,7 @@ Module 9 has no starter project of its own. Students work in their fork of githu
 | 9.4 | how MCP works (extra hands), the six-step tool call, local vs remote, "Waarom MCP?" |
 | 9.5 | the archive server in the fork: packages, `probeer.js`, `.mcp.json`, approvals, changing a tool |
 | 9.6 | **skills and MCP together**: worked example `/quizverslag` (SKILL.md + sjabloon.md) |
-| 9.7 | other people's servers: Excalidraw, Trello, GitHub; others in one paragraph |
+| 9.7 | other people's servers: Trello as a kanban board, GitHub; others in one paragraph |
 | 9.8 | AI and security: injection, five ways MCP goes wrong, the dangerous combination, working safely, the seven questions, an agent looking for weak spots |
 
 Text and exercises use different cases: the text builds `quizverslag` and `beslissing-vastleggen`; the exercises build `controleer` (given) and `spelersprofiel` (written by the student from a skeleton). `quizverslag` is extra X2.
@@ -123,7 +134,7 @@ Text and exercises use different cases: the text builds `quizverslag` and `besli
 - **E1:** the correct first three: Marie 17, Milan 16, Fatima 13. The agent's own answer may differ. Step 2: even before the first prompt the context holds the harness instructions, AGENTS.md, skill and tool descriptions (the control may show nothing until a request is sent).
 - **M1 step 3:** 21 is above the maximum of 20 points per round (README rule). Step 4: "Nog niet klaar", because of that rule. The tests do not read `scores.json`, so a model may miss it and say "Klaar voor een commit"; that is the learning point (a check by a model is not a test). Step 5: only new files in `.github/`.
 - **M2 step 2:** `@modelcontextprotocol/server` 2.4.0 exists, maintained by the Model Context Protocol project, source on github.com/modelcontextprotocol/typescript-sdk, licence Apache-2.0. Step 3: three tools. Step 4: `git check-ignore` prints `mcp/node_modules`; the file is `mcp/.gitignore`. Step 7: `speler_overzicht`, `naam: Emma`, 50 and 28.
-- **M3 (Excalidraw):** step 1 gives the full `.mcp.json`. Step 4: a drawing in the chat; the prompt and the files read (`app.js`, `mcp/server.js`, `.mcp.json`) went to the agent, the drawing data to Excalidraw. No secrets, no personal data beyond the invented names.
+- **M3 (Trello):** the board `Quizclub-website` with the lists Te doen, Bezig and Klaar is made by hand; three cards in Te doen from the module 8 checklist; one card moved to Bezig (screenshot). Step 4: the agent needs read and write access. Step 5: a tool that creates a card, with the board or list and the card name as input. Step 8: the card titles went to Trello's server and are online in the student's account; nothing secret if the tasks come from the checklist. `.mcp.json` has no password or key: the sign-in is handled by the agent harness.
 - **M4 (skill):** Marie: 48 nights, best total 40 on 2021-03-19, passed 48 times, 17 gold, 20 silver, 11 bronze. Skeleton: tool `speler_overzicht`, file `spelers/<naam>.md`, figures only from the tool. Step 6 shows whether the `description` makes the agent pick the skill by itself.
 - **M5:** `lees_bestand` and `zoek_bestanden` reach every file on the computer, `voer_uit` runs any command, `stuur_uitslag` uses the club code and the internet, `stuur_feedback` sends data to the makers; `npx -y …@latest`, unknown makers, a secret in a file in Git. Also accept a fourth problem: the README uses the legacy `.vscode/mcp.json` with `servers`. Step 5: private data (`lees_bestand`, `zoek_bestanden` reach every file), text of others (issues via the GitHub server), sending out (`stuur_uitslag`, `stuur_feedback`, GitHub comments). Always Allow for tools that run or send; "Gebruik hem zoals je wil" is not a licence. Note: the package name in that README is not registered on npm (404), so copying the config would run whatever someone registers later. Another reason not to.
 
@@ -144,7 +155,7 @@ Weakest questions, to rewrite later: 9.4 Q3 (local vs remote, the correct option
 
 ## Open points for the teacher
 
-1. **Try every Copilot step once** in the newest VS Code (1.150): the `/` list, the context control, a skill with `disable-model-invocation`, `.mcp.json` at the root with the relative `args`, Start/Stop Server, the approval dialog, `/compact` with focus text, the Excalidraw drawing. The four `[CONTROLEREN]` markers (9.5 List Servers, 9.7 MCP Apps setting, exercises "Session Target" and X5) are the places I am least sure of.
+1. **Try every Copilot step once** in the newest VS Code (1.150): the `/` list, the context control, a skill with `disable-model-invocation`, `.mcp.json` at the root with the relative `args`, Start/Stop Server, the approval dialog, `/compact` with focus text, the Trello sign-in and a card created and moved by the agent. The four `[CONTROLEREN]` markers (9.5 List Servers, 9.7 MCP Apps setting, exercises "Session Target" and X5) are the places I am least sure of.
 2. **Relative path in `.mcp.json`** (`"args": ["mcp/server.js"]`): the docs do not give the working directory for the Copilot harness. If it fails, use an absolute path and change 9.5.
 3. **Custom agents (X5):** the settings reference lists `github.copilot.chat.cli.customAgents.enabled`, default false. Check whether **Nakijker** shows up.
 4. **Issues on the practice repo:** `tridima/quizclub-website` has Issues on. In X3 an agent with the student's account could create an issue there instead of in the fork. Consider turning Issues off.

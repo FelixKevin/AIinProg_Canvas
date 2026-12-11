@@ -8,9 +8,9 @@ published: true
 
 # Oefeningen module 9
 
-Je werkt verder in je fork van de quizclub-website uit module 8. Je geeft de agent een skill, een MCP server voor het archief, en een skill die de tools van die server gebruikt. Je verbindt hem met een dienst van iemand anders. Je kijkt een MCP server na voor je hem zou toevoegen. Tot slot maak je een skill voor je quizspel uit module 8.
+Je werkt verder in je fork van de quizclub-website uit module 8. Je geeft de agent een skill, een MCP server voor het archief, en een skill die de tools van die server gebruikt. Je verbindt hem met een dienst van iemand anders: een kanban board in Trello. Je kijkt een MCP server na voor je hem zou toevoegen. Tot slot maak je een skill voor je quizspel uit module 8.
 
-De core-reeks maakt iedereen: E1, M1, M2, M3, M4, M5 en M6, in die volgorde. Samen is dat ongeveer twee uur en drie kwartier werk. In de les maak je E1 tot en met M3. M4, M5 en M6 werk je thuis af. In M6 bouw je verder op je quizspel uit module 8. De extra-reeks is optioneel. Daar vind je ook Trello en GitHub.
+De core-reeks maakt iedereen: E1, M1, M2, M3, M4, M5 en M6, in die volgorde. Samen is dat ongeveer twee uur en drie kwartier werk. In de les maak je E1 tot en met M3. M4, M5 en M6 werk je thuis af. In M6 bouw je verder op je quizspel uit module 8. De extra-reeks is optioneel. Daar vind je ook GitHub.
 
 **Wat lever je in?** Bij de opdracht **Oefeningen module 9** in Canvas lever je je invulbestand in. Bovenaan in het invulbestand zet je de URL van je fork. Push na elke oefening.
 
@@ -23,7 +23,7 @@ Volg je de les niet in het lokaal? Dan maak je de oefeningen zelfstandig, in dez
 | 1 | 9.1 De onderdelen van je agent harness, en 9.2 Commando's en context | E1 | 15 min |
 | 2 | 9.3 Skills | M1 | 20 min |
 | 3 | 9.4 MCP, en 9.5 Een MCP server aansluiten | M2 | 30 min |
-| 4 | 9.7 MCP servers van anderen: de tabel bovenaan en "Een schema tekenen: Excalidraw" | M3 | 15 min |
+| 4 | 9.7 MCP servers van anderen: de tabel bovenaan en "Kaarten op een bord: Trello" | M3 | 20 min |
 | 5 | 9.6 Skills en MCP samen | M4 | 30 min |
 | 6 | 9.8 AI en security | M5 | 20 min |
 | 7 | 9.3 Skills, opnieuw | M6 | 30 min |
@@ -36,6 +36,7 @@ Volg je de les niet in het lokaal? Dan maak je de oefeningen zelfstandig, in dez
 - De **startbestanden** (een zip) en het **invulbestand**, bij de opdracht in Canvas. In de zip staan twee mappen: `mcp`, een MCP server voor het archief, en `mcp-andere-club`, die je pas nodig hebt in M5.
 - **Visual Studio Code met GitHub Copilot**, zoals in de vorige modules (zie de startgids). Werk Visual Studio Code bij naar de nieuwste versie. Je versie zie je bij **Help > About**, op een Mac bij **Code > About Visual Studio Code**.
 - **Node.js, versie 20 of nieuwer.** Typ `node --version`.
+- **Een gratis account bij Trello**, voor M3. Maak het voor de les op trello.com, met je e-mailadres of je Google-account.
 
 **Kom je net van module 8?**
 
@@ -164,11 +165,13 @@ Vergelijk met stap 3 van E1. Waar komt het verschil vandaan? | ...
 
 8. Maak een commit, voeg de branch bij `main`, en push.
 
-## M3 Een schema tekenen met Excalidraw {#m3 .easy}
+## M3 Een kanban board in Trello {#m3 .easy}
 
-Je verbindt je agent met de MCP server van Excalidraw, en laat een schema van je project tekenen (zie [9.7](./module-9.md#9_7)). Je hebt geen account nodig. Je stuurt in deze oefening hoogstens twee prompts.
+Je verbindt je agent met de MCP server van Trello. Je maakt een **kanban board** voor het werk dat nog moet gebeuren in je fork: een bord met de lijsten Te doen, Bezig en Klaar (zie [9.7](./module-9.md#9_7)). De agent zet de taken op het bord, en verplaatst een kaart als je aan een taak begint. Je hebt een gratis account bij Trello nodig. Je stuurt in deze oefening hoogstens twee prompts.
 
-1. Begin op `main`, en maak de branch `excalidraw`. Vervang de tekst in `.mcp.json` door deze tekst, met de twee servers:
+1. **Maak je bord.** Meld je aan op trello.com. Maak een bord met de naam `Quizclub-website`, met drie lijsten: `Te doen`, `Bezig` en `Klaar`. Kreeg je bord vanzelf lijsten met een andere naam? Geef ze dan deze namen, en verwijder wat je niet nodig hebt.
+2. **Kies drie taken.** Open [Je fork is af als...](./module-8-oefeningen.md#af) van module 8. Kies drie punten die in je fork nog niet kloppen. Klopt alles al? Kies dan drie oefeningen uit de [extra-reeks van module 8](./module-8-oefeningen.md#extra). Schrijf de drie taken in je invulbestand.
+3. Begin op `main`, en maak de branch `trello`. Vervang de tekst in `.mcp.json` door deze tekst, met de twee servers:
 
 ```json
 {
@@ -179,27 +182,35 @@ Je verbindt je agent met de MCP server van Excalidraw, en laat een schema van je
       "args": ["mcp/server.js"],
       "tools": ["*"]
     },
-    "excalidraw": {
+    "trello": {
       "type": "http",
-      "url": "https://mcp.excalidraw.com/mcp",
+      "url": "https://mcp.trello.com/v1",
       "tools": ["*"]
     }
   }
 }
 ```
 
-   Zette je in M2 een volledig pad bij `args`? Laat dat pad dan staan. Start `excalidraw` met **MCP: List Servers**.
-2. Begin een nieuw gesprek, en stuur:
+   Zette je in M2 een volledig pad bij `args`? Laat dat pad dan staan.
+4. **Meld de agent aan.** Start `trello` met **MCP: List Servers**. Je browser opent een pagina van Trello. Lees wat de agent mag doen. Om kaarten te maken en te verplaatsen, moet hij ook mogen schrijven. Noteer wat je toeliet.
+5. **Zet de taken op het bord.** Begin een nieuw gesprek, en stuur deze prompt, met je eigen drie taken:
 
 ```text
-Lees app.js, mcp/server.js en .mcp.json. Teken met Excalidraw een schema
-van de quizclub-website: de browser, de server, de bestanden met data,
-de MCP server en de agent harness. Verander geen bestanden.
+Zet op mijn Trello-bord Quizclub-website, in de lijst Te doen, een kaart
+voor elk van deze taken:
+1. ...
+2. ...
+3. ...
+Verander geen bestanden in dit project.
 ```
 
-3. Verschijnt de tekening in de chat? Maak een screenshot, en zet het in je invulbestand. Klopt het schema met de code? Noem één ding dat ontbreekt of fout is, en vraag het aan te passen.
-4. Wat ging er naar de server van Excalidraw? Mag dat? Lees in [9.7](./module-9.md#9_7) wat Excalidraw met je tekening doet. Antwoord in maximaal twee zinnen.
-5. Maak een commit van `.mcp.json`. Voeg de branch bij `main`, en push.
+   Lees elke tool call voor je hem goedkeurt, en kies **Allow Once**. Noteer welke tool de agent gebruikte, met welke input.
+6. Open je bord op trello.com, en vernieuw de pagina. Staan de drie kaarten in Te doen?
+7. **Begin aan een taak.** Kies de taak waar je na deze les mee begint. Stuur in hetzelfde gesprek: "Verplaats de kaart '...' naar Bezig." Lees de tool call: verplaatst hij de juiste kaart? Maak een screenshot van je bord, en zet het in je invulbestand.
+8. Wat ging er naar de server van Trello? Staat er iets op je bord dat niet online hoort, zoals een geheim of gegevens van anderen? Antwoord in maximaal twee zinnen.
+9. Staat er een wachtwoord of een sleutel in `.mcp.json`? Maak een commit van `.mcp.json`. Voeg de branch bij `main`, en push.
+
+Is een taak van je bord af? Verplaats de kaart dan naar Klaar, zelf of met de agent. In extra [X1](#x1) laat je de agent dat nakijken.
 
 ## M4 Een skill met de tools van je MCP server {#m4}
 
@@ -269,13 +280,13 @@ In M5 van module 8 bouwde je een quizspel. Elke quizavond heeft nieuwe vragen no
 
 Deze oefeningen zijn optioneel. Bij elke oefening staat het niveau. Werk bij elke oefening op een eigen branch.
 
-## X1 Trello: kaarten voor het werk dat nog moet gebeuren (Medium) {#x1}
+## X1 Je kanban board bijhouden (Medium) {#x1}
 
-Maak een gratis account op trello.com. Voeg de server `trello` toe aan `.mcp.json`, zoals in [9.7](./module-9.md#9_7), en meld je aan. Kies alleen wat de agent nodig heeft. Laat de agent een bord maken met een kaart voor elk punt in `NOTES.txt` dat nog niet opgelost is. Klopt elke kaart met `NOTES.txt`? Noteer welke rechten je gaf, en waarom. Je stuurt hoogstens twee prompts.
+Werk eerst een taak van je bord uit M3 af, op een eigen branch, en push. Vraag de agent dan: welke kaarten in Bezig zijn af in mijn fork? Laat hem dat nakijken in de commits en met de tests. Laat hem daarna elke kaart die af is naar Klaar verplaatsen, met in de beschrijving van de kaart de commit die de taak afwerkte. Lees elke tool call: verplaatst hij alleen kaarten die echt af zijn? Je stuurt hoogstens twee prompts.
 
 ## X2 Het quizverslag, ook op Trello (Hard) {#x2}
 
-Maak de skill `quizverslag` uit [9.6](./module-9.md#9_6). Test hem met `/quizverslag 2024-03-15`: wint Marie, en kloppen de cijfers? Voeg daarna een stap toe: de skill zet het verslag ook als kaart op je bord in Trello. Wat moet er in de skill staan, zodat de agent niets anders op je bord verandert? Je stuurt hoogstens drie prompts.
+Maak de skill `quizverslag` uit [9.6](./module-9.md#9_6). Test hem met `/quizverslag 2024-03-15`: wint Marie, en kloppen de cijfers? Voeg daarna een stap toe: de skill zet het verslag ook als kaart in de lijst Klaar van je bord in Trello. Wat moet er in de skill staan, zodat de agent niets anders op je bord verandert? Je stuurt hoogstens drie prompts.
 
 ## X3 Issues op GitHub (Medium) {#x3}
 

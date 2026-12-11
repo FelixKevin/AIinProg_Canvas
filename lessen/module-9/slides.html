@@ -70,7 +70,7 @@
     <div class="pause">pauze<br>15 min</div>
     <div class="card"><div class="time">Blok 2 · 45 min</div><h3>MCP</h3>Hoe een tool call werkt, de server voor het archief, M2</div>
     <div class="pause">pauze<br>15 min</div>
-    <div class="card"><div class="time">Blok 3 · 45 min</div><h3>Van anderen, en veilig</h3>Excalidraw, een skill met tools, AI en security, M3</div>
+    <div class="card"><div class="time">Blok 3 · 45 min</div><h3>Van anderen, en veilig</h3>Een kanban board in Trello, M3, een skill met tools, AI en security</div>
   </div>
   <p class="mt muted">Pak de startbestanden van module 9 uit. De map <code>mcp</code> heb je pas nodig in M2. M4, M5 en M6 maak je thuis.</p>
 </section>
@@ -458,22 +458,21 @@ Medailles: 0 goud, 0 zilver, 2 brons.</pre>
   <button class="no-print">Start de timer</button>
 </section>
 
-<!-- 9.7, first part: Excalidraw -->
+<!-- 9.7, first part: Trello -->
 
 <section class="slide section" data-section="9.7 MCP servers van anderen">
   <div class="num">9.7</div>
   <h2>MCP servers van anderen</h2>
-  <div class="q">Een schema van je project, getekend in de chat?</div>
+  <div class="q">Een agent die de taken van je project op een bord zet?</div>
 </section>
 
 <section class="slide">
   <div class="kicker">Gratis, en snel te zien wat MCP kan</div>
-  <h2>Drie servers op afstand</h2>
+  <h2>Twee servers op afstand</h2>
   <table class="t tight">
     <thead><tr><th>Server</th><th>Account</th><th>Wat de agent ermee kan</th></tr></thead>
     <tbody>
-      <tr><td>Excalidraw</td><td>geen</td><td>een schema tekenen, in de chat zelf</td></tr>
-      <tr class="step"><td>Trello</td><td>een gratis account</td><td>borden en kaarten maken, kaarten en lijsten verplaatsen</td></tr>
+      <tr><td>Trello</td><td>een gratis account</td><td>kaarten maken op een bord, en kaarten verplaatsen</td></tr>
       <tr class="step"><td>GitHub</td><td>je GitHub-account</td><td>issues lezen, maken en aanpassen</td></tr>
     </tbody>
   </table>
@@ -492,30 +491,40 @@ Medailles: 0 goud, 0 zilver, 2 brons.</pre>
   <p class="mt step">Sommige servers gebruiken veel tokens. Andere voeren code uit, die ook bestanden kan lezen en wissen.</p>
 </section>
 
-<section class="slide live">
-  <div class="kicker">Live · een nieuw gesprek, met de server excalidraw</div>
-  <h2>Een schema van de quizclub-website</h2>
-  <div class="prompt small">Lees app.js, mcp/server.js en .mcp.json. Teken met Excalidraw een schema van de quizclub-website: de browser, de server, de bestanden met data, de MCP server en de agent harness. Verander geen bestanden.</div>
-  <ul class="mt">
-    <li class="step">Een <span class="term">MCP App</span> toont iets in de chat zelf: hier een tekening.</li>
-    <li class="step">De tekening gaat naar de server van Excalidraw. Teken geen geheimen of gegevens van anderen.</li>
-  </ul>
+<section class="slide">
+  <div class="kicker">Trello · een gratis account · <code>https://mcp.trello.com/v1</code></div>
+  <h2>Een <span class="term">kanban board</span>: Te doen, Bezig, Klaar</h2>
+  <div class="cols wide-right middle">
+    <div class="cards">
+      <div class="card"><h3>Te doen</h3>Elke taak is een kaart.</div>
+      <div class="card step"><h3>Bezig</h3>Je begint eraan: de kaart schuift op.</div>
+      <div class="card good step"><h3>Klaar</h3>Af: de kaart staat hier.</div>
+    </div>
+    <div>
+      <div class="prompt small step">Zet op mijn Trello-bord Quizclub-website, in de lijst Te doen, een kaart voor elk van deze taken: ... Verander geen bestanden in dit project.</div>
+      <ul class="mt">
+        <li class="step">Het bord en de lijsten maak je zelf. De agent maakt en verplaatst kaarten.</li>
+        <li class="step">Wat op je bord komt, staat online bij Trello. Geen geheimen, geen gegevens van anderen.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section class="slide exercise">
   <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
-  <h2><span class="badge">M3</span>Een schema tekenen met Excalidraw</h2>
+  <h2><span class="badge">M3</span>Een kanban board in Trello</h2>
   <div class="cols wide-left middle">
     <div>
       <ol class="tight">
-        <li>Branch <code>excalidraw</code>. De server <code>excalidraw</code> in <code>.mcp.json</code>. Start hem.</li>
-        <li>De prompt uit Canvas, in een nieuw gesprek.</li>
-        <li>Een screenshot. Wat ontbreekt of klopt niet? Vraag het aan te passen.</li>
-        <li>Wat ging er naar Excalidraw? Mag dat?</li>
+        <li>Op trello.com: bord <code>Quizclub-website</code>, lijsten Te doen, Bezig, Klaar.</li>
+        <li>Drie taken uit "Je fork is af als..." van module 8.</li>
+        <li>Branch <code>trello</code>. De server <code>trello</code> in <code>.mcp.json</code>. Start hem, en meld je aan.</li>
+        <li>De prompt uit Canvas: drie kaarten in Te doen. Lees elke tool call.</li>
+        <li>Eén kaart naar Bezig. Een screenshot van je bord.</li>
         <li>Een commit van <code>.mcp.json</code>, en push.</li>
       </ol>
     </div>
-    <div class="timerbox"><div class="clock" data-min="15">15:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens twee prompts. Geen account nodig.</div></div>
+    <div class="timerbox"><div class="clock" data-min="20">20:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens twee prompts. Een gratis account bij Trello.</div></div>
   </div>
 </section>
 

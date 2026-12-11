@@ -21,7 +21,7 @@ Na deze module kan je:
 - uitleggen wat MCP is: wat een MCP server, een tool en een MCP client zijn, en hoe een tool call verloopt;
 - een MCP server aansluiten op je project, hem testen zonder agent, en zijn antwoorden controleren;
 - een skill schrijven die de tools van een MCP server gebruikt, en uitleggen wat dat oplevert;
-- een MCP server op afstand toevoegen, zoals Excalidraw, en zeggen wat Trello en GitHub met MCP kunnen;
+- een MCP server op afstand toevoegen, zoals Trello, en zeggen wat GitHub met MCP kan;
 - uitleggen hoe prompt injection via een MCP server werkt, en hoe je de schade beperkt;
 - een MCP server van iemand anders nakijken voor je hem toevoegt;
 - een agent laten zoeken naar zwakke plekken in je code, en elk punt zelf controleren.
@@ -383,7 +383,7 @@ Een MCP server draait op een van twee manieren:
 | Soort | Hoe het werkt | Voorbeeld |
 | --- | --- | --- |
 | lokaal | De agent harness start het programma op je eigen computer. Ze praten via de input en de output van het programma (**stdio**). | de server voor het archief, een browser |
-| op afstand | De server draait op het internet. De agent harness praat ermee via een webadres (**HTTP**). | Excalidraw, Trello, GitHub |
+| op afstand | De server draait op het internet. De agent harness praat ermee via een webadres (**HTTP**). | Trello, GitHub |
 
 Een lokale server kan alles wat een programma op je computer kan: bestanden lezen, commando's uitvoeren, het internet op. Bij een server op afstand gaat de input van elke tool call naar die server. Bij allebei kijk je dus wie de server maakte, en wat hij doet (zie [9.8](#9_8)).
 
@@ -780,39 +780,22 @@ Juist: fout
 Feedback: De agent kan een cijfer verkeerd overnemen, of de server kan niet gestart zijn. Kijk na welke tools hij gebruikte, en of elk cijfer klopt met hun antwoord (zie 9.6).
 ```
 
-## 9.7 MCP servers van anderen: Excalidraw, Trello en GitHub
+## 9.7 MCP servers van anderen: Trello en GitHub
 
-Er bestaan duizenden MCP servers. In Visual Studio Code zoek je ze met **MCP: Browse MCP Servers** in het Command Palette. Met deze drie zie je snel wat MCP kan:
+Er bestaan duizenden MCP servers. In Visual Studio Code zoek je ze met **MCP: Browse MCP Servers** in het Command Palette. Met deze twee zie je snel wat MCP kan:
 
 | MCP server | Soort | Account | Wat de agent ermee kan |
 | --- | --- | --- | --- |
-| Excalidraw | op afstand | geen | een schema tekenen, in de chat zelf |
-| Trello | op afstand | een gratis account bij Trello | borden en kaarten maken, kaarten en lijsten verplaatsen |
+| Trello | op afstand | een gratis account bij Trello | kaarten maken op een bord, en ze naar een andere lijst verplaatsen |
 | GitHub | op afstand | je GitHub-account | issues lezen, maken en aanpassen in je repository |
 
 Je voegt ze toe in `.mcp.json`, naast `quizarchief`. Bij een server op afstand staat er een `url` in plaats van een `command`.
 
-### Een schema tekenen: Excalidraw
-
-Excalidraw is een tekenprogramma voor schetsen. De MCP server van Excalidraw is een **MCP App**: hij geeft niet alleen tekst terug, maar toont een tekening in de chat zelf. Je kan ze daar aanpassen.
-
-```json
-"excalidraw": {
-  "type": "http",
-  "url": "https://mcp.excalidraw.com/mcp",
-  "tools": ["*"]
-}
-```
-
-Fragment: uit `.mcp.json`.
-
-Vraag bijvoorbeeld: "Lees app.js, mcp/server.js en .mcp.json. Teken met Excalidraw hoe de onderdelen van de quizclub-website samenhangen: de browser, de server, de bestanden met data en de MCP server." Zo'n schema helpt een nieuwe collega, en het past in je README.
-
-Wat je tekent, gaat naar de server van Excalidraw, en Excalidraw bewaart je tekening een tijd op zijn server. Kies je voor delen, dan kan iedereen met de link ze openen. Teken dus geen geheimen of gegevens van anderen. MCP Apps zijn nog experimenteel in Visual Studio Code. Zie je geen tekening, kijk dan in de instellingen of `chat.mcp.apps.enabled` aan staat.
-
 ### Kaarten op een bord: Trello
 
-Trello is een bord met lijsten en kaarten, om werk te plannen. De MCP server van Trello is van Atlassian, het bedrijf achter Trello.
+Trello is een online **kanban board**: een bord met een lijst voor elke stap van je werk, meestal **Te doen**, **Bezig** en **Klaar**. Elke taak is een kaart. Begin je aan een taak, dan verplaats je de kaart naar Bezig. Is ze af, dan gaat de kaart naar Klaar. Zo zie je in één oogopslag wat nog moet gebeuren, waar je aan werkt, en wat af is. Veel teams werken zo.
+
+De MCP server van Trello is van Atlassian, het bedrijf achter Trello. Met die server kan een agent kaarten maken en van lijst naar lijst verplaatsen. Het bord en de lijsten maak je zelf op trello.com.
 
 ```json
 "trello": {
@@ -824,9 +807,25 @@ Trello is een bord met lijsten en kaarten, om werk te plannen. De MCP server van
 
 Fragment: uit `.mcp.json`.
 
-De eerste keer meld je je aan bij Trello, in je browser. Je kiest dan zelf wat de agent mag: alleen lezen, of ook schrijven. Daarna kan je vragen: "Maak een bord Quizclub-website, met een kaart voor elk punt in NOTES.txt dat nog niet opgelost is." Of je voegt een stap toe aan de skill uit [9.6](#9_6): zet het verslag ook als kaart op het bord.
+Er staat geen wachtwoord in `.mcp.json`. De eerste keer dat de server start, meld je je aan bij Trello, in je browser. Je kiest dan zelf wat de agent mag: alleen lezen, of ook schrijven. Om kaarten te maken, moet hij ook mogen schrijven.
 
-De agent kan dan schrijven op je bord. Kaarten verplaatsen en archiveren kan, definitief verwijderen niet. Kies bij het aanmelden alleen wat je nodig hebt.
+Stel dat je op trello.com een bord Quizclub-website maakte, met de lijsten Te doen, Bezig en Klaar. Dan kan je vragen:
+
+```text
+Zet op mijn Trello-bord Quizclub-website, in de lijst Te doen, een kaart
+voor elk van deze taken: tests voor de regel bij een gelijk totaal, de
+pagina van een speler beveiligen, het archief maar één keer lezen.
+Verander geen bestanden in dit project.
+```
+
+De agent harness toont elke tool call, één per kaart. Lees ze voor je ze goedkeurt. Kijk daarna op trello.com of de kaarten in Te doen staan. Begin je aan een taak, dan vraag je: "Verplaats de kaart over het archief naar Bezig."
+
+Let op twee dingen:
+
+- **Wat op je bord komt, staat online.** De input van elke tool call gaat naar de server van Trello, en de kaarten staan in je account. Zet er dus geen geheimen of gegevens van anderen op.
+- **De agent kan schrijven op je bord.** Kaarten maken, verplaatsen en archiveren kan, definitief verwijderen niet. Kies bij het aanmelden alleen wat je nodig hebt.
+
+Je kan Trello ook in een skill gebruiken. Voeg een stap toe aan de skill uit [9.6](#9_6): zet het verslag ook als kaart in de lijst Klaar.
 
 ### Issues op GitHub
 
@@ -846,9 +845,9 @@ Je meldt je aan met je GitHub-account: kies bij de server **Authenticate** als V
 
 ### Wat er nog bestaat
 
-Er zijn MCP servers voor bijna alles: een browser bedienen (Playwright), een website online zetten (Netlify), cijfers over de bezoekers van een website lezen (PostHog), en zelfs een 3D-scène bouwen in Blender. Sommige servers gebruiken veel tokens, bijvoorbeeld als een tool bij elke stap een afbeelding terugstuurt. Andere voeren code uit op je computer: de server voor Blender voert Python uit in Blender, en die code kan ook bestanden lezen en wissen. Hoe nuttiger een server, hoe beter je nakijkt wat hij kan (zie [9.8](#9_8)).
+Er zijn MCP servers voor bijna alles: een browser bedienen (Playwright), een website online zetten (Netlify), cijfers over de bezoekers van een website lezen (PostHog), en zelfs een 3D-scène bouwen in Blender. Sommige servers gebruiken veel tokens, bijvoorbeeld als een tool bij elke stap een afbeelding terugstuurt. Andere voeren code uit op je computer: de server voor Blender voert Python uit in Blender, en die code kan ook bestanden lezen en wissen. Hoe meer een server kan, hoe grondiger je nakijkt wat hij doet (zie [9.8](#9_8)).
 
-Dit betekent voor jou: met MCP verbind je je agent met andere diensten, van een tekening tot een bord met taken. Een server op afstand krijgt de input van elke tool call. Zet alleen aan wat je nodig hebt. Hoe je een server nakijkt voor je hem toevoegt, lees je in [9.8](#9_8).
+Dit betekent voor jou: met MCP verbind je je agent met andere diensten, van een bord met taken tot issues op GitHub. Een server op afstand krijgt de input van elke tool call. Zet alleen aan wat je nodig hebt. Hoe je een server nakijkt voor je hem toevoegt, lees je in [9.8](#9_8).
 
 ### Test jezelf 9.7 – MCP servers van anderen {#test-jezelf-9-7-mcp-servers-van-anderen}
 
@@ -869,23 +868,23 @@ Feedback D: Een fork van een publieke repository kan niet privé, en dat beperkt
 
 Sectie: 9.7
 Type: meerkeuze
-Vraag: Je laat de agent met Excalidraw een schema van je project tekenen. Wat is juist? Kies één antwoord.
+Vraag: Je laat de agent kaarten maken op je bord in Trello. Wat is juist? Kies één antwoord.
 Opties:
-  A. De tekening blijft op je eigen computer.
-  B. De input van de tool call gaat naar de server van Excalidraw, en die bewaart de tekening een tijd.
-  C. Excalidraw leest zelf alle bestanden van je project.
-  D. Je hebt een betaald account nodig.
+  A. De kaarten blijven op je eigen computer.
+  B. De input van elke tool call gaat naar de server van Trello, en de kaarten staan online in je account.
+  C. Trello leest zelf alle bestanden van je project.
+  D. Je zet je wachtwoord van Trello in .mcp.json.
 Juist: B
-Feedback A: Excalidraw is een server op afstand. Wat je tekent, gaat naar die server (zie 9.7 en 9.4).
-Feedback B: Juist. Teken dus geen geheimen of gegevens van anderen (zie 9.7).
-Feedback C: De agent leest je bestanden. Excalidraw krijgt alleen wat in de tool call staat (zie 9.7 en 9.4).
-Feedback D: Voor de MCP server van Excalidraw heb je geen account nodig (zie 9.7).
+Feedback A: Trello is een server op afstand. Wat de agent op je bord zet, gaat naar die server (zie 9.7 en 9.4).
+Feedback B: Juist. Zet dus geen geheimen of gegevens van anderen op je bord (zie 9.7).
+Feedback C: De agent leest je bestanden. Trello krijgt alleen wat in de tool call staat (zie 9.7 en 9.4).
+Feedback D: Een wachtwoord hoort nooit in .mcp.json. Je meldt je aan in je browser (zie 9.7).
 
 Sectie: 9.7
 Type: juist/fout
-Vraag: Een MCP App toont iets in de chat zelf, zoals een tekening.
+Vraag: Je gaf de agent bij het aanmelden bij Trello alleen leesrechten. Dan kan hij geen kaarten maken op je bord.
 Juist: juist
-Feedback: De MCP server van Excalidraw is een MCP App: hij toont de tekening in de chat, en je kan ze daar aanpassen (zie 9.7).
+Feedback: Met alleen leesrechten kan de agent je bord lezen, maar niets veranderen. Kies bij het aanmelden alleen wat je nodig hebt (zie 9.7).
 ```
 
 ## 9.8 AI en security: veilig werken met agents en MCP
@@ -1071,7 +1070,7 @@ Nieuwe termen:
 - MCP client: de agent harness, die de tools van een MCP server opvraagt en oproept.
 - tool call: het verzoek van het model om een tool te gebruiken, met de input.
 - custom agent: een agent met een eigen rol en een beperkte set tools.
-- MCP App: een MCP server die iets toont in de chat zelf, zoals een tekening.
+- kanban board: een bord met een lijst voor elke stap van je werk, zoals Te doen, Bezig en Klaar. Elke taak is een kaart, die naar de volgende lijst schuift als het werk vooruitgaat.
 - tool poisoning: een verborgen instructie in de beschrijving van een tool.
 - Dependabot, secret scanning: hulp van GitHub, die waarschuwt voor een package met een bekend lek en voor een geheim in je repository.
 - omgevingsvariabele: een instelling die een programma meekrijgt bij het starten, buiten de code.

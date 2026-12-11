@@ -2,87 +2,87 @@
   "intro.md": {
     "page_id": 392233,
     "url": "ai-in-programming",
-    "hash": "58e092919040ff46953066c25074ec91791666e442a5b7ceff26e15ac10a4c63"
+    "hash": "2df6df084c11a2b665987f379b6ca9d8c509e7c3065c8b230dd2ca50464b6a92"
   },
   "module-1-oefeningen.md": {
     "page_id": 392218,
     "url": "oefeningen-module-1",
-    "hash": "1097e7e93d1b85f88c2619ff629f1e038a8d7cddd3f0d22de6913e9c413234fe"
+    "hash": "4f1a7f0deed971688bcf23c65ababcab04e84c13bee1f19aa1e59f63840c79a5"
   },
   "module-1.md": {
     "page_id": 392217,
     "url": "module-1-wat-ai-is-en-vooral-wat-niet",
-    "hash": "22ddf8f9a6e9a066099bfe40c52a2e173a73d63a0ab3795c0b4a12c714b1ef70"
+    "hash": "6fec0d53d85b65eb8c35a648fccbeb9478c11b32c5ad72cce261b79ed30ddb70"
   },
   "module-2-oefeningen.md": {
     "page_id": 392220,
     "url": "oefeningen-module-2",
-    "hash": "df956ad0aca34e30a5d0680943ce43ba894a80b368e893ee54665152c212c2d7"
+    "hash": "110d48454b88acca37ce01f02432497e9aee9a3165d89b515c00d0d4469273bb"
   },
   "module-2.md": {
     "page_id": 392219,
     "url": "module-2-prompts-en-context",
-    "hash": "313073af760c5a43d0fb2c1df598bf89e14177c8b9e145dc6ec88f5955d89ff8"
+    "hash": "b4f989d124f19218dd96a9be010ed0fd373006fd3c5caecbc67dd64f69ab5e0a"
   },
   "module-3-oefeningen.md": {
     "page_id": 392222,
     "url": "oefeningen-module-3",
-    "hash": "0d6f10bc23a7dac69b192ab0f24e4967f9ef42fe1961ccca444f5dd9ff94955b"
+    "hash": "8e166b7dd08b14edb62641424543317528c64cb274f6fadfacfe17e0524c49da"
   },
   "module-3.md": {
     "page_id": 392221,
     "url": "module-3-code-genereren",
-    "hash": "64bb717075b79fe6ea4a42c6376b46a4f6c3d54c0f9ab13980937b89a33bb770"
+    "hash": "6858c28d09a1c39f2d55fd048615643a7e65c078aa17669eab9838174c9b340c"
   },
   "module-4-oefeningen.md": {
     "page_id": 392224,
     "url": "oefeningen-module-4",
-    "hash": "84b2f8f3652d3d42c6a30ac675a58ddc9578adfb8dcb407539d44838d6b9e598"
+    "hash": "63b1b93b317aaa95d2e72e2d658a01ef0650512263193989eeb68ef1b5722e90"
   },
   "module-4.md": {
     "page_id": 392223,
     "url": "module-4-code-begrijpen-reviewen-en-verbeteren",
-    "hash": "45a723efcabf4c96eba93c605420d37a2b703220c9b176a60290d422e22b79e8"
+    "hash": "81cb534eeb2ad9656fe4fb909357e27c4641c00a0355674fbefd1fa6c20ab0df"
   },
   "module-5-oefeningen.md": {
     "page_id": 392226,
     "url": "oefeningen-module-5",
-    "hash": "1acc8ee81795a0f3e34cdc48a4f54c7e6d8683f21c58abe4dd90fd0bf6928d1a"
+    "hash": "16c83fdb7e61812bc2b4b989ad815bbf695f6c81be7f17c8d719fc899d8fcbb4"
   },
   "module-5.md": {
     "page_id": 392225,
     "url": "module-5-debuggen-en-refactoren-met-ai",
-    "hash": "f090721bd1f82b2c1bc86ac134fc61c3350ef36a583c530cc6341539d8654f37"
+    "hash": "3ddcc57b261e4570cd6c06cc41b7d8916cd3f2ab396c418f1ca0102f3d3fcd5d"
   },
   "module-6-oefeningen.md": {
     "page_id": 392228,
     "url": "oefeningen-module-6",
-    "hash": "1674d22639a1b730e11bdf871a4a5abeece5abd000d03fab3607af8cec2de724"
+    "hash": "d95cd79cada7402a6e80b67e95b6be848a074fcf2a78dfff72cfd3caad2cf9ba"
   },
   "module-6.md": {
     "page_id": 392227,
     "url": "module-6-tests-en-documentatie-met-ai",
-    "hash": "15867e21f6720d4502ead4dfe5ef765967af2cb9b9017202968301e4719f7616"
+    "hash": "da42692bc6de625aafe97f80dc5bca242a86ee295fb8176023d42c5f07b0881c"
   },
   "module-7-oefeningen.md": {
     "page_id": 392230,
     "url": "oefeningen-module-7",
-    "hash": "a3458fcef837d3ece3685bc11908d19e8c3880c691a0325538323d4d9199a50f"
+    "hash": "9e43ba280d2a9246c016361d61de3a2fd3daad81502dcdb3ee167b8908ca93be"
   },
   "module-7.md": {
     "page_id": 392229,
     "url": "module-7-licenties-privacy-en-verantwoordelijkheid",
-    "hash": "b6a0f79ec7296fcccb3f68b5287bbf5b260f22a2bbff57e172ed4554e69af970"
+    "hash": "53b54b5e790d20a566d9bf3d0fb57bbf8ab2b5cff0eeac214bd729d1e7168be8"
   },
   "module-8-oefeningen.md": {
     "page_id": 392232,
     "url": "oefeningen-module-8",
-    "hash": "024399c39a8550378d5720a281d19b21798c9026d75b0c6cd98f1053146858e1"
+    "hash": "c8191e27a2c058d3b99495cb6fb40e835bf5f51cb7e046a67567ab12d7252b9c"
   },
   "module-8.md": {
     "page_id": 392231,
     "url": "module-8-ai-in-je-dagelijkse-workflow",
-    "hash": "b9e9207a8728e67ca5ce61204ee71ffc41aeffa1cdc1e526b77adbf484cf3316"
+    "hash": "950384d0cd27054213eb79a4ef04bb169238aa791fe4ad2690ca0ac4ea8a167f"
   },
   "_files": {
     "assets/oefeningen.gif": {
@@ -460,7 +460,7 @@
     "module-9.md#test-jezelf-9-7-mcp-servers-van-anderen": {
       "id": "254231",
       "url": "https://canvas.ehb.be/courses/48518/assignments/254231",
-      "hash": "b0249221ec22e9f2e0647d68c94f23f930c6a07216fb5bf0cc92528dae505651"
+      "hash": "f86a60de1121596b659be01bf5246eb46bdb2b408f874d72897de5a557598be5"
     },
     "module-9.md#test-jezelf-9-8-ai-en-security": {
       "id": "254232",
@@ -471,11 +471,11 @@
   "module-9.md": {
     "page_id": 395424,
     "url": "module-9-je-agent-harness-uitbreiden",
-    "hash": "4bd2a8b17a51b5542e7a0e2b93184b42163692051b1d76a5e2cc0630f6032719"
+    "hash": "588df55a2328c6a989523832f8c5cad39db653fdcb366236c2bec60bfd72a204"
   },
   "module-9-oefeningen.md": {
     "page_id": 395425,
     "url": "oefeningen-module-9",
-    "hash": "1631d0aabb7f91bf238a0c432ba856e8eed2a64dc182a742e6124a7047bc6eed"
+    "hash": "0f02102a7c9816f0d3b232b9e6c80b0c451921c79f6331005e6afcf006b655ca"
   }
 }
