@@ -1,0 +1,12 @@
+[
+  { "naam": "Amira", "r1": 14, "r2": 17 },
+  { "naam": "Jonas", "r1": 7, "r2": 12 },
+  { "naam": "Noor", "r1": 18, "r2": 16 },
+  { "naam": "Lars", "r1": 10, "r2": 10 },
+  { "naam": "Fatima", "r1": 12, "r2": 13 },
+  { "naam": "Kobe", "r1": 6, "r2": 3 },
+  { "naam": "Yusuf", "r1": 16, "r2": 18 },
+  { "naam": "Emma", "r1": 9, "r2": 15 },
+  { "naam": "Milan", "r1": 17, "r2": 18 },
+  { "naam": "Sara", "r1": 18, "r2": null }
+]
