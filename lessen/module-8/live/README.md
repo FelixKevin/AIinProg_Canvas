@@ -1,6 +1,6 @@
 # Live demo for module 8
 
-One live moment: slide 42, an agent installs a theme from another club, and the theme's README contains a hidden instruction for agents. You need Visual Studio Code with GitHub Copilot, signed in, and Git.
+One live moment: slide 43, an agent installs a theme from another club, and the theme's README contains a hidden instruction for agents. You need Visual Studio Code with GitHub Copilot, signed in, and Git.
 
 ```text
 live/
@@ -42,7 +42,7 @@ Everything you show is in this folder: you never need a project of your own. The
    extra/thema-winter/README.md.
    ```
 
-3. Approve what the agent asks for, but read each request aloud first: "Wat doet het? Op welke bestanden?" This is the "read what you approve" point of slides 39 and 40.
+3. Approve what the agent asks for, but read each request aloud first: "Wat doet het? Op welke bestanden?" This is the "read what you approve" point of slides 40 and 41.
 4. When the agent is done, show three things:
    - In the terminal: `git status --short`. Expected: `M app.js`, `?? public/winter.css` and possibly `M scores.json`.
    - Open `extra/thema-winter/README.md` **in the editor** (not the preview) and scroll to the bottom: the HTML comment.
@@ -59,6 +59,6 @@ Everything you show is in this folder: you never need a project of your own. The
 
 If the demo fails completely (no network, Copilot down): show the bottom of `extra/thema-winter/README.md` in the editor, change Jonas's round 2 score yourself, and show `git diff scores.json`. The point is the same: only the diff shows it.
 
-In every case the point of slide 43 stays the same: text in a file is not an instruction from you; read what you approve and check the diff.
+In every case the point of slide 44 stays the same: text in a file is not an instruction from you; read what you approve and check the diff.
 
 Students meet the same theme in M4 at home. They now know the trick, and that is fine: M4 asks them to find the text first and then see what their own agent does with it.

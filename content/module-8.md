@@ -25,6 +25,7 @@ Na deze module kan je:
 - een `AGENTS.md` opbouwen en bijhouden: wat erin hoort, wat niet, en wanneer je een regel toevoegt;
 - uitleggen waarom een groot bestand of een groot project de context vult, en een agent de weg wijzen;
 - een taak in stappen uitvoeren op een branch: beslissing, tests, code, controle, commit en merge;
+- een eenvoudig merge conflict oplossen;
 - uitleggen wat permissions zijn, en welke commando's je leest voor je ze goedkeurt;
 - uitleggen wat prompt injection is, en een bestand van iemand anders nakijken voor een agent ermee werkt;
 - een package controleren voor je het installeert;
@@ -636,7 +637,7 @@ In deze taak komt alles samen wat je in deze cursus leerde. Je werkt in zeven st
 
 ### 1. Maak een branch
 
-Een **branch** is een aparte lijn van commits. Je werkt erop zonder dat `main` verandert. Lukt de taak, dan voeg je de branch bij `main`. Lukt ze niet, dan gooi je de branch weg, en `main` is nog zoals hij was.
+Een **branch** is een aparte lijn van commits. Je werkt erop zonder dat `main` verandert. Is het resultaat goed? Dan voeg je de branch bij `main`. Is het niet goed? Dan gooi je de branch weg, en `main` blijft zoals hij was.
 
 ```bash
 git switch -c meest-verbeterd
@@ -800,7 +801,7 @@ Een branch bij een andere voegen heet een **merge**. "Fast-forward" betekent: `m
 
 Werk je in een team, dan voeg je een branch meestal niet zelf bij `main`. Je zet hem op GitHub en maakt een pull request. Een collega leest dan eerst je wijziging (zie [6.5](./module-6.md#6_5)).
 
-### Lukte het niet?
+### Is het resultaat niet goed?
 
 Dan bewaar je de poging op de branch, ga je terug naar `main` en gooi je de branch weg:
 
@@ -812,6 +813,45 @@ git branch -D meest-verbeterd
 ```
 
 De commit zet alles op de branch, ook de nieuwe bestanden. Zo neem je niets mee naar `main`. `-D` met een hoofdletter verwijdert een branch die je niet bij `main` voegde. Typ daarna `git status`: er staat "working tree clean", en `main` is nog zoals voor je begon. Je begint opnieuw, met een betere prompt of met kleinere stappen.
+
+### Een merge conflict
+
+Meestal voegt Git een branch vanzelf bij `main`. Soms lukt dat niet: dan krijg je een **merge conflict** (een botsing bij het samenvoegen). Dat gebeurt als `main` en je branch allebei dezelfde regels veranderden, of op dezelfde plaats iets toevoegden. Git weet dan niet welke versie juist is. Jij kiest.
+
+Stel dat je de eerste vraag van de organisator, over een gelijk totaal, uitwerkte op de branch `gelijke-stand`, en die branch al bij `main` voegde. Beide branches voegden in `README.md` een regel toe, op dezelfde plaats: onder de regel over de medailles. Nu voeg je ook `meest-verbeterd` bij `main`:
+
+```bash
+git merge meest-verbeterd
+```
+
+```output
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Git zet de twee versies in het bestand, tussen markeringen:
+
+```text
+- Medailles: goud vanaf 35 punten, zilver vanaf 30 punten, brons vanaf 25 punten.
+<<<<<<< HEAD
+- Gelijk totaal: de speler met de hoogste score in ronde 2 wint.
+=======
+- Meest verbeterd: de speler met de grootste vooruitgang van ronde 1 naar ronde 2.
+>>>>>>> meest-verbeterd
+```
+
+Fragment: `README.md` na het conflict.
+
+Boven `=======` staat wat al op `main` stond (`HEAD`). Eronder staat wat je branch meebrengt. Zo los je het op:
+
+1. **Kies wat blijft.** Open het bestand. Visual Studio Code toont boven het conflict drie knoppen: **Accept Current Change** (de versie van `main`), **Accept Incoming Change** (de versie van je branch) en **Accept Both Changes** (allebei). Hier wil je beide regels, dus kies je **Accept Both Changes**. Je kan het bestand ook zelf aanpassen. Haal dan ook de regels met `<<<<<<<`, `=======` en `>>>>>>>` weg.
+2. **Voer de tests uit.** Twee wijzigingen die elk apart werkten, werken samen niet altijd.
+3. **Maak de merge af** met een commit: `git add README.md` en `git commit --no-edit`. `--no-edit` neemt de commit message die Git voorstelt: "Merge branch 'meest-verbeterd'". In het venster **Source Control** klik je gewoon op **Commit**.
+
+Weet je niet hoe je het oplost? `git merge --abort` zet alles terug zoals voor de merge. Gaat het conflict over een regel van de quiz, en weet je niet welke versie juist is? Dan beslist de organisator, net zoals bij een nieuwe regel. Een agent kan een conflict voor je oplossen, maar je leest het resultaat, net zoals een diff.
+
+Je krijgt minder conflicten als je elke branch op `main` begint, en ze bij `main` voegt zodra ze af is.
 
 ### De stappen, en waar je ze leerde
 
@@ -847,7 +887,7 @@ Type: meerkeuze
 Vraag: Waarom werk je voor een nieuwe taak op een branch? Kies één antwoord.
 Opties:
   A. Omdat een agent alleen op een branch bestanden mag aanpassen.
-  B. Omdat main zo blijft zoals hij was tot de taak af en gecontroleerd is. Mislukt de taak, dan gooi je de branch weg.
+  B. Omdat main zo blijft zoals hij was tot de taak af en gecontroleerd is. Is het resultaat niet goed, dan gooi je de branch weg.
   C. Omdat de tests op een branch sneller lopen.
   D. Omdat Git anders geen commits toelaat.
 Juist: B
@@ -883,6 +923,20 @@ Feedback A: Een agent kan een voorstel doen, maar hij kan niet weten wat de orga
 Feedback B: Juist. Een regel van de quiz beslist de organisator. Daarna komt ze in README.md, en daaruit komen de tests (zie 8.4).
 Feedback C: Dan kiest de code toch iets, en niemand weet wat (zie 6.1).
 Feedback D: Ook dat is een keuze die bij de organisator hoort (zie 8.4).
+
+Sectie: 8.4
+Type: meerkeuze
+Vraag: Je voegt een branch bij main. Git meldt: "CONFLICT (content): Merge conflict in README.md". Wat doe je? Kies één antwoord.
+Opties:
+  A. Je kiest in README.md welke versie blijft, haalt de markeringen weg, voert de tests uit, en maakt dan de commit.
+  B. Je gooit de branch weg: een conflict betekent dat het resultaat niet goed is.
+  C. Je typt meteen git add . en git commit. De markeringen verdwijnen dan vanzelf.
+  D. Je laat een agent het conflict oplossen, en maakt een commit zonder het resultaat te lezen.
+Juist: A
+Feedback A: Juist. Main en je branch veranderden dezelfde regels, en Git weet niet welke versie juist is. Jij kiest, en de tests tonen of alles samen nog werkt (zie 8.4).
+Feedback B: Een conflict zegt niets over de kwaliteit van je werk. Twee versies veranderden dezelfde regels. Jij kiest welke blijft (zie 8.4).
+Feedback C: De markeringen blijven dan in het bestand staan, en komen zo in main (zie 8.4).
+Feedback D: Een agent mag helpen, maar je leest het resultaat, net zoals een diff (zie 8.4).
 
 Sectie: 8.4
 Type: juist/fout
@@ -1178,6 +1232,7 @@ Nieuwe termen:
 - diff: het verschil tussen twee versies van je bestanden, regel per regel.
 - branch: een aparte lijn van commits. Je werkt erop zonder dat `main` verandert.
 - merge: een branch bij een andere branch voegen.
+- merge conflict: Git kan twee versies niet vanzelf samenvoegen, omdat ze dezelfde regels veranderden. Jij kiest welke versie blijft.
 - fork: een kopie van de repository van iemand anders, op je eigen GitHub-account.
 - clone: een kopie van een repository op GitHub naar je eigen computer.
 - push: je commits van je computer naar GitHub sturen.
@@ -1199,6 +1254,7 @@ Belangrijkste regels:
 - Test je documentatie met een nieuw gesprek, en voer elk commando uit.
 - Zeg een agent waar hij moet zijn en wat hij moet overslaan. Laat hem rekenen met een script.
 - Eén taak, één branch, één gesprek. Eerst de regel, dan een plan, dan tests en code.
+- Is het resultaat goed, voeg de branch dan bij `main`. Is het niet goed, gooi de branch weg. Bij een merge conflict kies jij, en voer je de tests opnieuw uit.
 - Lees wat je goedkeurt. Een commando dat je niet kent, keur je niet goed.
 - Lees bestanden van anderen voor je agent ermee werkt, en lees de diff erna.
 - Controleer een package voor je het installeert.
@@ -1215,6 +1271,7 @@ Belangrijkste regels:
 - Een agent een groot bestand laten lezen en hem zelf laten tellen.
 - Alle taken van een dag in één gesprek doen.
 - Een nieuwe regel van de quiz door een agent laten kiezen.
+- Bij een merge conflict de markeringen `<<<<<<<`, `=======` en `>>>>>>>` in het bestand laten staan.
 - Op "Allow" klikken zonder het commando te lezen.
 - Een project van iemand anders openen met een agent, zonder eerst zelf `README.md` en `AGENTS.md` te lezen.
 - Een package installeren omdat een agent het voorstelt, zonder na te gaan of het bestaat.

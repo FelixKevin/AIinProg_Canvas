@@ -327,7 +327,7 @@ git config --global user.email <span class="s">"jouw-adres@voorbeeld.be"</span><
   </svg>
   <ul class="mt">
     <li class="step">Je werkt op de branch. <code>main</code> verandert niet.</li>
-    <li class="step">Klaar? Een <span class="term">merge</span> voegt de branch bij <code>main</code>. Mislukt? Gooi de branch weg.</li>
+    <li class="step">Is het resultaat goed? Een <span class="term">merge</span> voegt de branch bij <code>main</code>. Is het niet goed? Gooi de branch weg: <code>main</code> blijft zoals hij was.</li>
   </ul>
 </section>
 
@@ -371,13 +371,28 @@ git config --global user.email <span class="s">"jouw-adres@voorbeeld.be"</span><
 </section>
 
 <section class="slide">
-  <div class="kicker">Lukte het niet?</div>
-  <h2>Een branch die mislukte, gooi je weg</h2>
+  <div class="kicker">Is het resultaat niet goed?</div>
+  <h2>Dan gooi je de branch weg</h2>
 <pre>git add .
 git commit -m <span class="s">"Failed attempt"</span>
 git switch main
 git branch -D naam-van-de-branch</pre>
   <p class="mt step"><code>main</code> is nog zoals voor de taak. Begin opnieuw, met een betere prompt.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Git kan niet vanzelf samenvoegen</div>
+  <h2>Een <span class="term">merge conflict</span>: jij kiest</h2>
+<pre class="code-s"><span class="c">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+- Gelijk totaal: de speler met de hoogste score in ronde 2 wint.
+<span class="c">=======</span>
+- Meest verbeterd: de speler met de grootste vooruitgang van ronde 1 naar ronde 2.
+<span class="c">&gt;&gt;&gt;&gt;&gt;&gt;&gt; meest-verbeterd</span></pre>
+  <ul class="mt">
+    <li class="step">Boven <code>=======</code> staat <code>main</code>, eronder je branch.</li>
+    <li class="step">Kies <strong>Accept Current</strong>, <strong>Incoming</strong> of <strong>Both Changes</strong>. Geen markeringen laten staan.</li>
+    <li class="step">Tests, dan <code>git add .</code> en <code>git commit --no-edit</code>. Twijfel? <code>git merge --abort</code>.</li>
+  </ul>
 </section>
 
 <section class="slide exercise">

@@ -86,7 +86,7 @@ Je kan Git gebruiken met de knoppen in het venster **Source Control** (Ctrl+Shif
 
 ### Elke oefening op een eigen branch {#branch}
 
-Een **branch** is een aparte lijn van commits (zie [8.4](./module-8.md#8_4)). Je werkt erop, en `main` verandert niet. Is je werk klaar, dan voeg je de branch bij `main`. Vanaf M1 werk je bij elke oefening zo:
+Een **branch** is een aparte lijn van commits (zie [8.4](./module-8.md#8_4)). Je werkt erop, en `main` verandert niet. Is het resultaat goed, dan voeg je de branch bij `main`. Is het niet goed, dan gooi je de branch weg, en `main` blijft zoals hij was. Vanaf M1 werk je bij elke oefening zo:
 
 1. **Begin op `main`.** Kijk linksonder in Visual Studio Code, of typ `git status`: de eerste regel zegt "On branch main". Staat er een andere naam? Typ `git switch main`. Staat er ook "working tree clean"? Dan kan je beginnen.
 2. **Maak een branch** met de naam die de oefening geeft: `git switch -c naam`.
@@ -103,6 +103,7 @@ Is een oefening nog niet af, en wil je toch verder? Maak dan een commit op je br
 - **`Permission ... denied`, `403` of "You don't have permissions to push" bij een push.** Je kloonde het project van de docent, niet je fork. Typ `git remote -v`: daar moet je eigen gebruikersnaam staan. Vraagt Visual Studio Code of het een fork mag maken, kies dan **Create Fork**: het pusht dan naar je fork. In de terminal typ je `git remote set-url origin https://github.com/jouw-naam/quizclub-website.git`, met je eigen gebruikersnaam, en push je opnieuw. Je commits blijven bewaard.
 - **"GH007: Your push would publish a private email address".** Je commit gebruikt je eigen e-mailadres. Doe stap 1 van E1, typ `git commit --amend --reset-author --no-edit`, en push opnieuw.
 - **"Updates were rejected".** Je paste iets aan op github.com zelf. Klik in Visual Studio Code op **Sync Changes**: dat haalt eerst de wijziging op, en pusht daarna.
+- **"CONFLICT (content): Merge conflict in ..." bij `git merge`.** `main` en je branch veranderden dezelfde regels. Open het bestand, en kies boven het conflict **Accept Current Change**, **Accept Incoming Change** of **Accept Both Changes**. Voer de tests uit, en maak de merge af met `git add .` en `git commit --no-edit` (zie "Een merge conflict" in [8.4](./module-8.md#8_4)). Wil je stoppen? `git merge --abort` zet alles terug zoals voor de merge.
 - **`EADDRINUSE` bij `node app.js`.** De server draait al, in een andere terminal. Stop hem daar met Ctrl+C.
 
 ## E1 Fork, clone en een eerste push {#e1 .easy}

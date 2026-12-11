@@ -43,7 +43,7 @@ Je fork hoeft niet af te zijn. Je begint wel op `main`, met "working tree clean"
 
 1. Typ `git status`. Staat `.env` of `node_modules` in de lijst? Maak dan eerst een `.gitignore` met die twee regels (zie [8.1](./module-8.md#8_1)).
 2. Staan er nog wijzigingen? Zit je op `main`, maak dan eerst een branch: `git switch -c werk-module-8`. Maak een commit, bijvoorbeeld "Work in progress", en push.
-3. Typ `git switch main`. Je werk op de andere branch blijft bewaard. Je maakt het later af.
+3. Typ `git switch main`. Je werk op de andere branch blijft bewaard. Je maakt het later af. Voeg je die branch daarna bij `main`, dan kan je een merge conflict krijgen: `main` veranderde intussen ook. Hoe je dat oplost, staat bij de meldingen in [Voor je begint van module 8](./module-8-oefeningen.md#start).
 4. Heb je nog geen `AGENTS.md` of `docs/beslissingen/`? Dat is in orde. Een oefening die ze gebruikt, werkt ook zonder.
 
 **Zo werk je**
