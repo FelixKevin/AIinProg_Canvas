@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; margin: 40px; background: #fafafa; color: #222; }
+nav a { margin-right: 16px; }
+table { border-collapse: collapse; margin: 20px 0; }
+th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
+.groen { background: #dff5e1; }
+.rood { background: #fbe0e0; }
+.winnaar { font-weight: bold; font-size: 20px; }
+footer { margin-top: 40px; color: #888; font-size: 12px; }

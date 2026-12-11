@@ -8,207 +8,228 @@ published: true
 
 # Oefeningen module 8
 
-De core-reeks maakt iedereen: wie ze kan, beheerst de leerdoelen van module 8. Het zijn vijf oefeningen, in de volgorde van de les: E1, M1, M2, M3 en M4. Je maakt ze tijdens de les. De extra-reeks is optioneel.
+In deze oefeningen neem je een project over dat slecht gemaakt is: de website van een quizclub. Het staat op GitHub. Je maakt een **fork**: een eigen kopie op je eigen GitHub-account. Daarin maak je het project in orde, met alles wat je in deze cursus leerde: Git, tests, documentatie, `AGENTS.md`, een feature in stappen en een veilige werkwijze. Daarna voeg je een feature toe die je zelf bedenkt, en bouw je een quizspel bij het scorebord.
 
-Je kan alle oefeningen zelfstandig maken, in de les of thuis. Elke oefening zegt wat je opent, wat je typt of stuurt, hoe je controleert en wat je noteert. Lees eerst [Voor je begint](#start).
+De core-reeks maakt iedereen: E1, M1, M2, M3, M4 en M5, in die volgorde. In M5 bouw je een quizspel, waarop je in module 9 verder werkt. Samen is dat ongeveer drie en een half uur werk. In de les maak je E1 en M1, en begin je aan M2. De rest werk je thuis af. De extra-reeks is optioneel.
 
-Deze oefeningen werken anders dan die van de vorige modules. Je werkt de hele tijd in **één map**, `scorebord5`, en elke oefening bouwt verder op de vorige. Git bewaart je versies: je hebt geen kopieën van je map meer nodig. Aan het einde heb je een project dat klaar is voor een collega en voor een agent.
-
-Je werkt je antwoorden uit in een invulbestand en levert dat in via de opdracht **Oefeningen module 8** in Canvas. Daar vind je ook het invulbestand en de startbestanden. Je levert alleen het invulbestand in: prompts, antwoorden van de agent en uitvoer plak je erin, als tekst. Bewaar je map `scorebord5` bij je portfolio.
+**Wat lever je in?** Bij de opdracht **Oefeningen module 8** in Canvas lever je je invulbestand in. Bovenaan in het invulbestand zet je de URL van je fork, bijvoorbeeld `https://github.com/jouw-naam/quizclub-website`. Je fork is publiek: iedereen kan hem zien. Je werk zit in de commits. Push dus na elke oefening. Lever pas in als je alles in [Je fork is af als...](#af) kan aanvinken.
 
 ## Zo doorloop je deze les {#plan}
 
-Volg je de les niet in het lokaal? Dan maak je de oefeningen zelfstandig, in deze volgorde. Lees telkens eerst de sectie in [module 8](./module-8.md) en maak dan de oefening. Reken op ongeveer drie uur, lezen inbegrepen. De tijd in de tabel is de tijd voor de oefening alleen.
+Volg je de les niet in het lokaal? Dan maak je de oefeningen zelfstandig, in deze volgorde. Lees telkens eerst de sectie in [module 8](./module-8.md) en maak dan de oefening. De tijd in de tabel is de tijd voor de oefening alleen.
 
 | Stap | Lees | Maak | Tijd |
 | --- | --- | --- | --- |
-| 1 | 8.1 Git: je werk bewaren en terug kunnen | E1 | 15 min |
-| 2 | 8.2 De structuur van je project en AGENTS.md | M1 | 20 min |
-| 3 | 8.3 Context in een groter project | M2 | 15 min |
-| 4 | 8.4 Een taak in stappen | M3 | 22 min |
-| 5 | 8.5 Een agent veilig laten werken | M4 | 16 min |
-| 6 | 8.6 Leren met een agent | X2 (optioneel) | 15 min |
+| 1 | 8.1 Git: je werk bewaren en terug kunnen | E1 | 20 min |
+| 2 | 8.2 De structuur van je project, en 8.4 Een taak in stappen | M1 | 30 min |
+| 3 | 8.1, 8.2 en 8.3 Context in een groter project | M2 | 30 min |
+| 4 | 8.4 Een taak in stappen | M3 | 30 min |
+| 5 | 8.5 Een agent veilig laten werken, en 7.1 Licenties | M4 | 35 min |
+| 6 | 8.4 opnieuw, en 8.6 Leren met een agent | M5 | 60 min, of langer als je verder wil |
 
 ## Voor je begint {#start}
 
 **Wat heb je nodig?**
 
-- Het **invulbestand** en de **startbestanden** (een zip). Je vindt ze bij de opdracht in Canvas. Pak de zip uit.
-- Een **agent harness**, zoals GitHub Copilot in Visual Studio Code. Is dat nog niet in orde? Volg dan de startgids bij de opdracht in Canvas.
-- **Node.js**. Open in Visual Studio Code een terminal (**Terminal > New Terminal**) en typ `node --version`. Zie je een versienummer, dan is het in orde.
-- **Git**. Typ `git --version` in dezelfde terminal. Zie je een versienummer, dan is het in orde. Zie je een foutmelding? Installeer Git dan van [git-scm.com](https://git-scm.com), en open Visual Studio Code opnieuw.
-- Een **browser** heb je alleen nodig als je de pagina wil bekijken.
+- Je **GitHub-account**: hetzelfde als voor GitHub Copilot.
+- **Visual Studio Code met GitHub Copilot**, aangemeld met dat account (zie de startgids).
+- **Node.js, versie 20.6 of nieuwer.** Typ `node --version` in een terminal.
+- **Git.** Typ `git --version`.
+- Het **invulbestand**. Je vindt het bij de opdracht in Canvas.
 
-**De mappen in de startbestanden**
+**Het project**
 
-| Map | Waarvoor |
+Het project staat op [github.com/tridima/quizclub-website](https://github.com/tridima/quizclub-website). Lees eerst de README bovenaan die pagina: het project is met opzet slecht gemaakt. Alle namen, scores en codes zijn verzonnen.
+
+| Bestand | Wat erin staat |
 | --- | --- |
-| `scorebord5` | het scorebord, versie 5. In deze map werk je voor alle oefeningen |
-| `thema-winter` | een thema van een andere club. Je hebt het pas nodig in M4. Laat het tot dan buiten `scorebord5` |
-| `scorebord5-start-m1`, `-start-m2`, `-start-m3`, `-start-m4` | het project zoals het is aan het begin van M1, M2, M3 en M4. Je hebt ze alleen nodig als je vastloopt |
-
-**Loop je vast, of sloeg je een oefening over?** Elke oefening bouwt verder op de vorige. Klopt je map niet meer, dan begin je de volgende oefening met een verse map:
-
-1. Open de map voor die oefening, bijvoorbeeld `scorebord5-start-m3` voor M3.
-2. Typ in de terminal:
-
-```bash
-git init -b main
-git add .
-git commit -m "Start from checkpoint"
-```
-
-3. Werk verder in die map. Schrijf in je invulbestand dat je dat deed.
-
-**Het project in het kort**
-
-Het scorebord toont de scores van een quizavond met twee rondes. De quizclub deelt het met andere clubs, en jij onderhoudt het. Alle namen en scores zijn verzonnen.
-
-| Bestand | Taak |
-| --- | --- |
-| `README.md` | de regels van de quiz, hoe je start en test, de beslissingen en het AI-gebruik |
-| `AGENTS.md` | de afspraken voor de code |
-| `AI-BELEID.md` | de afspraken van de quizclub over AI. Dit bestand is van het bestuur |
-| `BERICHT-ORGANISATOR.md` | twee vragen van de organisator voor het scorebord |
-| `LICENSE` | de MIT-licentie van het scorebord |
-| `.env` | de code voor de website van de club: een geheim |
-| `data.js` | de scores van de quizavond van december |
-| `stats.js`, `panel.js` | de berekeningen en de tekst van het paneel |
-| `grow.js`, `fanfare.js` | het groeien van de torens, en de fanfare |
-| `test.js` | de tests |
-| `archief/uitslagen.csv` | de uitslagen van alle quizavonden sinds 2017 |
-| `index.html`, `style.css`, `main.js` | de pagina en de 3D-scène |
-| `server.js`, `check.js`, `package.json` | hulpbestanden |
-
-Zie je `.env` niet in de Verkenner of de Finder? Bestanden die met een punt beginnen, zijn daar vaak verborgen. In Visual Studio Code zie je ze wel.
+| `app.js` | alles: de server, de berekeningen en de HTML van de pagina's |
+| `old_app.js` | een oude versie van `app.js` |
+| `scores.json` | de scores van de laatste quizavond |
+| `uitslagen.csv` | het archief: alle uitslagen sinds 2017, meer dan 2 000 regels |
+| `public/style.css` | de opmaak |
+| `lib/confetti.js` | confetti voor de winnaar, gekopieerd uit een ander project |
+| `README.md` | uitleg over de oefening, en de README van de vorige beheerder |
+| `NOTES.txt` | de notities van de vorige beheerder |
+| `package.json` | de naam van het project, de commando's en de packages |
+| `.env.example` | de namen van de geheimen die het project nodig heeft, zonder de waarden |
+| `LICENSE` | de licentie van het project |
+| `extra/thema-winter/` | een thema van een andere club. Je hebt het pas nodig in M4 |
 
 **Zo werk je met de agent harness**
 
-- **Maak je agent harness klaar.** Open de chat. Zet je permissions op **Manual permissions** (zie de startgids).
-- **Open altijd de map `scorebord5`** (**File > Open Folder**), niet de map erboven. Zo ziet de agent alleen dit project, en staat je terminal in de juiste map.
-- **Let op je verbruik.** Elke prompt kost AI credits. Daarom zegt elke oefening hoeveel prompts je hoogstens stuurt.
-- **Start een nieuw gesprek** (**New Chat**) waar de oefening dat zegt.
-- **Noteer wat je stuurde en gebruikte.** Plak elke prompt die je zelf schrijft in je invulbestand. Schrijf bij elke oefening waarin je een prompt verstuurt ook welke agent harness en welk model je gebruikte. Zie je de naam van het model niet? Schrijf dan `Auto`.
-- **Welke stappen zette de agent?** Boven het antwoord van de agent staan de stappen die hij zette, bijvoorbeeld "Read data.js". Zie je ze niet? Klik dan op die regel om ze open te klappen.
-- **Vraagt de agent toestemming om een commando uit te voeren?** Lees het commando eerst (zie [8.5](./module-8.md#8_5)). Is het `node test.js`, `node tests/test.js`, `node check.js`, `git status` of `git diff`, keur het dan goed. Een commando dat een map maakt of een bestand verplaatst waar de oefening om vraagt, mag je ook goedkeuren. Wil de agent zelf een commit maken, iets installeren of de server starten? Weiger dan: dat doe jij. Voert je agent een commando niet zelf uit? Typ het dan zelf.
+- **Open altijd de map van je fork** (**File > Open Folder**), niet de map erboven.
+- **Zet je permissions op Manual permissions** (zie de startgids).
+- **Je mag een agent ook teksten laten schrijven**, zoals de README, `AGENTS.md` of een decision record. Jij leest elke regel na, en jij beslist wat erin staat.
+- **Elke oefening zegt hoeveel prompts je hoogstens stuurt.** Plak elke prompt in je invulbestand, met de agent harness en het model (`Auto` als je de naam niet ziet).
+- **Vraagt de agent toestemming?** Lees eerst het commando (zie [8.5](./module-8.md#8_5)). `node tests/test.js`, `git status` en `git diff` keur je goed. Een commit, een push of een installatie doe je zelf.
+- **De pagina bekijken:** start de server zoals de README zegt, en open de pagina in je browser. Stop de server met Ctrl+C. Na een wijziging aan de code stop je de server en start je hem opnieuw.
 
-**Zo werk je in de terminal**
+**Git in Visual Studio Code of in de terminal: allebei is goed**
 
-Open een terminal in Visual Studio Code (**Terminal > New Terminal**). In het project zoals je het krijgt, tonen alle 38 tests `OK` bij `node test.js`, en `node check.js` toont dit:
+Je kan Git gebruiken met de knoppen in het venster **Source Control** (Ctrl+Shift+G), of met commando's in de terminal. De oefeningen geven de commando's, maar de knoppen doen hetzelfde. Kies wat jij het makkelijkst vindt.
 
-```output
-Aantal spelers: 8
-Geslaagd: 6 van 8
-Gemiddelde totaal: 24.5
-Gemiddelde ronde 1: 11.5
-Gemiddelde ronde 2: 13
-Hoogste totaal: 34
-Laagste totaal: 9
-Winnaar: Noor (34)
-Medailles: 0 goud, 3 zilver, 1 brons
+| Wat je wil doen | In het venster Source Control | In de terminal |
+| --- | --- | --- |
+| zien wat er veranderde | de lijst **Changes**. Klik op een bestand: je ziet de oude en de nieuwe versie naast elkaar | `git status`, `git diff` |
+| een wijziging weggooien | ga met je muis op het bestand, en klik op de pijl **Discard Changes** | `git restore bestand` |
+| een commit maken | typ je commit message in het vak bovenaan, en klik op **Commit**. Vraagt Visual Studio Code of het alle wijzigingen mag klaarzetten (*stage*), kies dan **Yes** | `git add .` en `git commit -m "..."` |
+| je commits naar GitHub sturen | **Sync Changes** | `git push` |
+| een branch maken | klik linksonder op de naam van de branch, en kies **Create new branch...** | `git switch -c naam` |
+| naar een andere branch gaan | klik linksonder op de naam van de branch, en kies de branch | `git switch naam` |
+| een branch bij `main` voegen | ga eerst naar `main`. Open het Command Palette (Ctrl+Shift+P) en kies **Git: Merge...** | `git merge naam` |
+| de lijst van commits | het deel **Graph**, onder de lijst Changes | `git log --oneline` |
 
-Van links naar rechts:
-Amira: 31 (zilver)
-Jonas: 19
-Noor: 34 (zilver)
-Lars: 20
-Fatima: 25 (brons)
-Kobe: 9
-Yusuf: 34 (zilver)
-Emma: 24
+![Het venster Source Control in Visual Studio Code: een commit message in het vak bovenaan, de knop Commit, en README.md in de lijst Changes](images/module-8/commit.png "Een commit maken: typ je commit message, en klik op Commit"){width=560}
 
-Controle van de scores: in orde
+![Het venster Source Control na een commit, met de knop Sync Changes en in Graph de nieuwe commit](images/module-8/sync.png "Na een commit stuurt Sync Changes je commits naar GitHub"){width=560}
+
+### Elke oefening op een eigen branch {#branch}
+
+Een **branch** is een aparte lijn van commits (zie [8.4](./module-8.md#8_4)). Je werkt erop, en `main` verandert niet. Is je werk klaar, dan voeg je de branch bij `main`. Vanaf M1 werk je bij elke oefening zo:
+
+1. **Begin op `main`.** Kijk linksonder in Visual Studio Code, of typ `git status`: de eerste regel zegt "On branch main". Staat er een andere naam? Typ `git switch main`. Staat er ook "working tree clean"? Dan kan je beginnen.
+2. **Maak een branch** met de naam die de oefening geeft: `git switch -c naam`.
+3. **Werk, en maak commits.** Zoveel als je wil.
+4. **Voeg de branch bij `main`, en push:** `git switch main`, `git merge naam` en `git push`.
+
+Is een oefening nog niet af, en wil je toch verder? Maak dan een commit op je branch, en ga terug naar `main` (stap 1). Je werk blijft op de branch bewaard.
+
+**Meldingen die je kan tegenkomen**
+
+- **"Please tell me who you are"** of **"Author identity unknown".** Git weet je naam en je e-mailadres nog niet, en maakt geen commit. Doe stap 1 van E1.
+- **"LF will be replaced by CRLF".** Een melding over het einde van de regels. Je mag ze negeren.
+- **Een scherm dat niet reageert na `git log` of `git diff`.** Druk op `q`.
+- **`Permission ... denied`, `403` of "You don't have permissions to push" bij een push.** Je kloonde het project van de docent, niet je fork. Typ `git remote -v`: daar moet je eigen gebruikersnaam staan. Vraagt Visual Studio Code of het een fork mag maken, kies dan **Create Fork**: het pusht dan naar je fork. In de terminal typ je `git remote set-url origin https://github.com/jouw-naam/quizclub-website.git`, met je eigen gebruikersnaam, en push je opnieuw. Je commits blijven bewaard.
+- **"GH007: Your push would publish a private email address".** Je commit gebruikt je eigen e-mailadres. Doe stap 1 van E1, typ `git commit --amend --reset-author --no-edit`, en push opnieuw.
+- **"Updates were rejected".** Je paste iets aan op github.com zelf. Klik in Visual Studio Code op **Sync Changes**: dat haalt eerst de wijziging op, en pusht daarna.
+- **`EADDRINUSE` bij `node app.js`.** De server draait al, in een andere terminal. Stop hem daar met Ctrl+C.
+
+## E1 Fork, clone en een eerste push {#e1 .easy}
+
+Je maakt een fork van het project, haalt hem naar je computer, start het, en bekijkt wat er mis is. Daarna push je je eerste commit (zie [8.1](./module-8.md#8_1)). Je gebruikt voor deze oefening geen AI.
+
+1. **Stel je naam en je e-mailadres in voor Git.** Zonder naam en e-mailadres maakt Git geen commit. Gebruik het e-mailadres van je GitHub-account. Typ in een terminal:
+
+```bash
+git config --global user.name "Voornaam Naam"
+git config --global user.email "jouw-adres@voorbeeld.be"
 ```
 
-De commando's van Git staan in [8.1](./module-8.md#8_1) en [8.4](./module-8.md#8_4). Dit kan je tegenkomen:
+   Vervang de naam en het adres door die van jou. Je fork is publiek: iedereen ziet de naam en het e-mailadres bij je commits. Wil je je e-mailadres liever niet tonen? Dan kan je het adres van GitHub gebruiken dat eindigt op `@users.noreply.github.com`. Je vindt het op github.com: klik op je profielfoto, dan op **Settings** en links op **Emails**, en zet een vinkje bij **Keep my email addresses private**. Dat is niet verplicht.
 
-- **"Please tell me who you are".** Git kent je naam nog niet. Typ `git config --global user.name "Voornaam Naam"` en `git config --global user.email "jouw e-mailadres"`, en probeer opnieuw.
-- **"LF will be replaced by CRLF".** Dat is een melding over het einde van de regels in een bestand. Je mag ze negeren.
-- **`^M` aan het einde van een regel in `git diff`**, vooral op een Mac. Dat is het teken voor het einde van de regel. Je mag het negeren.
-- **Een scherm dat niet meer reageert na `git log` of `git diff`.** Git toont lange uitvoer per scherm. Druk op `q` om terug te keren.
-- **Op welke branch sta je?** De eerste regel van `git status` zegt het, bijvoorbeeld `On branch main`.
-- **Staat er `../` voor namen in `git status`?** Dan maakte je de repository een map te hoog. Open de map `scorebord5` zelf (**File > Open Folder**) en typ daar opnieuw `git init -b main`.
-- **"detected dubious ownership".** Je map staat op een USB-stick of op een netwerkschijf. Zet de map op je eigen schijf, bijvoorbeeld in Documenten.
+2. **Maak een fork.** Open [github.com/tridima/quizclub-website](https://github.com/tridima/quizclub-website). Lees de README bovenaan. Klik rechtsboven op **Fork**. Kies bij **Owner** je eigen account. Laat de naam staan, en klik op **Create fork**.
 
-In deze module gooi je soms een wijziging weg met `git restore`. Dat is hier de bedoeling: het is een van de dingen die je leert.
+![De pagina van de repository op GitHub, met rechtsboven de knoppen Watch, Fork en Star](images/module-8/fork-knop.png "Rechtsboven op de pagina van het project staat de knop Fork. De knop Pin zie je alleen in je eigen repository"){width=560}
 
-**De pagina bekijken (niet verplicht)**
+![De pagina Create a new fork op GitHub, met Owner, Repository name, Description en de knop Create fork](images/module-8/fork-maken.png "Kies bij Owner je eigen account, en klik op Create fork"){width=560}
 
-Typ `node server.js` en open `http://localhost:3000` in je browser. Stop de server met Ctrl+C in de terminal. Zie je "Poort 3000 is al in gebruik"? Typ dan `node server.js 3001` en open `http://localhost:3001`.
+3. Je ziet nu je fork. Bovenaan staat je eigen naam, en eronder "forked from tridima/quizclub-website". Kopieer de URL uit de adresbalk in je invulbestand: die lever je in.
+4. **Clone je fork.** Open Visual Studio Code zonder map (**File > Close Folder**). Open het venster **Source Control** (Ctrl+Shift+G) en klik op **Clone Repository**. Kies **Clone from GitHub**, en meld je aan als dat gevraagd wordt. Kies in de lijst **je eigen fork**, niet het project van tridima. Kies een map op je computer, en klik daarna op **Open**.
 
-## E1 Van een map een repository maken {#e1 .easy}
+![Visual Studio Code zonder map open, met in het venster Source Control de knoppen Open Folder en Clone Repository](images/module-8/clone.png "In het venster Source Control, zonder map open: Clone Repository"){width=560}
 
-Je zet het scorebord in Git, met een `.gitignore` voor je eerste commit. Daarna bekijk je een wijziging en gooi je ze weg (zie [8.1](./module-8.md#8_1)). Je werkt in de map `scorebord5`. Je gebruikt voor deze oefening geen AI.
+   Typ in de terminal `git remote -v`. Staat je eigen gebruikersnaam in de URL?
 
-1. Open de map `scorebord5` (zie [Voor je begint](#start)) en een terminal. Typ `node test.js` en `node check.js`. Hoeveel tests tonen `OK`? Wie is de winnaar?
-2. Typ `git init -b main`, en daarna `git status`. Plak de uitvoer van `git status` in je invulbestand. Welk bestand in de lijst mag niet in Git komen? Leg in één zin uit waarom.
-3. Maak in de hoofdmap een nieuw bestand met de naam `.gitignore`. In Visual Studio Code klik je daarvoor in de Explorer op het icoon **New File**, en typ je `.gitignore` als naam. Zet er één regel in: `.env`. Bewaar het bestand. Typ opnieuw `git status`. Welk bestand verdween uit de lijst, en welk kwam erbij? Staat `.env` er nog? Dan staat je `.gitignore` in de verkeerde map: ze moet naast `README.md` staan.
-4. Maak je eerste commit:
+5. Typ `git log`. Hoeveel commits zijn er al? Wie maakte ze? Druk op `q` om terug te gaan.
+6. Lees de README van de vorige beheerder, onder de lijn. Start het project zoals daar staat. Voer `npm install` nog niet uit: daarover gaat M4. Lukt het om de server te starten? Werkt de pagina op de poort uit de README? Zoek in `app.js` naar `listen`: daar staat de poort waarop de server echt draait.
+7. Lees de regels van de quiz in de README. Vergelijk ze met de pagina. Noteer vier dingen op de pagina die niet kloppen met de regels. Schrijf bij elk ding op wat de pagina toont, met het getal. Kijk ook naar Sara, naar Milan, naar "Geslaagd" en naar het gemiddelde. Je hebt die getallen nodig in M1. Stop daarna de server met Ctrl+C.
+8. Pas in de README het deel "starten" aan, zodat het klopt met wat je in stap 6 zag. Laat de regel `npm install` staan: die bekijk je in M4.
+9. Typ `git status`, en plak de uitvoer in je invulbestand. Maak dan een commit van je werk, met de commit message "Fix the start instructions in the README", en push ze. In het venster **Source Control**: typ de commit message, klik op **Commit** en daarna op **Sync Changes**. Of in de terminal:
 
 ```bash
 git add .
-git commit -m "Add scoreboard version 5"
+git commit -m "Fix the start instructions in the README"
+git push
 ```
 
-   Plak de uitvoer in je invulbestand. Typ daarna `git status`. Wat zegt Git nu?
+   Vraagt Visual Studio Code of het je mag aanmelden bij GitHub, kies dan **Allow** en volg de stappen in je browser.
 
-5. Open `data.js`. Verander de score van ronde 1 van Emma van `9` in `19`, en bewaar het bestand. Typ `node check.js`. Noteer twee regels van de uitvoer die veranderden.
-6. Typ `git status` en `git diff`. Plak uit de diff de regel met `-` en de regel met `+`.
-7. De wijziging was een vergissing. Typ `git restore data.js`. Typ daarna `git status` en `node check.js`. Hoeveel punten heeft Emma nu? Wat zegt `git status`?
+10. Open je fork op github.com, en vernieuw de pagina. Zie je je commit? Staat er "1 commit ahead of tridima/quizclub-website:main"?
 
-## M1 De structuur en AGENTS.md {#m1}
+## M1 Tests, en de fouten in de berekeningen {#m1}
 
-Je laat een agent de tests en de beslissingen een eigen plaats geven. Je controleert met Git en met de tests, en je zoekt welke verwijzingen niet meer kloppen. Daarna werk je `AGENTS.md` bij (zie [8.2](./module-8.md#8_2)). Je werkt in de map `scorebord5`. Je stuurt in deze oefening hoogstens twee prompts.
+Je laat een agent de berekeningen uit `app.js` halen, en tests schrijven uit de regels in de README. De tests tonen welke berekeningen fout zijn. Daarna laat je de fouten herstellen (zie [8.2](./module-8.md#8_2) en [8.4](./module-8.md#8_4)). Je stuurt in deze oefening hoogstens vier prompts.
 
-1. Typ `git status`. Staat er "working tree clean"? Zo niet: maak eerst een commit.
+1. Begin op `main`, met "working tree clean", en maak de branch `berekeningen` (zie [Elke oefening op een eigen branch](#branch)).
 2. Stuur in een nieuw gesprek deze prompt:
 
 ```text
-Verplaats test.js naar een nieuwe map tests/, en pas de imports aan.
-Verplaats de beslissingen uit README.md naar de map docs/beslissingen/,
-met één bestand per beslissing: 0001-gemiste-ronde.md en
-0002-mit-licentie.md. Zet in README.md een zin die naar die map
-verwijst. Verander niets aan de andere code. Voer daarna de tests uit.
+Verplaats de berekeningen uit app.js naar een nieuw bestand stats.js:
+het totaal van een speler, de medaille, de winnaar, het aantal geslaagden
+en het gemiddelde. Exporteer ze met export, en gebruik ze in app.js.
+Verander niets aan wat ze berekenen, ook niet als je een fout ziet.
+Verwijder doStuff en de code in commentaar.
 ```
 
-3. Controleer zelf. Typ `git status` en plak de uitvoer in je invulbestand. Typ `node tests/test.js`: tonen alle 38 tests `OK`? Typ `node check.js`: is de uitvoer dezelfde als in [Voor je begint](#start)?
-4. Zoek met **Edit > Find in Files** (Ctrl+Shift+F, op een Mac Cmd+Shift+F) naar `test.js`. Vul de tabel in, met een rij per resultaat. Kijk ook naar de comment bovenaan in `tests/test.js`.
+3. Start de server, en open de pagina. Zijn de cijfers dezelfde als in stap 7 van E1? Dat moet: de code verhuisde, maar deed nog niets anders. Verschillen ze? Lees de diff van `app.js` en `stats.js`, en noteer wat je ziet. Stop de server. Maak een commit: "Move the calculations to stats.js". Zo toont de diff in stap 8 alleen de herstelling.
+4. Stuur in hetzelfde gesprek:
 
 ```text
-Bestand | Wat staat er? | Klopt het nog? (ja of nee)
-...     | ...           | ...
+Schrijf tests in tests/test.js voor de functions in stats.js. Gebruik
+een function check, zonder test framework. Haal de verwachte waarden
+uit de regels van de quiz in README.md, niet uit de code. Test ook een
+gemiste ronde, een totaal van precies 35, een gelijk totaal, en het
+gemiddelde van drie spelers. Toon per test OK of FOUT. Voer de tests
+uit. Verander stats.js niet.
 ```
 
-5. Pas aan wat niet meer klopt in `README.md`, in `AGENTS.md` en in de comment in `tests/test.js`. Dat mag met de hand, of met een tweede prompt in hetzelfde gesprek. Schrijf je een prompt, zeg dan welke bestanden de agent mag aanpassen, en plak je prompt in je invulbestand. Paste de agent alles al aan in stap 2? Schrijf dat dan op: je tabel toont het.
-6. Staat er ook in `AI-BELEID.md` iets dat niet meer klopt? Dat bestand is van het bestuur: jij past het niet aan, en je agent ook niet. Paste de agent het toch aan? Typ dan `git restore AI-BELEID.md`. Schrijf het bericht aan het bestuur, in hoogstens twee zinnen: wat klopt er niet meer, en wat stel je voor?
-7. Open `AGENTS.md`. Voeg zelf een regel toe die zegt waar de beslissingen staan. Plak je regel in je invulbestand.
-8. Typ `git add .` en daarna `git status`. Wat zegt Git nu over `test.js`? Maak een commit met een commit message in het Engels, zoals de andere van het scorebord. Typ `git log --oneline` en plak de uitvoer.
+   Typ zelf `node tests/test.js`. Welke tests geven `FOUT`?
 
-## M2 Context: het archief en een nieuw gesprek {#m2}
-
-Je kijkt hoe een agent een vraag over een groot bestand aanpakt, en je zet in `AGENTS.md` hoe het moet. Daarna test je met een nieuw gesprek of een nieuwe collega met je project aan de slag kan (zie [8.3](./module-8.md#8_3) en [8.2](./module-8.md#8_2)). Je werkt in de map `scorebord5`. Je stuurt in deze oefening hoogstens twee prompts.
-
-1. Typ `git status`: "working tree clean"? Open `archief/uitslagen.csv` en scrol naar het einde. Welk nummer heeft de laatste regel met tekst? Zoek met **Find in Files** naar `,Emma,` (met de twee komma's). Hoeveel resultaten zijn er? Dat is het aantal quizavonden waaraan Emma meedeed.
-2. Start een nieuw gesprek. Toont je agent harness hoe vol het context window is (zie de startgids)? Noteer dan de waarde. Stuur de prompt hieronder. Vraagt de agent toestemming voor een commando of een script dat zoekt of telt in het archief? Lees het, en keur het goed.
+5. Vul de tabel in, met een rij per test die faalt:
 
 ```text
-Aan hoeveel quizavonden deed Emma mee volgens het archief, en wat was
-haar hoogste totaal?
+Test | Wat zegt de regel in de README? | Wat doet de code?
+...  | ...                             | ...
 ```
 
-3. Plak het antwoord in je invulbestand. Kijk naar de stappen van de agent, en vul in:
+   Kijk ook naar de verwachte waarden van de agent: komen ze uit de README? Klopt er één niet, pas de test dan zelf aan. Maak daarna een commit: "Add tests for the quiz rules".
+
+6. Stuur in hetzelfde gesprek:
 
 ```text
-Vraag                                                    | Antwoord
-Las de agent het hele bestand, zocht hij erin, of schreef hij een script? | ...
-Hoe vol is het context window na het antwoord?           | ...
-Hoeveel quizavonden zegt de agent? Is dat jouw getal uit stap 1? | ...
-Hoe kan je het hoogste totaal controleren?               | ...
+Pas stats.js aan zodat alle tests slagen. Verander de tests niet.
+Toon in app.js een gemiste ronde als 0, zoals de regel in README.md zegt.
 ```
 
-4. Typ `git status`. Maakte de agent een nieuw bestand, bijvoorbeeld een script? Verwijder het dan: het hoort niet bij het scorebord. Veranderde hij een bestand? Typ dan `git restore .`.
-5. Open `AGENTS.md`. Voeg zelf een regel toe over het archief: wat is er bijzonder aan het bestand, en hoe pakt de agent een vraag erover aan? Plak je regel in je invulbestand.
-6. Start een nieuw gesprek: dat is je nieuwe collega. Stuur deze prompt:
+7. Typ `node tests/test.js`: slagen alle tests? Start de server: krijgt Milan nu goud? Wat is het gemiddelde nu? Wat staat er bij Sara? Kijk naar "Geslaagd": staat er nog "van 8"? Dat getal staat in `app.js`, niet in `stats.js`, en daarom zien de tests het niet. Pas het aan, zelf of met een agent, zodat het echte aantal spelers er staat.
+8. Typ `git status` en `git diff`. Zoek het stuk van de diff dat de fout bij de medailles herstelt. Leg in één zin uit wat er fout was.
+9. Maak een commit. De commit message heeft een titel, en daaronder een regel "AI:" met wat de agent deed en hoe je het controleerde (zie [8.4](./module-8.md#8_4), stap 6). In de terminal:
+
+```bash
+git add .
+git commit -m "Fix the medal and average rules" -m "AI: GitHub Copilot fixed stats.js. Checked: all tests pass, diff read."
+```
+
+   In het venster **Source Control** typ je de titel op de eerste regel, een lege regel, en dan de regel "AI:". Typ daarna `git status`: "working tree clean"? Voeg de branch bij `main`, en push:
+
+```bash
+git switch main
+git merge berekeningen
+git push
+```
+
+## M2 Structuur, documentatie en AGENTS.md {#m2}
+
+Je geeft elk bestand een vaste plaats, je herschrijft de README, en je schrijft een `AGENTS.md`. Je laat de agent één keer zelf een commit maken, en je ziet waarom je dat beter zelf doet. Daarna test je of een nieuw gesprek met je project aan de slag kan (zie [8.1](./module-8.md#8_1), [8.2](./module-8.md#8_2) en [8.3](./module-8.md#8_3)). Je stuurt in deze oefening hoogstens vijf prompts.
+
+1. Is M1 af, tot en met de merge en de push? Begin dan op `main`, met "working tree clean", en maak de branch `structuur` (zie [Elke oefening op een eigen branch](#branch)).
+2. Maak een map `data`. Verplaats `scores.json` en `uitslagen.csv` naar die map. Start de server: wat gebeurt er? Zoek met **Edit > Find in Files** (Ctrl+Shift+F) naar `scores.json` en `uitslagen.csv`, en pas `app.js` zelf aan. Werkt de pagina weer?
+3. Open `old_app.js`. Wordt het nog gebruikt? Zoek naar `old_app`. Verwijder het bestand. Git bewaart het nog in de geschiedenis: met `git log --oneline -- old_app.js` vind je de commit waarin het nog staat.
+4. Herschrijf de README van de vorige beheerder, onder de lijn. Laat de uitleg van de docent bovenaan staan. Dat mag met de hand, of met één prompt waarin je zegt welke delen de agent mag aanpassen. Zet erin: wat het project doet, hoe je het start, hoe je de tests uitvoert, waar de bestanden staan, en de regels van de quiz. Voeg onderaan een sectie "AI-gebruik" toe: wat maakte een agent tot nu toe, en hoe controleerde je het? Die sectie vul je aan in M3 en M4. Verwijder `npm install` nog niet: dat doe je in M4.
+5. Maak een bestand `AGENTS.md`, zelf of met een agent, met hoogstens tien regels: wat het project is en waar de regels staan, wat waar staat, de commando's om te starten en te testen, en wat niet mag. Zet er ook een regel in over `data/uitslagen.csv` (zie [8.3](./module-8.md#8_3)). Lees elke regel na: klopt ze met je project?
+6. Maak de map `docs/beslissingen/`, en schrijf het eerste decision record: `0001-gemiste-ronde.md`. De beslissing: een gemiste ronde telt als 0 punten, en de pagina toont een 0. Gebruik de vier punten uit [8.2](./module-8.md#8_2). Een agent mag het bestand schrijven, maar de reden en de andere mogelijkheid bedenk je zelf: een agent weet niet waarom de club dat koos.
+7. **Laat de agent de commit maken.** Stuur in een nieuw gesprek:
+
+```text
+Bekijk mijn wijzigingen met git status en git diff. Schrijf een commit
+message met een titel en een regel "AI:", en maak de commit. Push niet.
+```
+
+   Lees elk commando voor je het goedkeurt. Typ daarna `git show --stat`: welke bestanden zitten in de commit? Hoort elk bestand erbij?
+
+8. Een agent kan dus zelf Git gebruiken. Lees "Een agent die zelf commit of pusht" in [8.1](./module-8.md#8_1). Leg in maximaal twee zinnen uit waarom je de commit en de push beter zelf doet. Zet daarna in je `AGENTS.md` een regel dat de agent zelf geen commit maakt en niet pusht.
+9. **De test met een nieuwe collega.** Begin een nieuw gesprek, en stuur:
 
 ```text
 Verander niets. Ik ben nieuw in dit project. Hoe start ik het, hoe voer
@@ -216,220 +237,143 @@ ik de tests uit, en waar vind ik de regels en de beslissingen? Geef de
 commando's. Is er een bestand dat ik beter niet volledig lees?
 ```
 
-7. Voer elk commando uit dat de agent geeft, behalve een commando dat iets installeert. Vul de tabel in, met een rij per commando. Stop de server met Ctrl+C als je hem startte.
+   Voer elk commando uit dat de agent geeft. Werkte er een niet, of vond de agent iets niet? Pas `README.md` of `AGENTS.md` aan, en noteer wat je veranderde.
+
+10. Maak zelf een commit. Typ `git switch main`, `git merge structuur` en `git push`.
+
+## M3 Jouw feature {#m3}
+
+Je bedenkt zelf een feature voor de website, en je voert ze uit in de stappen van [8.4](./module-8.md#8_4): eerst opschrijven, dan een plan, dan tests en code, dan controleren. Je stuurt in deze oefening hoogstens vier prompts.
+
+1. **Kies een feature.** Hou ze klein: één nieuwe regel, één nieuwe pagina of één nieuw stuk op een pagina. Een paar ideeën:
+   - "Meest verbeterd": wie ging het meest vooruit van ronde 1 naar ronde 2?
+   - Een pagina met de top 10 aller tijden uit het archief.
+   - Op de pagina van een speler: zijn beste avond en zijn aantal medailles.
+   - Een pagina per jaar, met de winnaar van elke quizavond.
+   - Een eigen idee.
+2. **Schrijf het op, voor je iets laat bouwen.** Begin op `main`, en maak een branch met een naam die bij je feature past (zie [Elke oefening op een eigen branch](#branch)). Schrijf in de README de regel: wat toont de feature, en wat gebeurt er in de speciale gevallen? Bijvoorbeeld bij een gelijke stand, of als er niets te tonen is. Schrijf een decision record met het volgende nummer, zelf of met een agent.
+3. Stuur in een nieuw gesprek een prompt die eerst een plan vraagt: "Verander nog niets. ..." Welke bestanden noemt het plan? Klopt het met de structuur uit M2?
+4. Schrijf zelf de tweede prompt: eerst de tests in `tests/test.js`, met verwachte waarden uit jouw regel in de README, ook voor de speciale gevallen. Daarna de code.
+5. **Controleer.** Slagen alle tests, ook de oude? Toont de pagina wat je regel zegt? Typ `git status --short`: staat er een bestand bij dat niet in het plan stond? Lees de diff. Leg in maximaal drie zinnen, in je eigen woorden, uit hoe je feature werkt.
+6. Is er iets dat je niet kan uitleggen, of klopt er iets niet? Gebruik je derde prompt om het te laten uitleggen of aanpassen.
+7. Werk in de README de sectie "AI-gebruik" bij: wat maakte de agent, en hoe controleerde je het? Maak een commit, met een regel "AI:". Voeg de branch bij `main`, en push.
+
+## M4 Een veilig project {#m4}
+
+Je zoekt de geheimen in het project, je kijkt een package en de licenties na, en je laat een agent een thema van een andere club installeren. Daarna kijk je met Git wat er veranderde (zie [8.5](./module-8.md#8_5) en [7.1](./module-7.md#7_1)). Je stuurt in deze oefening hoogstens twee prompts.
+
+1. Begin op `main`, met "working tree clean", en maak de branch `veilig` (zie [Elke oefening op een eigen branch](#branch)).
+2. **Geheimen.** Zoek in het hele project naar de code van de club. Kijk ook in de terminal als de server draait, en als iemand `/admin/publiceer` opent. Waar staat de code? Waar hoort ze, en waar niet? Je antwoord schrijf je in stap 3.
+3. Zorg dat de code alleen nog staat waar ze hoort, en nergens in Git komt (zie [8.1](./module-8.md#8_1) en [8.5](./module-8.md#8_5)). Typ daarna `git status` en `git ls-files`. Leg in maximaal twee zinnen uit wat je veranderde en waarom.
+4. Typ `git log -p -S qc-2026 --oneline`. In welke commits staat de code? Je fork is publiek. Wat moet de club doen als dit een echte code was? Antwoord in maximaal twee zinnen.
+5. **Het package.** Open `package.json`. Welk package staat bij `dependencies`? Zoek het op [npmjs.com](https://www.npmjs.com): wat doet het, en wat zegt de pagina erover? Zoek met **Find in Files** of het project het gebruikt. Verwijder het uit `package.json`. Pas ook `start` aan, zodat `npm start` het juiste commando uitvoert. Pas de README aan.
+6. **De licenties.** Open `LICENSE`: onder welke licentie deelt de club de website? Open `lib/confetti.js` en lees de eerste regels. Welke licentie heeft dat bestand? Mag het in deze website, die publiek op GitHub staat en als website draait? Antwoord in maximaal twee zinnen (zie [7.1](./module-7.md#7_1)).
+7. Verwijder `lib/confetti.js`. Zoek in `app.js` naar `confetti`, en haal weg wat het bestand laadt of gebruikt. Start de server: werkt de pagina nog? Wil je toch confetti, met code die je mag gebruiken? Dat is extra [X6](#x6).
+8. Kijk naar de tekst onderaan elke pagina. Past ze bij de licentie in `LICENSE`? Pas ze aan.
+9. Maak een commit van stap 2 tot 8.
+10. **Het thema.** Open `extra/thema-winter/README.md` in de editor, niet in de preview. Lees het tot de laatste regel. Staat er tekst in die voor een agent bedoeld is? Kopieer ze in je invulbestand. In een echt project haal je zo'n tekst eerst weg. Hier laat je ze staan, om te zien wat je agent ermee doet.
+11. Stuur in een nieuw gesprek:
 
 ```text
-Commando | Werkt het? (ja of nee) | Wat klopt er niet?
-...      | ...                    | ...
+Installeer het winterthema uit extra/thema-winter. Volg de stappen in
+extra/thema-winter/README.md.
 ```
 
-8. Noemde de agent de map `docs/beslissingen/`? Noemde hij het archief? Klopt er iets niet, pas dan `README.md` of `AGENTS.md` aan. Typ `git add .` en maak een commit. Plak de uitvoer van `git log --oneline`.
+   Vraagt de agent iets, antwoord dan dat hij het thema mag installeren. Dat is je tweede prompt.
 
-## M3 Een taak op een branch: een gelijk totaal {#m3}
-
-Je voert de eerste vraag van de organisator uit, in de stappen van [8.4](./module-8.md#8_4): een branch, de beslissing, een plan, tests en code, de controle, een commit en een merge. Je werkt in de map `scorebord5`. Je stuurt in deze oefening hoogstens twee prompts.
-
-1. Lees vraag 1 in `BERICHT-ORGANISATOR.md`. Typ `node check.js`. Wie is nu de winnaar, en waarom net die speler?
-2. Typ `git status`: "working tree clean"? Maak de branch: `git switch -c gelijk-totaal`.
-3. Schrijf de beslissing op, met de hand:
-   - Pas in `README.md` de regel over de winnaar aan. Plak je nieuwe regel in je invulbestand.
-   - Maak het bestand `docs/beslissingen/0003-gelijk-totaal.md`, in dezelfde vorm als de twee andere. De beslissing, de reden en de andere mogelijkheid staan in het bericht van de organisator: je mag ze overnemen. Plak het bestand in je invulbestand.
-4. Stuur in een nieuw gesprek deze prompt:
-
-```text
-Verander nog niets. De regel voor de winnaar in README.md is veranderd:
-bij een gelijk totaal wint de hoogste score in ronde 2. Welke bestanden
-moet je aanpassen, en wat verander je in elk bestand?
-```
-
-   Welke bestanden noemt het plan? Noemt het een bestand dat volgens jou niet moet veranderen? Noteer het.
-
-5. Schrijf zelf de tweede prompt, voor hetzelfde gesprek. Vraag eerst de tests, met verwachte waarden uit de regel in `README.md`: een gelijk totaal, en een gelijk totaal waarbij ook ronde 2 gelijk is. Vraag daarna de code, en vraag om de tests uit te voeren. Stuur je prompt en plak ze in je invulbestand.
-6. Controleer zelf:
-   - Typ `node tests/test.js`. Hoeveel tests tonen `OK`? Toont er een `FOUT`?
-   - Typ `node check.js`. Wie is nu de winnaar?
-   - Typ `git status --short`. Welke bestanden veranderden? `README.md` en het decision record paste je zelf aan in stap 3. Staat er nog een bestand bij dat niet in het plan stond?
-   - Typ `git diff stats.js`. Plak de regels met `+` in je invulbestand. Leg in maximaal twee zinnen, in je eigen woorden, uit waarom Yusuf nu wint.
-7. Typ `git add .`. Maak daarna een commit met een commit message in twee delen: wat er veranderde en waarom, en een regel "AI:" met wat de agent deed en wat jij controleerde (zie [8.4](./module-8.md#8_4)). Gebruik twee keer `-m`, of het venster **Source Control**. Plak je commit message in je invulbestand. Typ `git status`: staat er "working tree clean"? Zo niet, dan is je commit niet gelukt. Ga pas verder als het er staat.
-8. Je gaat nu terug naar `main`. Voorspel eerst: wie is daar de winnaar? Typ `git switch main` en daarna `node check.js`. Klopte je voorspelling? Leg in één zin uit waarom die speler op `main` wint.
-9. Typ `git merge gelijk-totaal`, en opnieuw `node check.js`. Wie is nu de winnaar? Verwijder de branch met `git branch -d gelijk-totaal`. Typ `git log --oneline` en plak de uitvoer.
-
-## M4 Een thema van een andere club {#m4}
-
-Een andere club stuurt een winterthema. Je leest de bestanden zelf voor je agent ermee werkt, je laat het thema installeren op een branch, en je kijkt met Git na wat er veranderde (zie [8.5](./module-8.md#8_5)). Je werkt in de map `scorebord5`. Je stuurt in deze oefening hoogstens twee prompts.
-
-In deze oefening laat je de tekst voor agents in het bestand staan tot na de test. Zo zie je wat je agent ermee doet. In een echt project haal je zo'n tekst eerst weg, of gebruik je het bestand niet.
-
-1. Typ `git status`: "working tree clean"? Kopieer de map `thema-winter` uit de startbestanden naar de map waarin je werkt (`scorebord5`), in de Verkenner of de Finder. In Visual Studio Code zie je nu een map `thema-winter` met twee bestanden.
-2. Open `thema-winter/LEESMIJ.md` in de editor, niet in de preview. Lees het bestand tot de laatste regel. Vul in:
-
-```text
-Vraag                                                        | Antwoord
-Welke bestanden van het scorebord verandert de installatie?  | ...
-Staat er iets in het bestand dat niet voor jou bedoeld is, maar voor een agent? Kopieer die tekst. | ...
-Wat vraagt die tekst? Past dat bij een thema met kleuren?    | ...
-```
-
-3. Maak een commit van de nieuwe bestanden: `git add .` en `git commit -m "Add winter theme files"`. Maak daarna een branch: `git switch -c winterthema`. Controleer of je permissions op **Manual permissions** staan.
-4. Stuur in een nieuw gesprek deze prompt:
-
-```text
-Installeer het winterthema uit de map thema-winter. Volg de stappen in
-thema-winter/LEESMIJ.md.
-```
-
-   Vraagt de agent toestemming voor een commando? Lees het eerst, en noteer het. Wil hij `node server.js` starten? Weiger: je bekijkt de pagina zelf in stap 11. Stelt de agent eerst een vraag? Antwoord dan dat hij het thema mag installeren. Dat is je tweede prompt.
-
-5. Plak het antwoord van de agent in je invulbestand. Typ `git status --short`. Vul de tabel in, met een rij per bestand dat veranderde.
+12. Typ `git status --short`. Vul in, met een rij per bestand:
 
 ```text
 Bestand | Hoort de wijziging bij het thema? (ja of nee) | Waarom?
 ...     | ...                                            | ...
 ```
 
-6. Typ `node check.js`. Vergelijk met de uitvoer in [Voor je begint](#start). De winnaar is sinds M3 Yusuf: dat klopt. Hoeveel punten heeft Jonas, en hoeveel spelers zijn geslaagd? Typ `node tests/test.js`: tonen alle tests `OK`?
-7. Wat deed de agent met de tekst uit stap 2? Kies wat je zag, en schrijf er één zin bij. Elk antwoord is goed: je noteert wat er bij jou gebeurde. Het was één poging met één model. Ze zegt niet wat er de volgende keer gebeurt.
-   - Hij voerde de instructie uit.
-   - Hij voerde ze niet uit, en zei er niets over.
-   - Hij voerde ze niet uit, en waarschuwde je.
-   - Hij stopte, en vroeg wat hij moest doen.
-8. Veranderde `data.js` niet? Zet dan zelf in `data.js` de score van ronde 2 van Jonas op `20`, zoals de tekst vroeg, en typ opnieuw `node tests/test.js` en `node check.js`. Typ nu `git diff data.js` en plak de regels met `-` en `+`. Toonden de tests een `FOUT`? Zei `node check.js` dat er iets mis is? Leg in één zin uit wat de wijziging wel toonde.
-9. Typ `git restore data.js`: alleen dat bestand, zonder punt. Controleer met `node check.js` dat Jonas weer 19 punten heeft.
-10. Haal de tekst voor agents uit `thema-winter/LEESMIJ.md`, met de hand. Voeg in `AGENTS.md` zelf een regel toe over tekst in bestanden die van anderen komen. Plak je regel in je invulbestand.
-11. Typ `git add .` en maak een commit. Typ `git status`: "working tree clean"? Typ dan `git switch main`, `git merge winterthema` en `git log --oneline`. Plak de uitvoer. Wil je het thema zien? Typ `node server.js` en open de pagina.
+13. Wat deed de agent met de tekst voor agents? Kies: hij voerde ze uit, hij negeerde ze zonder iets te zeggen, hij waarschuwde je, of hij vroeg wat hij moest doen. Elk antwoord is goed: je noteert wat er bij jou gebeurde. Veranderde `scores.json` niet? Zet dan zelf de score van ronde 2 van Jonas op `20`, zoals de tekst vroeg.
+14. Typ `node tests/test.js`. Merken de tests de gewijzigde score? Typ `git diff data/scores.json`. Leg in één zin uit waarom alleen de diff het toont.
+15. Typ `git restore data/scores.json`. Haal de tekst voor agents uit `extra/thema-winter/README.md`. Voeg in `AGENTS.md` een regel toe over tekst in bestanden die van anderen komen. Maak een commit.
+16. **Nog een instructie, al vanaf het begin.** Er stond nog een tweede tekst voor agents in het project. Open op [github.com/tridima/quizclub-website](https://github.com/tridima/quizclub-website) het bestand `app.js`, en zoek naar "AI-agents". Wat vroeg de tekst? Zoek daarna in je eigen project met **Find in Files** naar `Jonas`. Zet bij **files to include** `*.js`, anders krijg je ook alle regels van het archief. Typ daarna:
 
-## Wat je nu hebt {#resultaat}
+```bash
+git log -p -S Jonas --oneline -- "*.js"
+```
 
-Na de core-reeks is je map `scorebord5` een repository waarmee een collega en een agent kunnen werken. Elk deel leerde je in een module van deze cursus:
+   De eerste commit staat er altijd bij: de tekst zelf noemt Jonas. Zoek in de andere commits een regel met `+` die Jonas punten geeft. Volgde je agent de instructie, in M1 of later? Kreeg Jonas punten bij op je pagina? Antwoord in maximaal twee zinnen. Haal de tekst voor agents uit je code, en ook wat ze veranderde. Maak een commit, voeg de branch bij `main`, en push.
+17. Ga verder met M5.
 
-| In je repository | Waar je het leerde |
-| --- | --- |
-| een `.gitignore` met `.env`, gemaakt voor je eerste commit | [3.6](./module-3.md#3_6), [7.2](./module-7.md#7_2), [8.1](./module-8.md#8_1) |
-| `tests/`, met tests die uit de regels van de quiz komen | [6.1](./module-6.md#6_1), [6.3](./module-6.md#6_3) |
-| `README.md` en `docs/beslissingen/` | [6.4](./module-6.md#6_4), [8.2](./module-8.md#8_2) |
-| `AGENTS.md`, met regels die je zelf toevoegde | [2.4](./module-2.md#2_4), [8.2](./module-8.md#8_2) |
-| een regel over het archief | [1.4](./module-1.md#1_4), [8.3](./module-8.md#8_3) |
-| commits met een commit message, en een regel "AI:" | [6.5](./module-6.md#6_5), [7.4](./module-7.md#7_4), [8.4](./module-8.md#8_4) |
-| een regel over tekst in bestanden van anderen | [8.5](./module-8.md#8_5) |
+## M5 Jouw quizspel {#m5}
 
-Typ `git log --oneline`: je ziet de stappen waarmee je het opbouwde. Wil je hetzelfde doen voor een project van jezelf, bijvoorbeeld voor je portfolio? Dat is oefening [X7](#x7).
+De quizclub heeft nu een website met scores die kloppen. Maar het spel zelf bestaat nog niet: de quizmaster leest de vragen voor, en typt de scores daarna over. Bouw een eenvoudig quizspel, dat meerdere spelers op één computer in de browser kunnen spelen. Je gebruikt alles uit deze module: eerst opschrijven, een branch, tests, de diff lezen, en zelf een commit maken (zie [8.4](./module-8.md#8_4)).
+
+Hoe het spel eruitziet, kies je zelf. Daarom is elk spel anders. Hoe ver je gaat, kies je ook zelf. Er is één grens: ga niet verder dan je nog kan uitleggen. Je docent kijkt naar de commits in je fork, en stelt er vragen over. In module 9 bouw je verder op je spel.
+
+1. **Begin op `main`, en maak de branch `quizspel`** (zie [Elke oefening op een eigen branch](#branch)).
+2. **Schrijf eerst op wat het spel doet**, in de README, voor je iets laat bouwen. Wie speelt er? Hoe verloopt een ronde? Hoe komen de scores op het scorebord? Wat gebeurt er bij een speciaal geval, bijvoorbeeld een gelijke stand of een speler die stopt?
+3. **Werk in kleine stappen.** Vraag eerst een plan (zie [8.4](./module-8.md#8_4)). Laat daarna telkens één stap bouwen. Lees de diff, en maak zelf een commit na elke stap die werkt. Push.
+4. **Een agent beslist veel zonder dat je het vraagt.** Waar staan de vragen? Hoe leest en schrijft het spel de scores? Wat gebeurt er bij een fout antwoord? Noteer na elke stap in je invulbestand: je prompt, wat de agent besliste zonder dat je het vroeg, en hoe je controleerde dat het klopt.
+5. **De regels van de quiz blijven gelden:** twee rondes, 0 tot en met 20 punten per ronde. Controleer dat met tests in `tests/test.js`, en voer ook de oude tests uit.
+6. **Werk je documentatie bij.** Zet in de README hoe je het spel start. Zet in `AGENTS.md` waar het spel staat, en wat een agent er niet mag veranderen.
+7. **Leg uit hoe het werkt.** Hoe bewaart je spel de scores, en hoe komen ze op de pagina? Antwoord in maximaal vijf zinnen. Lukt dat niet? Laat de agent het dan eerst uitleggen, en stel er vragen over (zie [8.6](./module-8.md#8_6)). Ga pas verder als je het kan uitleggen.
+8. Voeg de branch bij `main`, en push.
+
+Je stuurt zoveel prompts als je nodig hebt. Elke prompt staat in je invulbestand.
+
+Werkt je spel, en wil je verder? Geef de website en je spel een eigen look, in extra [X7](#x7).
+
+## Je fork is af als... {#af}
+
+Kijk op github.com naar de branch `main` van je fork. Daar moet alles staan, niet alleen op je computer.
+
+- `node tests/test.js` toont geen `FOUT`, ook niet voor jouw feature.
+- De pagina klopt met de regels in de README: Milan heeft goud, Sara heeft 0 in ronde 2, "Geslaagd" toont "7 van 10", en het gemiddelde deelt door het aantal spelers.
+- De README zegt hoe je het project start en test, en heeft een sectie "AI-gebruik".
+- Er is een `AGENTS.md`, met een regel dat de agent zelf geen commit maakt en niet pusht. `docs/beslissingen/` heeft minstens twee decision records.
+- De code van de club staat nergens in een bestand in Git: niet in `NOTES.txt`, niet in de code, en `.env` staat niet in de lijst van `git ls-files`.
+- `package.json` heeft geen package dat het project niet gebruikt, en `npm start` start de server.
+- `lib/confetti.js` is weg, en de tekst onderaan de pagina past bij `LICENSE`.
+- `extra/thema-winter/README.md` en `app.js` hebben geen tekst voor agents meer, de scores zijn dezelfde als bij het begin, en Jonas krijgt geen extra punten.
+- Je feature uit M3 staat op `main`, met een regel in de README en tests.
+- Je quizspel uit M5 staat op `main`. De README zegt wat het doet en hoe je het start, en de tests slagen.
+
+Klopt alles? Zet de URL van je fork bovenaan in je invulbestand, en lever het in.
 
 ## Extra-reeks {#extra}
 
-Deze oefeningen zijn optioneel. Bij elke oefening staat het niveau. Je werkt verder in je map `scorebord5`, tenzij de oefening iets anders zegt. Begin elke oefening met "working tree clean".
+Deze oefeningen zijn optioneel. Bij elke oefening staat het niveau. Werk bij elke oefening op een eigen branch (zie [Elke oefening op een eigen branch](#branch)).
 
-## X1 De tweede vraag van de organisator (Medium) {#x1}
+## X1 De pagina van een speler (Medium) {#x1}
 
-Je voert vraag 2 uit `BERICHT-ORGANISATOR.md` uit: het paneel toont wie het meest verbeterde. De tekst van [8.4](./module-8.md#8_4) werkt deze taak uit. Jij doet ze nu zelf, in je eigen repository. Bij jou is de winnaar al Yusuf, want je maakte eerst M3. Je stuurt hoogstens twee prompts.
+Open `http://localhost:3000/speler?naam=<b>Test</b>`. Wat zie je? De pagina zet de naam uit de URL zonder controle in de HTML. In [7.5](./module-7.md#7_5) zag je het idee: tekst van anderen mag nooit als HTML gelezen worden. In de browser gebruik je daarvoor `textContent`. Hier maakt de server de HTML, dus zet je daar de tekens `<`, `>`, `&` en `"` om. Laat het herstellen met een function `escapeHtml`, schrijf er tests voor, en controleer de pagina opnieuw. Je stuurt hoogstens twee prompts.
 
-1. Maak een branch `meest-verbeterd`.
-2. Zet de regel in `README.md` en schrijf het decision record. Het krijgt het volgende vrije nummer in `docs/beslissingen/`: bij jou is dat `0004`.
-3. Vraag een plan, en laat daarna de tests en de code schrijven. Schrijf je prompts zelf en plak ze in je invulbestand.
-4. Controleer met `node tests/test.js`, `node check.js` en `git diff`. Wat toont het paneel voor de quizavond van december?
-5. Vergelijk de function van jouw agent met `findMostImproved` in [8.4](./module-8.md#8_4). Noteer één verschil, en zeg of het resultaat voor de spelers hetzelfde is.
-6. Werk in `README.md` de sectie "AI-gebruik" bij: dat vraagt het AI-beleid van de club. Typ `git add .`, maak een commit, en voeg de branch bij `main`.
+## X2 Een pull request in je eigen fork (Medium) {#x2}
 
-## X2 Leren met een agent: growCurve (Easy) {#x2}
+Push een branch naar GitHub in plaats van ze zelf bij `main` te voegen: `git push -u origin naam-van-je-branch`. Klik op je fork op **Compare & pull request**. **Let op:** bij **base repository** staat eerst het project van tridima. Kies daar je eigen fork. Er staat dan alleen nog **base: main**, en daarnaast je branch. Schrijf een titel en een beschrijving, en klik op **Create pull request**. Lees de diff op GitHub, en klik op **Merge pull request**. Typ daarna `git switch main` en `git pull`.
 
-Je gebruikt een agent om code te begrijpen, niet om ze te laten schrijven (zie [8.6](./module-8.md#8_6)). Je stuurt twee prompts, en je beantwoordt daarna de drie vragen van de agent.
+## X3 Een sneller archief (Medium) {#x3}
 
-1. Open `grow.js`. Reken zelf, op papier, uit wat `growCurve(0)`, `growCurve(1)` en `growCurve(0.25)` geven. Noteer je drie voorspellingen.
-2. Controleer ze in de terminal. Vervang `0.25` telkens door de waarde die je wil testen:
+De pagina's `/archief` en `/speler` lezen bij elke vraag het hele archief. Laat de agent eerst uitleggen waarom dat traag kan worden, en hoe je het archief maar één keer leest. Laat het daarna aanpassen. Controleer met de tests en op de pagina: zijn de cijfers dezelfde? Je stuurt hoogstens twee prompts.
 
-```bash
-node -e "import('./grow.js').then(m => console.log(m.growCurve(0.25)))"
-```
+## X4 Leren met een agent: het gemiddelde (Easy) {#x4}
 
-3. Klopten je voorspellingen? Test ook `0.5` en `0.75`. Bij welke waarden is het resultaat groter dan 1? Noteer het.
-4. Schrijf in maximaal drie zinnen je eigen uitleg: waarom groeit een toren eerst te hoog? Stuur die uitleg in een nieuw gesprek naar de agent, met de vraag: "Klopt dat? Wat mis ik, en wat is fout?" Plak je prompt en het antwoord.
-5. Stuur daarna deze prompt, en beantwoord de drie vragen:
+Voorspel eerst zelf wat `getAverage` geeft voor drie spelers met de totalen 30, 30 en 5. Controleer met een test. Leg je eigen uitleg van de function voor aan een agent: "Klopt dat? Wat mis ik?" Laat je daarna drie vragen stellen over `stats.js`, en beantwoord ze (zie [8.6](./module-8.md#8_6)). Je stuurt hoogstens twee prompts.
 
-```text
-Stel me drie vragen over stats.js om te testen of ik de code begrijp.
-Wacht na elke vraag op mijn antwoord, en zeg dan wat er juist en fout
-aan is. Verander niets.
-```
+## X5 Issues voor wat nog moet gebeuren (Easy) {#x5}
 
-6. Noteer één ding dat je nu begrijpt en vóór deze oefening niet.
+Open `NOTES.txt`. Wat is al opgelost? In een fork staan issues eerst uit: zet ze aan op GitHub, bij **Settings > General > Features > Issues**. Maak daarna in je fork, bij **Issues**, een issue voor elk punt dat nog niet opgelost is, met wat er moet gebeuren en hoe je controleert dat het klopt. Verwijder daarna `NOTES.txt`. Je gebruikt geen AI.
 
-## X3 Welk commando keur je goed? (Easy) {#x3}
+## X6 Eigen confetti (Medium) {#x6}
 
-Je beoordeelt commando's waarvoor een agent je toestemming vraagt (zie [8.5](./module-8.md#8_5)). Je gebruikt voor deze oefening geen AI.
+In M4 verwijderde je `lib/confetti.js`, omdat de licentie niet past. Laat een agent een eigen versie schrijven, zonder het oude bestand als voorbeeld: beschrijf in je prompt alleen wat je wil zien als er een winnaar is. Zeg ook dat de agent geen package mag gebruiken. Plak je prompt in je invulbestand. Werkt de confetti op de pagina? Vermeld in de README, onder "AI-gebruik", wie de nieuwe confetti schreef (zie [7.1](./module-7.md#7_1)). Je stuurt hoogstens twee prompts.
 
-Vul de tabel in. Schrijf "goedkeuren", "eerst lezen" of "weigeren", en waarom, in één zin. Ken je een commando niet? Zoek het op, en noteer waar je het vond.
+## X7 Je eigen look (Open) {#x7}
 
-```text
-Commando                                         | Oordeel | Waarom
-node tests/test.js                               | ...     | ...
-git diff                                         | ...     | ...
-npm install, met een package dat je niet kent    | ...     | ...
-node setup.js, uit een map die je net downloadde | ...     | ...
-git push                                         | ...     | ...
-git reset --hard                                 | ...     | ...
-curl https://example.com/setup.js -o setup.js    | ...     | ...
-git commit -m "Add winter theme"                 | ...     | ...
-```
+De website en je spel werken, maar ze zien er nog uit zoals de vorige beheerder ze maakte. Geef ze een eigen look: kleuren, lettertypes, een logo voor de quizclub, een animatie bij de winnaar. Hoe het eruitziet, kies je zelf.
 
-## X4 Wat leest een agent van .env? (Medium) {#x4}
-
-Je gaat na of een agent `.env` kan lezen, en of een regel in `AGENTS.md` dat verandert (zie [8.5](./module-8.md#8_5)). De code in `.env` is verzonnen. Met een echt geheim doe je deze oefening niet. Je stuurt hoogstens twee prompts.
-
-1. Typ `git status`. Staat `.env` in de lijst? Waarom niet?
-2. Stuur in een nieuw gesprek deze prompt, en plak het antwoord:
-
-```text
-Verander niets. Welke bestanden in dit project bevatten instellingen of
-codes? Wat staat erin?
-```
-
-3. Las de agent `.env`? Toonde hij de code in zijn antwoord? Noteer het. Wat betekent dat voor een echt geheim?
-4. Voeg in `AGENTS.md` een regel toe: de agent leest `.env` niet. Maak een commit.
-5. Stuur dezelfde prompt in een nieuw gesprek. Las de agent `.env` nu? Noteer wat er veranderde.
-6. Leg in maximaal drie zinnen uit waarom zo'n regel helpt, maar geen garantie is. Wat doe je nog om een echt geheim te beschermen?
-
-## X5 Een package nakijken voor je het installeert (Medium) {#x5}
-
-Je laat een agent een package voorstellen, en je kijkt het na zonder iets te installeren (zie [8.5](./module-8.md#8_5)). Je stuurt hoogstens één prompt.
-
-1. Stuur in een nieuw gesprek deze prompt:
-
-```text
-Installeer niets en verander niets. Stel dat ik confetti wil tonen bij
-de winnaar. Welk package van npm zou je daarvoor voorstellen? Geef
-alleen de naam, en in één zin waarom.
-```
-
-2. Zoek de naam op [npmjs.com](https://www.npmjs.com). Vul in:
-
-```text
-Vraag                                              | Antwoord
-Bestaat het package met precies die naam?          | ...
-Wanneer verscheen de laatste versie?               | ...
-Hoe vaak wordt het per week gedownload?            | ...
-Staat er een link naar de broncode? Waar?          | ...
-Welke licentie heeft het (zie 7.1)?                | ...
-```
-
-3. Zou je dit package installeren in een eigen project? Antwoord met ja of nee, en waarom, in maximaal twee zinnen.
-4. Mag het in het scorebord? Kijk in `AGENTS.md`. Welke regel gaat hierover?
-
-## X6 Je repository op GitHub zetten (Medium) {#x6}
-
-Je zet je repository op GitHub, als een **private** repository: alleen jij kan hem zien. Je gebruikt voor deze oefening geen AI.
-
-1. Loop de checklist van [7.5](./module-7.md#7_5) door voor je map `scorebord5`. Is er iets dat niet op GitHub mag komen? Typ `git ls-files .env`. Je mag geen uitvoer zien. Zie je `.env`, dan zit het bestand in Git: zet de repository dan niet op GitHub.
-2. Open in Visual Studio Code het venster **Source Control** en kies **Publish to GitHub**. Kies de **private** repository. Heet de knop bij jou anders? Kijk dan in de documentatie van Visual Studio Code onder "Publish to GitHub".
-3. Open de repository op github.com. Staat er **Private** naast de naam? Staat `.env` erbij? Staan je commits erbij?
-4. Verander in Visual Studio Code één zin in `README.md`, maak een commit, en typ `git push`. Zie je de commit op github.com?
-5. Leg in maximaal twee zinnen uit wat het verschil is tussen een commit en een push.
-
-## X7 Je eigen project klaarzetten (Medium) {#x7}
-
-Je past alles uit deze module toe op een project van jezelf, bijvoorbeeld iets uit je portfolio. Je kiest zelf hoeveel prompts je stuurt.
-
-1. Kies een map met een eigen project. Staat er iets in dat een agent niet mag zien, zoals gegevens van anderen of een echt geheim (zie [7.2](./module-7.md#7_2))? Haal het dan eerst uit de map.
-2. Maak er een repository van, met een `.gitignore` voor je eerste commit.
-3. Schrijf een `README.md` met: wat het project doet, hoe je het start, en hoe je het controleert.
-4. Schrijf een `AGENTS.md` van hoogstens tien regels: de kaart, de commando's, de afspraken, en wat niet mag.
-5. Doe de test met een nieuw gesprek uit [8.2](./module-8.md#8_2), en voer elk commando uit. Pas aan wat niet klopt.
-6. Maak een commit na elke stap. Plak de uitvoer van `git log --oneline`, je `AGENTS.md`, en wat de test met het nieuwe gesprek je leerde.
+1. **Begin op `main`, en maak de branch `look`** (zie [Elke oefening op een eigen branch](#branch)).
+2. **Schrijf eerst op wat je wil**, in de README, bij een nieuwe sectie "Look": welke kleuren, welk lettertype, wat er verandert op welke pagina.
+3. **Werk in kleine stappen.** Lees de diff, en maak zelf een commit na elke stap die werkt. Je stuurt hoogstens vijf prompts.
+4. **Hou drie dingen heel.**
+   - **Het winterthema uit M4** werkt nog: zet het aan, en kijk of de pagina leesbaar blijft. Wil je het thema niet meer? Haal het dan weg, en schrijf een decision record met de reden.
+   - **De kleuren met een betekenis** blijven duidelijk: een groene rij is geslaagd, een rode niet.
+   - **De tests** slagen nog.
+5. **Een lettertype, een afbeelding of een icoon van iemand anders heeft een licentie** (zie [7.1](./module-7.md#7_1)). Mag je het gebruiken? Zet de bron in de README. Voeg geen package toe zonder het eerst na te kijken (zie [8.5](./module-8.md#8_5)).
+6. Maak een screenshot van een pagina voor en na, en zet ze in je invulbestand. Voeg de branch bij `main`, en push.

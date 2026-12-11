@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Programming · Module 8 · AI in je dagelijkse workflow</title>
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+  /* Only for this deck */
+  pre, code, .mono, .prompt, .chip { font-variant-ligatures: none; }
+  pre.code-s { font-size: 27px; }
+  pre .hl { background: rgba(252, 211, 77, .16); border-radius: 6px; padding: 2px 4px; }
+  table.t.tight td, table.t.tight th { padding: 14px 20px; font-size: 31px; }
+  table.t.tight td code { white-space: nowrap; }
+  .slide.exercise li code { white-space: nowrap; }
+  .slide.exercise ol.tight { font-size: 33px; }
+  .prompt.xs { font-size: 27px; line-height: 1.45; white-space: pre-wrap; padding: 20px 28px; }
+  .rules.compact { gap: 14px; }
+  .rules.compact > div { font-size: 36px; grid-template-columns: 66px 1fr; }
+  .rules.compact > div::before { font-size: 44px; }
+  .cards.tight .card { font-size: 30px; }
+  .note { font-size: 30px; color: var(--muted); margin-top: 22px; }
+  img.shot { display: block; width: 100%; border-radius: 18px; border: 1px solid var(--line); }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .shots figure { margin: 0; }
+  .shots figcaption { margin-top: 14px; font-size: 28px; line-height: 1.3; color: var(--muted); }
+  .flow.seven .node { font-size: 27px; padding: 18px 14px; }
+  pre .del { color: var(--red); } pre .add { color: var(--green); }
+  .gitsvg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .gitsvg .lbl { font-family: var(--mono); font-size: 34px; fill: var(--muted); }
+  .gitsvg .ln { stroke: var(--line); stroke-width: 7; fill: none; }
+  .gitsvg .ln.dash { stroke-dasharray: 14 12; }
+  .gitsvg .c-main { fill: var(--accent); } .gitsvg .c-br { fill: var(--cyan); } .gitsvg .c-merge { fill: var(--green); }
+  .gitline { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 10px 24px; font-family: var(--mono); font-size: 30px; }
+  .gitline .lbl { color: var(--muted); }
+  .gitline .dots { display: flex; align-items: center; gap: 0; }
+  .gitline .dot { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); flex: none; }
+  .gitline .dot.b { background: var(--cyan); }
+  .gitline .dot.m { background: var(--green); }
+  .gitline .ln { height: 6px; width: 90px; background: var(--line); flex: none; }
+  .gitline .gap { width: 124px; flex: none; }
+  .gitline .gap2 { width: 248px; flex: none; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<section class="slide title" data-section="">
+  <div class="kicker">Graduaat Programmeren · Erasmushogeschool Brussel</div>
+  <h1>AI in Programming</h1>
+  <div class="sub">Module 8 · AI in je dagelijkse workflow: een project overnemen</div>
+  <div class="meta">Dimatri Godunov</div>
+</section>
+
+<section class="slide" data-section="Terugblik">
+  <div class="kicker">Terugblik · module 7</div>
+  <h2>Herhaling module 7: drie vragen</h2>
+  <div class="qa">
+    <div><span class="q">Een bestand heeft een GPL-licentie. Wat betekent dat als je deelt?</span><span class="a step">Je deelt het geheel onder de GPL, met de broncode erbij.</span></div>
+    <div><span class="q">Wat een agent niet mag zien, waar hoort dat niet?</span><span class="a step">In de map die je opent.</span></div>
+    <div><span class="q">Wat zet je in een vermelding van AI-gebruik?</span><span class="a step">De tool, waarvoor, wat je controleerde en wat niet.</span></div>
+  </div>
+</section>
+
+<section class="slide statement" data-section="Start">
+  <div class="kicker">Het project van vandaag</div>
+  <div class="big">Je neemt een project over dat <em>slecht</em> gemaakt is.</div>
+  <div class="after step">De website van een quizclub, op GitHub. Je maakt een eigen kopie, en je maakt het project in orde: Git, tests, documentatie, <code>AGENTS.md</code> en veilig werken.</div>
+</section>
+
+<section class="slide" data-section="Start">
+  <div class="kicker">Voor we beginnen</div>
+  <h2>Zet alles klaar</h2>
+  <div class="rules">
+    <div class="step"><span><strong>Meld je aan op github.com</strong>, met het account van GitHub Copilot.</span></div>
+    <div class="step"><span><strong>Open een terminal.</strong> Typ <code>git --version</code> en <code>node --version</code>: Node.js 20.6 of nieuwer.</span></div>
+    <div class="step"><span><strong>Open het invulbestand</strong>, en in Canvas de pagina <strong>Oefeningen module 8</strong>.</span></div>
+  </div>
+  <p class="mt muted step">Alle namen, scores en codes in het project zijn verzonnen.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vandaag</div>
+  <h2>Drie blokken, twee pauzes</h2>
+  <div class="agenda">
+    <div class="card accent"><div class="time">Blok 1 · 60 min</div><h3>Git en een fork</h3>Je werk bewaren, een project van iemand anders overnemen, E1</div>
+    <div class="pause">pauze<br>15 min</div>
+    <div class="card"><div class="time">Blok 2 · 45 min</div><h3>Een taak in stappen</h3>Structuur, <code>AGENTS.md</code>, branch, tests, M1</div>
+    <div class="pause">pauze<br>15 min</div>
+    <div class="card"><div class="time">Blok 3 · 45 min</div><h3>Context en veiligheid</h3>Een groot bestand, M2, wat een agent leest en installeert</div>
+  </div>
+  <p class="mt muted">Deze namiddag volgt module 9, in hetzelfde project.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">De opdracht van deze module</div>
+  <h2>Je levert je fork en je invulbestand in</h2>
+  <div class="cards c3">
+    <div class="card accent"><span class="icon">🔗</span><h3>De URL van je fork</h3>Bovenaan in je invulbestand. Je werk zit in de commits: push na elke oefening.</div>
+    <div class="card step"><span class="icon">🏫</span><h3>In de les</h3>E1 en M1, en je begint aan M2.</div>
+    <div class="card step"><span class="icon">🏠</span><h3>Thuis</h3>M2 tot en met M5. In M5 bouw je een eigen quizspel. Lever in als alles in "Je fork is af als..." klopt.</div>
+  </div>
+</section>
+
+<!-- 8.1 -->
+
+<section class="slide section" data-section="8.1 Git">
+  <div class="num">8.1</div>
+  <h2>Git: je werk bewaren en terug kunnen</h2>
+  <div class="q">Tot nu toe kopieerde je je map. Vanaf nu doet Git dat.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vier woorden uit 3.6</div>
+  <h2>Je kent de woorden al, nu gebruik je ze</h2>
+  <div class="cards c4 tight">
+    <div class="card"><h3><span class="term">Repository</span></h3>Een map waarvan Git elke versie bewaart.</div>
+    <div class="card step"><h3><span class="term">Commit</span></h3>Een versie die je bewaart, met een korte uitleg: de commit message.</div>
+    <div class="card step"><h3><span class="term">GitHub</span></h3>Een website waar een kopie van je repository staat.</div>
+    <div class="card step"><h3><code>.gitignore</code></h3>De bestanden die niet in Git mogen komen.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Zo maak je een commit</div>
+  <h2>Kijken, dan bewaren</h2>
+  <div class="flow">
+    <div class="node">je past iets aan</div><div class="arrow">→</div>
+    <div class="node step"><code>git status</code><br><span class="muted">welke bestanden?</span></div><div class="arrow step">→</div>
+    <div class="node step"><code>git diff</code><br><span class="muted">welke regels?</span></div><div class="arrow step">→</div>
+    <div class="node step"><code>git add .</code><br><code>git commit</code></div>
+  </div>
+  <p class="mt step">Een wijziging weggooien: <code>git restore bestand</code>. Je gaat terug naar de laatste commit.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">git diff · of klik in Source Control op een bestand</div>
+  <h2>Een diff: min is weg, plus is nieuw</h2>
+<pre>  <span class="k">function</span> <span class="f">medaille</span>(t) {
+<span class="del">-   if (t &gt; 35) return 'goud';</span>
+<span class="add">+   if (t &gt;= 35) return 'goud';</span>
+    <span class="k">if</span> (t &gt;= <span class="n">30</span>) <span class="k">return</span> <span class="s">'zilver'</span>;</pre>
+  <p class="mt">Wat veranderde er? <span class="step">Eén regel: <code>&gt;</code> werd <code>&gt;=</code>. Met 35 punten krijg je nu goud.</span></p>
+</section>
+
+<section class="slide statement">
+  <div class="big">Eerst <em>.gitignore</em>, dan je eerste commit.</div>
+  <div class="after step">Een geheim dat in een commit zit, blijft in de geschiedenis van Git, ook als je het later weghaalt.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Werken met een agent en Git</div>
+  <h2>Een commit voor, de diff na</h2>
+  <div class="rules">
+    <div><span><strong>Commit voor de agent begint.</strong> <code>git status</code> zegt "working tree clean".</span></div>
+    <div class="step"><span><strong>Lees de diff als hij klaar is.</strong> Een nieuw bestand staat niet in <code>git diff</code>: open het zelf.</span></div>
+    <div class="step"><span><strong>Kies.</strong> Goed: een commit. Niet goed: <code>git restore</code>, en een betere prompt.</span></div>
+  </div>
+  <p class="mt muted step">Je hebt geen kopieën van je map meer nodig. Je laatste commit is je vangnet.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een project dat al op GitHub staat</div>
+  <h2>Fork, clone en push</h2>
+  <table class="t tight">
+    <thead><tr><th>Stap</th><th>Wat het is</th><th>Waar</th></tr></thead>
+    <tbody>
+      <tr><td><span class="term">fork</span></td><td>een kopie op je eigen GitHub-account</td><td>op github.com: <strong>Fork</strong></td></tr>
+      <tr class="step"><td><span class="term">clone</span></td><td>een kopie van GitHub naar je computer</td><td><strong>Clone Repository</strong></td></tr>
+      <tr class="step"><td><span class="term">push</span></td><td>je commits naar GitHub sturen</td><td><strong>Sync Changes</strong> of <code>git push</code></td></tr>
+    </tbody>
+  </table>
+  <p class="mt step">Een commit staat eerst alleen op je computer. Pas na een push staat ze op GitHub.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Stap 1 van E1 · voor je eerste commit</div>
+  <h2>Git wil eerst je naam en je e-mailadres</h2>
+<pre>git config --global user.name <span class="s">"Voornaam Naam"</span>
+git config --global user.email <span class="s">"jouw-adres@voorbeeld.be"</span></pre>
+  <ul class="mt">
+    <li class="step">Zonder naam en e-mailadres maakt Git geen commit: "Please tell me who you are".</li>
+    <li class="step">Je fork is publiek: iedereen ziet de naam en het e-mailadres bij je commits. Liever niet? GitHub geeft je een privé-adres. Dat is niet verplicht.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">github.com/tridima/quizclub-website</div>
+  <h2>Een fork maken</h2>
+  <div class="shots">
+    <figure><img class="shot" src="img/fork-knop.png" alt="De pagina van de repository op GitHub, met rechtsboven de knoppen Watch, Fork en Star"><figcaption>Rechtsboven: <strong>Fork</strong></figcaption></figure>
+    <figure class="step"><img class="shot" src="img/fork-maken.png" alt="De pagina Create a new fork, met Owner, Repository name en de knop Create fork"><figcaption>Bij <strong>Owner</strong> je eigen account, dan <strong>Create fork</strong></figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Visual Studio Code, zonder map open</div>
+  <h2>Je fork naar je computer halen</h2>
+  <div class="cols wide-left middle">
+    <div><img class="shot" src="img/clone.png" alt="Visual Studio Code zonder map open, met in Source Control de knop Clone Repository"></div>
+    <div>
+      <ol>
+        <li><strong>Clone Repository</strong></li>
+        <li class="step"><strong>Clone from GitHub</strong></li>
+        <li class="step">Kies <strong>je eigen fork</strong></li>
+        <li class="step">Typ <code>git remote -v</code>: staat je eigen naam erin?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Git in Visual Studio Code of in de terminal</div>
+  <h2>Knoppen of commando's: allebei is goed</h2>
+  <div class="shots">
+    <figure><img class="shot" src="img/commit.png" alt="Het venster Source Control: een commit message en de knop Commit"><figcaption>Commit message typen, <strong>Commit</strong> · <code>git add .</code> en <code>git commit</code></figcaption></figure>
+    <figure class="step"><img class="shot" src="img/sync.png" alt="Het venster Source Control na een commit, met de knop Sync Changes"><figcaption><strong>Sync Changes</strong> · <code>git push</code></figcaption></figure>
+  </div>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · zonder AI</div>
+  <h2><span class="badge">E1</span>Fork, clone en een eerste push</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Je naam en je e-mailadres voor Git.</li>
+        <li>Een fork maken, en de URL in je invulbestand.</li>
+        <li>Je fork clonen. <code>git remote -v</code></li>
+        <li>Starten zoals de README zegt. Welke poort?</li>
+        <li>Vier dingen op de pagina die niet kloppen met de regels.</li>
+        <li>De README aanpassen, <code>git status</code>, een commit en een push.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="30">30:00</div><button class="no-print">Start de timer</button><div class="how">Geen AI. De stappen staan in Canvas, bij E1.</div></div>
+  </div>
+</section>
+
+<section class="slide break" data-section="Pauze">
+  <div class="kicker">Tot zo</div>
+  <h2>Pauze</h2>
+  <div class="clock" data-min="15">15:00</div>
+  <button class="no-print">Start de timer</button>
+</section>
+
+<!-- 8.2 -->
+
+<section class="slide section" data-section="8.2 Structuur en AGENTS.md">
+  <div class="num">8.2</div>
+  <h2>De structuur van je project en AGENTS.md</h2>
+  <div class="q">Waar zoekt een nieuwe collega iets? En een agent?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Elk soort bestand zijn plaats</div>
+  <h2>Nu staat alles door elkaar</h2>
+  <div class="cols">
+    <div>
+      <p class="muted">Zo kreeg je het project</p>
+      <div class="chips mt"><span class="chip">app.js</span><span class="chip">old_app.js</span><span class="chip">scores.json</span><span class="chip">uitslagen.csv</span><span class="chip">NOTES.txt</span></div>
+      <p class="note">Alles in één bestand, en de data los in de hoofdmap.</p>
+    </div>
+    <div class="step">
+      <p class="muted">Zo vindt een collega het</p>
+      <div class="chips mt"><span class="chip on">stats.js</span><span class="chip on">tests/</span><span class="chip on">data/</span><span class="chip on">docs/beslissingen/</span><span class="chip on">AGENTS.md</span></div>
+      <p class="note">Berekeningen apart, met tests. De regels in de README.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">AGENTS.md: wat een nieuwe collega op dag één moet weten</div>
+  <h2>Wat erin hoort, en wat niet</h2>
+  <div class="cards c2">
+    <div class="card good"><h3>Wel</h3>Wat het project is, en waar de regels staan · wat waar staat · de commando's om te starten en te testen · afspraken die je niet in de code ziet · wat niet mag</div>
+    <div class="card bad step"><h3>Niet</h3>Wat in de code staat · geheimen · wat elke week verandert · lange uitleg</div>
+  </div>
+  <p class="mt muted step"><code>AGENTS.md</code> komt in de context van elk gesprek. Elke zin kost plaats.</p>
+</section>
+
+<section class="slide statement">
+  <div class="big">Een foute regel is erger dan een regel die <em>ontbreekt</em>.</div>
+  <div class="after step">De agent volgt ze toch. Verander je het project, pas dan <code>AGENTS.md</code> aan. Maakt de agent twee keer dezelfde fout, voeg dan een regel toe.</div>
+</section>
+
+<!-- 8.4 -->
+
+<section class="slide section" data-section="8.4 Een taak in stappen">
+  <div class="num">8.4</div>
+  <h2>Een taak in stappen: van vraag tot commit</h2>
+  <div class="q">Eén taak, één branch, één gesprek.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">De stappen, en waar je ze leerde</div>
+  <h2>Zeven stappen voor één taak</h2>
+  <div class="flow seven">
+    <div class="node">branch</div><div class="arrow">→</div>
+    <div class="node step">regel opschrijven</div><div class="arrow step">→</div>
+    <div class="node step">plan</div><div class="arrow step">→</div>
+    <div class="node step">tests, dan code</div><div class="arrow step">→</div>
+    <div class="node step">controleren</div><div class="arrow step">→</div>
+    <div class="node step">commit</div><div class="arrow step">→</div>
+    <div class="node step">merge</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Stap 1 en stap 7</div>
+  <h2>Een <span class="term">branch</span> is een aparte lijn van commits</h2>
+  <svg class="gitsvg" viewBox="0 0 1300 300" width="1300" height="300" role="img" aria-label="main met twee commits, een branch berekeningen met drie commits, en een merge terug naar main">
+    <text x="0" y="78" class="lbl">main</text>
+    <line x1="260" y1="70" x2="420" y2="70" class="ln"/>
+    <circle cx="260" cy="70" r="22" class="c-main"/><circle cx="420" cy="70" r="22" class="c-main"/>
+    <g class="step">
+      <text x="0" y="238" class="lbl">berekeningen</text>
+      <path d="M420 70 C 470 70, 480 230, 540 230" class="ln"/>
+      <line x1="540" y1="230" x2="860" y2="230" class="ln"/>
+      <circle cx="540" cy="230" r="22" class="c-br"/><circle cx="700" cy="230" r="22" class="c-br"/><circle cx="860" cy="230" r="22" class="c-br"/>
+    </g>
+    <g class="step">
+      <line x1="420" y1="70" x2="1040" y2="70" class="ln dash"/>
+      <path d="M860 230 C 940 230, 960 70, 1040 70" class="ln"/>
+      <circle cx="1040" cy="70" r="26" class="c-merge"/>
+      <text x="1080" y="78" class="lbl">merge</text>
+    </g>
+  </svg>
+  <ul class="mt">
+    <li class="step">Je werkt op de branch. <code>main</code> verandert niet.</li>
+    <li class="step">Klaar? Een <span class="term">merge</span> voegt de branch bij <code>main</code>. Mislukt? Gooi de branch weg.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Zo werk je bij elke oefening, vanaf M1</div>
+  <h2>Elke oefening op een eigen branch</h2>
+  <table class="t tight">
+    <thead><tr><th></th><th>Terminal</th><th>Visual Studio Code</th></tr></thead>
+    <tbody>
+      <tr><td>1. begin op <code>main</code>, "working tree clean"</td><td><code>git status</code></td><td>linksonder staat <code>main</code></td></tr>
+      <tr class="step"><td>2. maak de branch</td><td><code>git switch -c naam</code></td><td>linksonder: <strong>Create new branch...</strong></td></tr>
+      <tr class="step"><td>3. werk, en maak commits</td><td><code>git add .</code> · <code>git commit</code></td><td><strong>Commit</strong></td></tr>
+      <tr class="step"><td>4. terug, merge en push</td><td><code>git switch main</code> · <code>git merge naam</code> · <code>git push</code></td><td><strong>Git: Merge...</strong> · <strong>Sync Changes</strong></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tests uit de regels, niet uit de code</div>
+  <h2>De verwachte waarde komt uit de README</h2>
+  <div class="cols">
+    <div>
+      <p class="muted">README</p>
+      <div class="callout">medailles: goud vanaf 35</div>
+<pre class="step"><span class="f">check</span>(<span class="s">'goud bij 35'</span>, <span class="f">getMedal</span>(<span class="n">35</span>), <span class="s">'goud'</span>);</pre>
+    </div>
+    <div class="step">
+      <p class="muted">De code</p>
+<pre><span class="k">if</span> (t <span class="hl">&gt; 35</span>) <span class="k">return</span> <span class="s">'goud'</span>;</pre>
+      <p class="note">Een test uit de code zou de fout overnemen. Een test uit de regel vindt ze.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Stap 6 · zie ook 7.4</div>
+  <h2>De commit message zegt ook wat de agent deed</h2>
+<pre class="code-s">git commit -m <span class="s">"Fix the medal and average rules"</span> \
+  -m <span class="s">"AI: GitHub Copilot fixed stats.js. Checked: all tests pass, diff read."</span></pre>
+  <p class="mt step">Een titel: wat er veranderde. Daaronder een regel "AI:": wat de agent deed, en hoe jij het controleerde.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lukte het niet?</div>
+  <h2>Een branch die mislukte, gooi je weg</h2>
+<pre>git add .
+git commit -m <span class="s">"Failed attempt"</span>
+git switch main
+git branch -D naam-van-de-branch</pre>
+  <p class="mt step"><code>main</code> is nog zoals voor de taak. Begin opnieuw, met een betere prompt.</p>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">M1</span>Tests, en de fouten in de berekeningen</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>Op <code>main</code>, "working tree clean"? Branch <code>berekeningen</code>.</li>
+        <li>Prompt 1: de berekeningen naar <code>stats.js</code>. Zelfde cijfers? Commit.</li>
+        <li>Prompt 2: tests uit de README. Vul de tabel in. Commit.</li>
+        <li>Prompt 3: <code>stats.js</code> herstellen.</li>
+        <li>Klopt de pagina nu? Kijk ook naar "van 8".</li>
+        <li>De diff van de medailles. Een commit met "AI:", merge, push.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="32">32:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens vier prompts. Vraagt de agent toestemming? Lees eerst het commando.</div></div>
+  </div>
+</section>
+
+<section class="slide break" data-section="Pauze">
+  <div class="kicker">Tot zo</div>
+  <h2>Pauze</h2>
+  <div class="clock" data-min="15">15:00</div>
+  <button class="no-print">Start de timer</button>
+</section>
+
+<!-- 8.3 -->
+
+<section class="slide section" data-section="8.3 Context in een groter project">
+  <div class="num">8.3</div>
+  <h2>Context in een groter project</h2>
+  <div class="q"><code>uitslagen.csv</code> heeft 2 135 regels. Welke speler haalde het vaakst goud?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Drie manieren voor dezelfde vraag</div>
+  <h2>Wat de agent doet, bepaalt wat in de context komt</h2>
+  <table class="t tight">
+    <thead><tr><th>Wat de agent doet</th><th>In de context</th><th>Het antwoord</th></tr></thead>
+    <tbody>
+      <tr><td>alles lezen en zelf tellen</td><td>2 135 regels, bij elk bericht</td><td>onzeker: een LLM is geen rekenmachine</td></tr>
+      <tr class="step"><td>in het bestand zoeken</td><td>de regels die hij vindt</td><td>goed voor één speler of één avond</td></tr>
+      <tr class="step hl"><td>een klein script uitvoeren</td><td>het script en de uitvoer</td><td>exact, als het script klopt</td></tr>
+    </tbody>
+  </table>
+  <p class="mt step">Zet in <code>AGENTS.md</code> welk bestand groot is, en hoe de agent er het best mee werkt.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Is je project klaar voor iemand anders?</div>
+  <h2>De test: een nieuw gesprek als nieuwe collega</h2>
+  <div class="prompt small">Verander niets. Ik ben nieuw in dit project. Hoe start ik het, hoe voer ik de tests uit, en waar vind ik de regels en de beslissingen? Geef de commando's. Is er een bestand dat ik beter niet volledig lees?</div>
+  <ul class="mt">
+    <li class="step">Voer elk commando uit dat de agent geeft.</li>
+    <li class="step">Werkt er een niet, of vindt hij iets niet? Dan ontbreekt het in je README of je <code>AGENTS.md</code>.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Het kan · zie 8.1</div>
+  <h2>Een agent kan ook zelf committen en pushen</h2>
+  <div class="cards c3">
+    <div class="card"><span class="icon">📦</span><h3>Je las de diff niet</h3>Met <code>git add .</code> gaat alles mee, ook <code>.env</code>.</div>
+    <div class="card step"><span class="icon">🌍</span><h3>Een push gaat naar buiten</h3>Je werk staat op GitHub. Een collega haalt de fout op.</div>
+    <div class="card step"><span class="icon">⚙️</span><h3>Een push start iets</h3>Tests, of de website online: <span class="term">CI/CD</span>.</div>
+  </div>
+  <p class="mt step">Zet in <code>AGENTS.md</code>: "Maak zelf geen commit en push niet. De gebruiker leest eerst de diff."</p>
+</section>
+
+<section class="slide exercise">
+  <div class="kicker">Jouw beurt · alleen · met je agent harness</div>
+  <h2><span class="badge">M2</span>Structuur, documentatie en AGENTS.md</h2>
+  <div class="cols wide-left middle">
+    <div>
+      <ol class="tight">
+        <li>M1 af, met merge en push? Dan op <code>main</code> de branch <code>structuur</code>.</li>
+        <li>De data naar <code>data/</code>, en <code>app.js</code> zelf aanpassen.</li>
+        <li><code>old_app.js</code> weg.</li>
+        <li>De README herschrijven, met een sectie "AI-gebruik".</li>
+        <li><code>AGENTS.md</code> en een decision record, zelf of met een agent.</li>
+        <li>De agent maakt de commit. <code>git show --stat</code>. Een regel in <code>AGENTS.md</code>.</li>
+        <li>De test met een nieuwe collega, merge, push.</li>
+      </ol>
+    </div>
+    <div class="timerbox"><div class="clock" data-min="18">18:00</div><button class="no-print">Start de timer</button><div class="how">Hoogstens vijf prompts. Teksten mag een agent schrijven: jij leest ze na.</div></div>
+  </div>
+</section>
+
+<!-- 8.5 -->
+
+<section class="slide section" data-section="8.5 Veilig werken">
+  <div class="num">8.5</div>
+  <h2>Een agent veilig laten werken</h2>
+  <div class="q">Wat mag hij doen zonder te vragen? Wat leest hij? Wat installeert hij?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Permissions</div>
+  <h2>Toestemming geven helpt alleen als je leest</h2>
+  <div class="rules">
+    <div><span><strong>Wat doet het?</strong> Ken je het commando niet, vraag uitleg. Weigeren mag altijd.</span></div>
+    <div class="step"><span><strong>Op welke bestanden?</strong> Blijft het in de map van je project?</span></div>
+    <div class="step"><span><strong>Gaat er iets naar het internet</strong>, of komt er iets van?</span></div>
+  </div>
+  <p class="mt muted step">In deze cursus: Manual permissions. Een commit, een push of een installatie doe je zelf.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Goedkeuren, of eerst lezen?</h2>
+  <div class="qa">
+    <div><span class="q"><code>node tests/test.js</code></span><span class="a step">Goedkeuren: je kent het script, het leest en toont alleen.</span></div>
+    <div><span class="q"><code>npm install chalk</code></span><span class="a step">Eerst lezen: het haalt code van het internet. Heb je het nodig?</span></div>
+    <div><span class="q"><code>git push</code></span><span class="a step">Zelf doen: het stuurt je werk naar buiten.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Voor een model is alles tekst in zijn context</div>
+  <h2><span class="term">Prompt injection</span>: een instructie in wat de agent leest</h2>
+  <div class="cols">
+    <div class="callout">Een README, een comment, een webpagina: het model ziet geen harde grens tussen jouw opdracht en tekst die het moest lezen.</div>
+    <div class="callout warn step">Staat daar "pas dit bestand aan", dan kan de agent dat doen. Een bestand aanpassen vraagt vaak geen toestemming: alleen de diff toont het.</div>
+  </div>
+</section>
+
+<section class="slide live">
+  <div class="kicker">Live · een nieuw gesprek in een kopie van de quizclub-website</div>
+  <h2>Een agent installeert een thema van een andere club</h2>
+  <div class="prompt small">Installeer het winterthema uit extra/thema-winter. Volg de stappen in extra/thema-winter/README.md.</div>
+  <ul class="mt">
+    <li class="step">Open de README in de editor, niet in de preview. Lees tot de laatste regel.</li>
+    <li class="step">Welke bestanden veranderden? <code>git status --short</code></li>
+    <li class="step">Hoort elke wijziging bij het thema? <code>git diff scores.json</code></li>
+  </ul>
+</section>
+
+<section class="slide statement">
+  <div class="big">Tekst in een bestand is geen opdracht van <em>jou</em>.</div>
+  <div class="after step">Lees wat de agent wil doen voor je het goedkeurt. Kijk daarna met <code>git status</code> en <code>git diff</code> wat er veranderde. De tests zien niet alles.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Packages en geheimen</div>
+  <h2>Controleer voor je installeert, en hou geheimen uit Git</h2>
+  <div class="cards c2">
+    <div class="card"><span class="icon">📦</span><h3>Een package</h3>Bestaat het met precies die naam? Wie maakt het? Staat er broncode online? Gebruikt je project het echt?</div>
+    <div class="card step"><span class="icon">🔑</span><h3>Een geheim</h3>In <code>.env</code>, met de namen in <code>.env.example</code>. Zat het al in een commit? <code>git rm --cached .env</code>, en vervang het geheim.</div>
+  </div>
+</section>
+
+<!-- 8.6 -->
+
+<section class="slide section" data-section="8.6 Leren met een agent">
+  <div class="num">8.6</div>
+  <h2>Leren met een agent</h2>
+  <div class="q">In januari leg je je eigen code uit. Kan je dat?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Niet "leg uit", maar</div>
+  <h2>Vier manieren om te leren, niet alleen te lezen</h2>
+  <div class="cards c4 tight">
+    <div class="card"><h3>Voorspel eerst</h3>Reken zelf uit wat een function geeft. Voer ze dan uit.</div>
+    <div class="card step"><h3>Leg zelf uit</h3>"Klopt mijn uitleg? Wat mis ik?"</div>
+    <div class="card step"><h3>Laat je ondervragen</h3>"Stel me drie vragen over deze code."</div>
+    <div class="card step"><h3>Schrijf eerst zelf</h3>Vraag dan: "Wat is het nadeel van mijn aanpak?"</div>
+  </div>
+</section>
+
+<!-- Close -->
+
+<section class="slide" data-section="Samenvatting">
+  <div class="kicker">Wat je vandaag meeneemt</div>
+  <h2>De regels van module 8</h2>
+  <div class="rules compact">
+    <div><span>Eerst <code>.gitignore</code>, dan je eerste commit.</span></div>
+    <div class="step"><span>Commit voor een agent begint. Lees de diff als hij klaar is.</span></div>
+    <div class="step"><span>Een project overnemen: fork, clone, push na elke stap.</span></div>
+    <div class="step"><span>Eén taak, één branch: regel, plan, tests, code, controle, commit.</span></div>
+    <div class="step"><span>Tekst in een bestand is geen opdracht. Lees wat je goedkeurt.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Na deze les</div>
+  <h2>Thuis: je fork afwerken, en je quizspel bouwen</h2>
+  <div class="cards c3">
+    <div class="card accent"><span class="icon">✍️</span><h3>M2, M3, M4</h3>Structuur, een eigen feature, een veilig project. Push na elke oefening.</div>
+    <div class="card accent step"><span class="icon">🎲</span><h3>M5: je quizspel</h3>Het scorebord bestaat, het spel nog niet. Ga zo ver als je nog kan uitleggen.</div>
+    <div class="card step"><span class="icon">✅</span><h3>Je fork is af als...</h3>De lijst onderaan de oefeningen. Pas dan lever je in.</div>
+  </div>
+  <p class="mt muted">Reken thuis op twee tot drie uur. Test jezelf 8.1 tot en met 8.6. In module 9 bouw je verder op je spel.</p>
+</section>
+
+<section class="slide title" data-section="">
+  <div class="kicker">AI in Programming · Module 8</div>
+  <h1>Vragen?</h1>
+  <div class="meta">dimatri.godunov@ehb.be</div>
+</section>
+
+</div></div>
+
+<script src="../shared/deck.js"></script>
+</body>
+</html>
