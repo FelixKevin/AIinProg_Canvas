@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Programming · Module 10 · Herhaling en proefexamen</title>
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+  /* Only for this deck */
+  pre, code, .mono, .prompt, .chip { font-variant-ligatures: none; }
+  pre.code-s { font-size: 27px; line-height: 1.4; }
+  table.t.tight td, table.t.tight th { padding: 14px 20px; font-size: 31px; }
+  table.t.tight td code { white-space: nowrap; }
+  .rules.compact { gap: 14px; }
+  .rules.compact > div { font-size: 36px; grid-template-columns: 66px 1fr; }
+  .rules.compact > div::before { font-size: 44px; }
+  .rules.compact.seven { gap: 6px; }
+  .rules.compact.seven > div { font-size: 33px; }
+  .rules.compact.seven > div::before { font-size: 40px; }
+  .cards.tight .card { font-size: 30px; }
+  .note { font-size: 30px; color: var(--muted); margin-top: 22px; }
+  .qa.long .q { font-size: 37px; line-height: 1.3; }
+  .qa.long .a { font-size: 31px; }
+  .vs.lopsided { grid-template-columns: .62fr 1.38fr; }
+  .vs .prompt.xs { font-size: 27px; line-height: 1.45; white-space: pre-wrap; padding: 20px 28px; }
+  .stack.compact div { padding: 14px 24px; font-size: 30px; }
+  .slide h3.sub3 { font-size: 36px; color: var(--accent); margin-bottom: 18px; }
+  .agenda .time, .agenda .pause, .vs .side h3 { font-size: 26px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<section class="slide title" data-section="">
+  <div class="kicker">Graduaat Programmeren · Erasmushogeschool Brussel</div>
+  <h1>AI in Programming</h1>
+  <div class="sub">Module 10 · Herhaling en proefexamen</div>
+  <div class="meta">Dimatri Godunov</div>
+</section>
+
+<section class="slide statement" data-section="Start">
+  <div class="kicker">Vandaag</div>
+  <div class="big">Geen nieuwe leerstof. Je herhaalt module 1 tot en met 9, en je maakt een <em>proefexamen</em>.</div>
+  <div class="after step">Een term kunnen opzeggen is niet genoeg. Op het proefexamen krijg je vooral situaties: wat doe je, en waarom?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Deze les</div>
+  <h2>Twee blokken herhaling, dan het proefexamen</h2>
+  <div class="agenda">
+    <div class="card accent"><div class="time">Blok 1 · 50 min</div><h3>Herhaling 10.1 tot 10.5</h3>Model en context, quality control, prompts, code genereren, code begrijpen</div>
+    <div class="pause">pauze<br>15 min</div>
+    <div class="card"><div class="time">Blok 2 · 40 min</div><h3>Herhaling 10.6 tot 10.10</h3>Debuggen, tests, verantwoord werken, Git, veilig werken</div>
+    <div class="pause">pauze<br>15 min</div>
+    <div class="card"><div class="time">Blok 3 · 60 min</div><h3>Proefexamen</h3>54 vragen, alleen, zonder agent. Telt niet mee.</div>
+  </div>
+  <p class="mt muted">Na elke sectie een vraag aan de klas. Antwoord eerst zelf.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">De vijf doelen van de cursus</div>
+  <h2>Elk doel komt vandaag terug</h2>
+  <table class="t tight">
+    <thead><tr><th>Doel</th><th>Herhaald in</th></tr></thead>
+    <tbody>
+      <tr><td>Basis: model, agent harness en context</td><td>10.1 · 10.2</td></tr>
+      <tr><td>1 · Code, documentatie en configuratie genereren, aanpassen en evalueren</td><td>10.3 · 10.4 · 10.7</td></tr>
+      <tr><td>2 · Gegenereerde code begrijpen, verbeteren en inpassen</td><td>10.4 · 10.5</td></tr>
+      <tr><td>3 · Fouten en refactoring</td><td>10.6</td></tr>
+      <tr><td>4 · Tests en testdata</td><td>10.6 · 10.7</td></tr>
+      <tr><td>5 · Verantwoord werken</td><td>10.8 · 10.10</td></tr>
+      <tr><td>Een echt project: Git, <code>AGENTS.md</code></td><td>10.9</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 10.1 -->
+
+<section class="slide section" data-section="10.1 Model, agent harness en context">
+  <div class="num">10.1</div>
+  <h2>Model, agent harness en context</h2>
+  <div class="q">Wat kan een model zelf, en wat niet?</div>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Elk model is een voorspellingsmachine</div>
+  <div class="big">Een LLM voorspelt het volgende <em>token</em>.</div>
+  <div class="after step">Waarschijnlijke tekst is niet hetzelfde als juiste tekst. Na de training verandert het model niet meer: wat na de knowledge cutoff gebeurde, kent het niet.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Het model schrijft tekst. De agent harness voert de tools uit.</div>
+  <h2>Model, agent harness en agent</h2>
+  <table class="t tight">
+    <thead><tr><th></th><th>Wat het doet</th><th>Voorbeeld</th></tr></thead>
+    <tbody>
+      <tr><td>model</td><td>tekst voorspellen</td><td>een LLM</td></tr>
+      <tr class="step"><td>agent harness</td><td>stelt de context samen, voert de tools uit, geeft het resultaat terug</td><td>GitHub Copilot in Visual Studio Code</td></tr>
+      <tr class="step"><td>agent</td><td>een model dat via een agent harness zelf stappen zet naar een doel</td><td>Copilot voert een test uit, leest de output, past een bestand aan</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een model onthoudt niets tussen twee gesprekken</div>
+  <h2>Het model weet alleen wat in zijn context staat</h2>
+  <div class="cols middle">
+    <div class="stack compact">
+      <div class="s0">instructies van de agent harness</div>
+      <div class="s1"><code>AGENTS.md</code></div>
+      <div class="s2">het gesprek</div>
+      <div class="s3">bestanden die het las</div>
+      <div class="s4">output van tools</div>
+    </div>
+    <div class="step">
+      <h3 class="sub3">Context management</h3>
+      <ul>
+        <li>Eén taak, één gesprek.</li>
+        <li><code>/compact</code> vat het gesprek samen.</li>
+        <li><code>/clear</code> begint een leeg gesprek.</li>
+        <li>Zeg waar het moet kijken.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Wat gebeurt er?</h2>
+  <div class="qa long">
+    <div><span class="q">Een nieuw gesprek: "Pas de function aan zoals we gisteren afspraken."</span><span class="a step">Het model kent de afspraak niet, en raadt. Geef ze opnieuw mee, of zet ze in <code>AGENTS.md</code>.</span></div>
+    <div><span class="q">Je vraagt een LLM: "Hoeveel is 4837 × 2963?"</span><span class="a step">Het voorspelt de tokens van een getal. Het rekent niet. Laat de agent een script schrijven en uitvoeren.</span></div>
+  </div>
+</section>
+
+<!-- 10.2 -->
+
+<section class="slide section" data-section="10.2 Beperkingen en quality control">
+  <div class="num">10.2</div>
+  <h2>Beperkingen, verantwoordelijkheid en quality control</h2>
+  <div class="q">Waarom klopt AI-output niet vanzelf?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een model schrijft wat waarschijnlijk is</div>
+  <h2>Vijf beperkingen die je moet herkennen</h2>
+  <table class="t tight">
+    <thead><tr><th>Beperking</th><th>Wat er gebeurt</th></tr></thead>
+    <tbody>
+      <tr><td>hallucination</td><td>output die correct lijkt, maar verzonnen is</td></tr>
+      <tr><td>zeker klinken</td><td>een fout antwoord klinkt even overtuigend als een juist antwoord</td></tr>
+      <tr><td>sycophancy</td><td>het model geeft je gelijk</td></tr>
+      <tr><td>wat vaak voorkomt</td><td>het model schrijft het gewone geval</td></tr>
+      <tr><td>scope creep</td><td>het model doet meer dan je vroeg</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een voorbeeld uit module 1</div>
+  <h2>De code werkt, maar ze klopt niet</h2>
+  <div class="cols wide-left middle">
+<pre class="code-s"><span class="k">def</span> <span class="f">is_valid_email</span>(address):
+    <span class="k">return</span> <span class="s">"@"</span> <span class="k">in</span> address <span class="k">and</span> <span class="s">"."</span> <span class="k">in</span> address
+
+<span class="f">print</span>(<span class="f">is_valid_email</span>(<span class="s">"sara.elamrani@example.com"</span>))
+<span class="f">print</span>(<span class="f">is_valid_email</span>(<span class="s">"@."</span>))</pre>
+    <div>
+<pre class="out code-s step">True
+True</pre>
+      <p class="mt step"><code>"@."</code> is geen e-mailadres. Toch geeft de function <code>True</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Quality control · bij AI-output nooit optioneel</div>
+  <h2>Vijf stappen voor je AI-output gebruikt</h2>
+  <div class="rules compact">
+    <div><span><strong>Verifieer:</strong> voer de code uit en test ze, ook als ze logisch lijkt.</span></div>
+    <div class="step"><span><strong>Analyseer de aannames:</strong> past het bij jouw situatie, en bij de scope?</span></div>
+    <div class="step"><span><strong>Controleer de consistentie:</strong> namen, mappen, vaste patronen.</span></div>
+    <div class="step"><span>AI-output is <strong>onbewezen</strong>, tot je QC het tegendeel aantoont.</span></div>
+    <div class="step"><span>Werk in <strong>kleine stappen</strong>: genereer, test, integreer.</span></div>
+  </div>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Verantwoordelijkheid</div>
+  <div class="big"><em>Jij</em> bent verantwoordelijk voor de code die je gebruikt, niet de tool.</div>
+  <div class="after step">De business logic, zoals hoe een prijs berekend wordt, beslis jij of de eigenaar. Kan je AI-code niet uitleggen aan een medestudent, dan is ze niet klaar voor je project.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Welke beperking zie je?</h2>
+  <div class="qa long">
+    <div><span class="q">Het model raadt een npm-package aan dat niet bestaat.</span><span class="a step">Hallucination: het lijkt correct, maar het is verzonnen.</span></div>
+    <div><span class="q">"Is mijn code goed?" Het model zegt ja. Er zit een fout in.</span><span class="a step">Sycophancy. Vraag welke problemen het ziet, en controleer zelf.</span></div>
+    <div><span class="q">Je vraagt een function die een datum toont. Je krijgt ook een pagina met instellingen.</span><span class="a step">Scope creep: het model doet meer dan je vroeg.</span></div>
+  </div>
+</section>
+
+<!-- 10.3 -->
+
+<section class="slide section" data-section="10.3 Prompts">
+  <div class="num">10.3</div>
+  <h2>Precies vragen: prompts</h2>
+  <div class="q">Wie kiest de taal, de grenzen en de namen: jij of het model?</div>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Een prompt is alles wat je naar een model stuurt</div>
+  <div class="big">Wat je niet zegt, beslist het <em>model</em>.</div>
+  <div class="after step">Denk eerst na: wat wil je bouwen, waarom, en wat hoort er niet bij? Vraag één ding tegelijk.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een prompt is een specificatie: context, input, output, beperkingen</div>
+  <h2>Een vage prompt en een specificatie</h2>
+  <div class="vs lopsided">
+    <div class="side a"><h3>Vaag</h3><div class="prompt xs">Schrijf een function voor medailles.</div></div>
+    <div class="side b step"><h3>Specificatie</h3><div class="prompt xs">Context: JavaScript, het bestand stats.js van de quizclub-website.
+Namen in het Engels, in camelCase.
+Input: het totaal van een speler, een geheel getal van 0 tot en met 40.
+Output: 'goud' vanaf 35, 'zilver' van 30 tot en met 34, 'brons' van 25 tot en met 29, anders null.
+Beperkingen: geen libraries. Verander geen andere functions.</div></div>
+  </div>
+  <p class="note mt step">In de eerste prompt kiest het model. In de tweede kies jij.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Kies de soort vraag</div>
+  <h2>Genereren, aanpassen of evalueren</h2>
+  <table class="t tight">
+    <thead><tr><th>Soort</th><th>Wat je vraagt</th><th>Waar je op let</th></tr></thead>
+    <tbody>
+      <tr><td>genereren</td><td>iets nieuws maken</td><td>context, input, output en beperkingen</td></tr>
+      <tr class="step"><td>aanpassen</td><td>iets bestaands veranderen</td><td>zeg ook wat hetzelfde moet blijven, zoals de naam en het gedrag</td></tr>
+      <tr class="step"><td>evalueren</td><td>een beoordeling of een uitleg</td><td>zeg dat het model niets mag veranderen</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Zonder voorbeelden krijg je meestal alleen de happy path</div>
+  <h2>Geef voorbeelden, en verbeter in kleine stappen</h2>
+  <div class="cards c2">
+    <div class="card"><h3>Edge cases</h3>Input die afwijkt van wat je normaal verwacht, zoals een lege lijst of <code>null</code>. Zet ze als voorbeeld in je prompt.</div>
+    <div class="card accent step"><h3>Een vervolgprompt</h3>Bijna goed? Stuur een gerichte vervolgprompt. Kort mag, zolang de context geladen is.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Wat loopt er mis?</h2>
+  <div class="qa long">
+    <div><span class="q">Je wil alleen weten welke totalen een verkeerde medaille krijgen. Je vraagt: "Los de fouten in getMedal op."</span><span class="a step">Dat is een aanpassing: je krijgt gewijzigde bestanden. Vraag een evaluatie, en zeg: "Verander niets."</span></div>
+    <div><span class="q">"Herschrijf getWinner met een for...of-loop."</span><span class="a step">Wat hetzelfde moet blijven: de naam, de parameters en het gedrag.</span></div>
+    <div><span class="q">In een nieuw gesprek: "Doe hetzelfde voor getRound2."</span><span class="a step">Het model weet niet wat "hetzelfde" is. De context is leeg.</span></div>
+  </div>
+</section>
+
+<!-- 10.4 -->
+
+<section class="slide section" data-section="10.4 Code genereren en inpassen">
+  <div class="num">10.4</div>
+  <h2>Code genereren en in je project inpassen</h2>
+  <div class="q">Je kreeg een eerste versie. Wat doe je ermee?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Van eerste versie naar je project</div>
+  <h2>Een eerste versie is een vertrekpunt, geen eindproduct</h2>
+  <div class="rules compact">
+    <div><span>Eén precieze prompt. <strong>Bewaar</strong> het resultaat met een commit.</span></div>
+    <div class="step"><span>Lees de code. Vraag uitleg over één ding, en <strong>test</strong> die uitleg.</span></div>
+    <div class="step"><span>Verbeter met één <strong>feedbackpunt</strong> per prompt. Een fout? Plak de melding uit de console.</span></div>
+    <div class="step"><span>Pas de code <strong>in</strong>: namen, plaats, wat al bestaat, <code>AGENTS.md</code>.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Gegenereerde code</div>
+  <h2>Vijf typische tekortkomingen</h2>
+  <table class="t tight">
+    <thead><tr><th>Tekortkoming</th><th>Voorbeeld</th></tr></thead>
+    <tbody>
+      <tr><td>meer dan je vroeg</td><td>een ingewikkelde oplossing voor iets eenvoudigs</td></tr>
+      <tr><td>een logicafout</td><td>een verkeerde operator, een loop die één keer te veel loopt</td></tr>
+      <tr><td>alleen de happy path</td><td>niets voor een lege lijst</td></tr>
+      <tr><td>een aanname uit de training data</td><td>een Amerikaanse datumnotatie</td></tr>
+      <tr><td>een oude versie van een library</td><td>van voor de knowledge cutoff</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een aanname uit de training data</div>
+  <h2>De code crasht niet, en net daarom valt de fout niet op</h2>
+  <div class="cols wide-left middle">
+    <div>
+<pre class="code-s"><span class="k">const</span> date = <span class="k">new</span> <span class="f">Date</span>(<span class="s">"03/04/2026"</span>);
+console.<span class="f">log</span>(date.<span class="f">getMonth</span>() + <span class="n">1</span>);</pre>
+<pre class="out code-s mt step">3</pre>
+    </div>
+    <div class="callout warn step">Voor een Belgische gebruiker is dit 3 april: maand 4. JavaScript leest maand/dag/jaar.</div>
+  </div>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Configuratie en geheimen</div>
+  <div class="big">Een geheim hoort nooit in je code, en nooit in een <em>prompt</em>.</div>
+  <div class="after step">Zet het in <code>.env</code>, en <code>.env</code> in <code>.gitignore</code>, voor je eerste commit. Zat het ooit in een commit? Dan is het gelekt: vervang het door een nieuw.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Wat doe je?</h2>
+  <div class="qa long">
+    <div><span class="q">Welke twee horen in <code>.gitignore</code>: <code>.env</code>, <code>node_modules/</code>, <code>README.md</code>, <code>app.js</code>?</span><span class="a step"><code>.env</code> en <code>node_modules/</code>: een geheim, en wat <code>npm install</code> opnieuw maakt.</span></div>
+    <div><span class="q">Je eerste versie werkt. Wat doe je voor je verder bouwt?</span><span class="a step">Een commit. Loopt een volgende stap mis, dan kan je terug.</span></div>
+    <div><span class="q">Je krijgt een fout. Wat zet je in je prompt?</span><span class="a step">De melding uit de console. "Het werkt niet" zegt het model niets.</span></div>
+  </div>
+</section>
+
+<!-- 10.5 -->
+
+<section class="slide section" data-section="10.5 Code begrijpen en reviewen">
+  <div class="num">10.5</div>
+  <h2>Code begrijpen, reviewen en verbeteren</h2>
+  <div class="q">Wat veronderstelt deze code, zonder het te controleren?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Volg de code: control flow en data flow</div>
+  <h2>Zoek de aannames van een function</h2>
+  <div class="cols wide-left middle">
+<pre class="code-s"><span class="k">function</span> <span class="f">calculateAverage</span>(scores) {
+  <span class="k">let</span> sum = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">const</span> score <span class="k">of</span> scores) {
+    sum = sum + score;
+  }
+  <span class="k">return</span> sum / scores.length;
+}
+
+console.<span class="f">log</span>(<span class="f">calculateAverage</span>([<span class="n">14</span>, <span class="n">7</span>, <span class="n">18</span>, <span class="n">10</span>]));
+console.<span class="f">log</span>(<span class="f">calculateAverage</span>([]));</pre>
+    <div>
+<pre class="out code-s step">12.25
+NaN</pre>
+      <p class="mt step">De function neemt aan dat de lijst niet leeg is. Bij een lege lijst deelt ze 0 door 0.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas · maak een trace table</div>
+  <h2>Wat toont deze code?</h2>
+  <div class="cols middle">
+<pre class="code-s"><span class="k">const</span> scores = [<span class="n">4</span>, <span class="n">6</span>, <span class="n">8</span>];
+<span class="k">let</span> total = <span class="n">0</span>;
+<span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt; scores.length; i++) {
+  total = total + scores[i];
+}
+console.<span class="f">log</span>(total);</pre>
+    <div class="callout step"><strong>14</strong>. De loop begint bij <code>i = 1</code>: de eerste score (4) telt niet mee. Een off-by-one error.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Codekwaliteit</div>
+  <h2>Werkende code is het minimum</h2>
+  <div class="cards c3">
+    <div class="card"><h3>Leesbaarheid</h3>Namen die zeggen wat iets is of doet. Overal dezelfde conventies.</div>
+    <div class="card step"><h3>Structuur</h3>Een function doet één ding. Een bestand heeft één taak.</div>
+    <div class="card step"><h3>Onderhoudbaarheid</h3>Een wijziging doe je op één plaats.</div>
+  </div>
+  <p class="mt muted step">Anders is niet hetzelfde als beter. Toets elke "verbetering" aan deze criteria.</p>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Een agent als eerste reviewer</div>
+  <div class="big">Een suggestie is geen <em>beslissing</em>.</div>
+  <div class="after step">Klopt het probleem? Past het voorstel in dit project? Wordt de code er beter van?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Wat is het probleem, en wat doe je?</h2>
+  <div class="qa long">
+    <div><span class="q">De variables heten <code>a</code> en <code>x</code>.</span><span class="a step">Leesbaarheid: kies namen die zeggen wat iets is.</span></div>
+    <div><span class="q">Eén function berekent de scores, tekent het paneel en bewaart de data.</span><span class="a step">Structuur: een function doet één ding.</span></div>
+    <div><span class="q">Een review wil een Error bij een lege lijst. <code>AGENTS.md</code> zegt: <code>null</code>.</span><span class="a step">Je houdt <code>null</code>. Het voorstel past niet bij de afspraak van het project.</span></div>
+  </div>
+</section>
+
+<section class="slide break" data-section="Pauze">
+  <div class="kicker">Tot zo</div>
+  <h2>Pauze</h2>
+  <div class="clock" data-min="15">15:00</div>
+  <button class="no-print">Start de timer</button>
+</section>
+
+<!-- 10.6 -->
+
+<section class="slide section" data-section="10.6 Fouten vinden en refactoren">
+  <div class="num">10.6</div>
+  <h2>Fouten vinden en refactoren</h2>
+  <div class="q">Is deze code fout, of kreeg ze iets fouts?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Type, boodschap, plaats · lees van boven naar onder</div>
+  <h2>De plaats is niet altijd de oorzaak</h2>
+<pre class="out code-s">TypeError: Cannot read properties of undefined (reading '0')
+    at getRound1Scores (stats.js:27:30)
+    at getPanelLines (panel.js:21:67)
+    at check.js:7:20</pre>
+  <div class="cols mt">
+    <div class="callout step">Plaats: <code>stats.js</code>, regel 27. De code las iets van <code>undefined</code>.</div>
+    <div class="callout warn step">Oorzaak: een speler zonder <code>rounds</code>, in <code>data.js</code>. Dat bestand staat niet in de stack trace.</div>
+  </div>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Een oplossing die de oorzaak niet aanpakt</div>
+  <div class="big">De melding weg is niet de <em>fout</em> weg.</div>
+  <div class="after step"><code>if (!player.rounds) return 0;</code> laat de melding verdwijnen. De speler krijgt dan 0 punten, en de foute data blijft.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Dingen veranderen tot de fout weg is: trial and error</div>
+  <h2>Debuggen met een methode</h2>
+  <div class="rules compact">
+    <div><span><strong>Reproduceer</strong> de fout: vaste stappen, vaste input.</span></div>
+    <div class="step"><span>Maak een <strong>minimal example</strong>: het kleinste stuk code dat de fout toont.</span></div>
+    <div class="step"><span>Stel een <strong>hypothese</strong> op, en test ze met één meting.</span></div>
+    <div class="step"><span>Zoek eerst de <strong>oorzaak</strong>. Vraag dan één wijziging.</span></div>
+    <div class="step"><span>Loop <strong>alles</strong> af wat niet klopte.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">De code werkt, maar de kwaliteit kan beter</div>
+  <h2>Code smells en refactoring</h2>
+  <div class="cols">
+    <div>
+      <div class="chips"><span class="chip">duplication</span><span class="chip">magic number</span><span class="chip">dead code</span></div>
+      <p class="mt">Een code smell is een signaal, geen opdracht. Jij beslist welke je aanpakt.</p>
+    </div>
+    <div>
+      <div class="callout step"><span class="term">Refactoring</span>: de structuur verbeteren zonder het gedrag te veranderen. Eerst tests, dan één kleine stap.</div>
+      <div class="callout warn mt step">Los een fout nooit op in dezelfde stap.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een regression: iets wat werkte, gaat stuk door een wijziging</div>
+  <h2>Elke soort test controleert iets anders</h2>
+  <table class="t tight">
+    <tbody>
+      <tr><td>unit test</td><td>één function</td></tr>
+      <tr><td>integration test</td><td>onderdelen die samenwerken</td></tr>
+      <tr><td>regression test</td><td>een fout die al eens opgelost is</td></tr>
+    </tbody>
+  </table>
+  <p class="mt step">Na elke fout die je oplost: een regression test. Zie ze eerst falen.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Hoe pak je het aan?</h2>
+  <div class="qa long">
+    <div><span class="q">Je verandert dingen tot de fout weg is. De oorzaak ken je niet.</span><span class="a step">Trial and error. Zoek eerst de oorzaak, met een hypothese.</span></div>
+    <div><span class="q">Je hypothese: "score is een tekst, geen getal." Hoe test je ze?</span><span class="a step">Met één meting: een <code>console.log</code> of een breakpoint op die plaats.</span></div>
+    <div><span class="q">Waarom vraag je een refactoring en een oplossing nooit samen?</span><span class="a step">Verandert de output, dan weet je niet waardoor.</span></div>
+  </div>
+</section>
+
+<!-- 10.7 -->
+
+<section class="slide section" data-section="10.7 Tests en documentatie">
+  <div class="num">10.7</div>
+  <h2>Tests en documentatie</h2>
+  <div class="q">Waar haal je de verwachte waarde van een test?</div>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Tests uit de regels</div>
+  <div class="big">Haal verwachte waarden uit de <em>regels</em>, niet uit de code.</div>
+  <div class="after step"><code>getMedal(35)</code> gaf zilver, en de test verwachtte zilver. Volgens <code>README.md</code> is 35 goud.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Testdata kiezen</div>
+  <h2>Test niet veel inputs, maar de juiste</h2>
+  <div class="cards c4 tight">
+    <div class="card"><h3>Groepen</h3>één waarde per groep met hetzelfde resultaat</div>
+    <div class="card step"><h3>Grenswaarden</h3>de twee kanten van elke grens: 34 en 35</div>
+    <div class="card step"><h3>Edge cases</h3>een lege lijst, één speler, een gelijke stand</div>
+    <div class="card step"><h3>Representatief</h3>zoals in het echt: namen met accenten en koppeltekens</div>
+  </div>
+  <p class="mt muted step">"Vanaf 35" en "tot en met 20" tellen mee. "Boven 35" en "onder 20" niet.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tests beoordelen</div>
+  <h2>Drie vragen bij elke test</h2>
+  <div class="rules compact">
+    <div><span><strong>Valide?</strong> Ze controleert wat haar naam zegt, en faalt als de code fout is.</span></div>
+    <div class="step"><span><strong>Betrouwbaar?</strong> Altijd hetzelfde resultaat, zolang de code niet verandert.</span></div>
+    <div class="step"><span><strong>Voegt ze iets toe?</strong> Ze controleert iets wat geen andere test controleert.</span></div>
+  </div>
+  <p class="mt muted step">En de hele reeks: is ze volledig? Groepen, grenzen en edge cases.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Documentatie en commit messages</div>
+  <h2>Schrijf op wat niet in de code staat</h2>
+  <div class="chips"><span class="chip">de commando's</span><span class="chip">de regels en de afspraken</span><span class="chip on">het waarom: een decision record</span></div>
+  <p class="note mt step">Een commit message zegt wat er veranderde, en waarom:</p>
+<pre class="code-s step">Fix gold medal for a total of exactly 35
+
+getMedal used &gt; 35, so a player with 35 points got silver.
+README.md says gold from 35 points. Added tests for the limits of every
+medal.</pre>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Wat test je, en wat is er mis?</h2>
+  <div class="qa long">
+    <div><span class="q">Een score is geldig van 0 tot en met 20. Welke grenswaarden test je?</span><span class="a step">-1, 0, 20 en 21. Een waarde zoals 10 ligt midden in de groep.</span></div>
+    <div><span class="q">Een test faalt soms. De code en de input veranderden niet.</span><span class="a step">Flaky: de test is niet betrouwbaar.</span></div>
+    <div><span class="q">Een test controleert <code>lines[6]</code>, en faalt als het paneel één lijn verschuift.</span><span class="a step">Brittle. Test het gedrag, niet de plaats.</span></div>
+  </div>
+</section>
+
+<!-- 10.8 -->
+
+<section class="slide section" data-section="10.8 Verantwoord werken">
+  <div class="num">10.8</div>
+  <h2>Licenties, privacy, beleid en vermelding</h2>
+  <div class="q">Mag je deze code gebruiken? En deze gegevens?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Een licentie zegt wat je mag doen, en onder welke voorwaarden</div>
+  <h2>Mag je het in je project gebruiken?</h2>
+  <table class="t tight">
+    <tbody>
+      <tr><td>MIT, Apache 2.0, BSD · permissief</td><td>ja, met de licentietekst erbij</td></tr>
+      <tr><td>GPL · copyleft</td><td>ja, maar deel je je programma, dan alles onder de GPL, met de broncode</td></tr>
+      <tr><td>AGPL</td><td>zoals de GPL, ook voor een website. Veel bedrijven verbieden het</td></tr>
+      <tr><td>Stack Overflow · CC BY-SA</td><td>ja, met een link naar de bron. Deel je het, dan onder dezelfde licentie</td></tr>
+      <tr><td>geen licentie</td><td>nee. Lezen en ervan leren mag wel</td></tr>
+      <tr><td>"niet-commercieel"</td><td>voor jezelf, niet in een product dat geld opbrengt</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Licenties</div>
+  <div class="big">Code op GitHub is niet vanzelf <em>open source</em>.</div>
+  <div class="after step">Zonder licentie is er geen toestemming. Lijkt een suggestie sterk op publieke code? GitHub Copilot kan ze blokkeren, of tonen met de licentie erbij.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Privacy · de GDPR (AVG)</div>
+  <h2>Gegevens van anderen horen niet in je map</h2>
+  <div class="chips"><span class="chip">doelbinding</span><span class="chip">dataminimalisatie</span><span class="chip">niet langer dan nodig</span><span class="chip">goed beschermd</span></div>
+  <ul class="mt">
+    <li class="step">Een agent leest de bestanden in de map die je opent. <code>.gitignore</code> houdt niets weg.</li>
+    <li class="step">Tests: verzonnen gegevens. Echte nodig? Anonimiseer ze.</li>
+    <li class="step">Ook code kan vertrouwelijk zijn. Gebruik de tool en het account die het bedrijf toelaat.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Verantwoord werken</div>
+  <h2>Beleid, vermelding en veilige code</h2>
+  <div class="cards c3">
+    <div class="card"><h3>AI-beleid</h3>Pas het toe. Zegt het iets niet? Vraag het, en schrijf het antwoord op.</div>
+    <div class="card step"><h3>AI-gebruik vermelden</h3>Welke tool, waarvoor, wat je controleerde en wat niet.</div>
+    <div class="card step"><h3>Veilige code</h3>Tekst van anderen zet je op een pagina met <code>textContent</code>, niet met <code>innerHTML</code>.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Mag het, en wat doe je?</h2>
+  <div class="qa long">
+    <div><span class="q">Je wil een app verkopen. Een library heeft de licentie PolyForm Noncommercial.</span><span class="a step">Niet overnemen: niet-commercieel laat geen product toe dat geld opbrengt.</span></div>
+    <div><span class="q">Het scorebord bewaart de e-mailadressen van de spelers, maar gebruikt ze nergens.</span><span class="a step">Dataminimalisatie: bewaar alleen wat je echt nodig hebt.</span></div>
+    <div><span class="q">Op een blog staat een handige function, zonder licentie. Neem je ze over?</span><span class="a step">Nee: zonder licentie is er geen toestemming. Lezen en ervan leren mag wel.</span></div>
+  </div>
+</section>
+
+<!-- 10.9 -->
+
+<section class="slide section" data-section="10.9 Git en een taak in stappen">
+  <div class="num">10.9</div>
+  <h2>Git, AGENTS.md en een taak in stappen</h2>
+  <div class="q">Hoe kom je terug als een agent iets verkeerd verandert?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Git bewaart elke versie van je project</div>
+  <h2>Git toont, bewaart en herstelt je werk</h2>
+  <table class="t tight">
+    <tbody>
+      <tr><td><code>git status</code></td><td>toont wat er veranderde sinds de laatste commit</td></tr>
+      <tr><td><code>git diff</code></td><td>toont de diff: de verschillen, regel per regel</td></tr>
+      <tr><td><code>git add</code> en <code>git commit</code></td><td>bewaren een versie in de geschiedenis</td></tr>
+      <tr><td><code>git restore bestand</code></td><td>gooit wijzigingen weg die nog niet in een commit zitten. Een nieuw bestand laat het staan: dat verwijder je zelf</td></tr>
+      <tr><td><code>git push</code></td><td>stuurt je commits naar GitHub</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Werken met een agent en Git</div>
+  <div class="big">Maak een commit voor een agent begint. Lees de <em>diff</em> als hij klaar is.</div>
+  <div class="after step">Niet goed? Gooi de wijzigingen weg. De commit en de push maak je zelf.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">AGENTS.md komt bij elk gesprek in de context</div>
+  <h2>Wat de agent niet uit de code kan afleiden</h2>
+  <div class="cards c4 tight">
+    <div class="card"><h3>De kaart</h3>welk bestand welke taak heeft</div>
+    <div class="card"><h3>Commando's</h3>zoals de tests uitvoeren</div>
+    <div class="card"><h3>Afspraken</h3>zoals <code>null</code> bij een lege lijst</div>
+    <div class="card"><h3>Wat niet mag</h3>zoals zelf een commit of een push maken</div>
+  </div>
+  <p class="mt step">Kort en juist. Maakt de agent twee keer dezelfde fout? Voeg een regel toe. Test het bestand met een nieuw gesprek.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Eén taak, één branch, één gesprek</div>
+  <h2>Een taak in zeven stappen</h2>
+  <div class="rules compact seven">
+    <div><span>Maak een branch.</span></div>
+    <div><span>Schrijf de regel en de beslissing op.</span></div>
+    <div><span>Vraag een plan.</span></div>
+    <div><span>Laat tests uit de regels schrijven, dan de code. Lees de code.</span></div>
+    <div><span>Controleer: tests, uitvoer en diff.</span></div>
+    <div><span>Maak een commit, met een goede commit message.</span></div>
+    <div><span>Voeg de branch bij <code>main</code>: een merge.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Wat gebeurt er, en mag het?</h2>
+  <div class="qa long">
+    <div><span class="q">Een agent paste <code>data.js</code> aan. Je typt <code>git restore data.js</code>.</span><span class="a step"><code>data.js</code> gaat terug naar de laatste commit. Wat de agent veranderde, is weg.</span></div>
+    <div><span class="q">Hoort de API key van het project in <code>AGENTS.md</code>?</span><span class="a step">Nee. Een geheim hoort niet in Git, en niet in de context.</span></div>
+    <div><span class="q">Je kan code van de agent niet uitleggen. Maak je er een commit van?</span><span class="a step">Nee. Eerst uitleg vragen, en die testen.</span></div>
+  </div>
+</section>
+
+<!-- 10.10 -->
+
+<section class="slide section" data-section="10.10 Veilig werken met agents">
+  <div class="num">10.10</div>
+  <h2>Veilig werken met agents, skills en MCP</h2>
+  <div class="q">Wat keur je goed, en wat lees je eerst?</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Toestemming geven is alleen nuttig als je leest wat je goedkeurt</div>
+  <h2>Lees wat je goedkeurt</h2>
+  <div class="cards c3 tight">
+    <div class="card"><h3>Permissions</h3>Wat doet het commando? Op welke bestanden? Gaat er iets naar het internet? Ken je het niet: niet goedkeuren.</div>
+    <div class="card step"><h3>Prompt injection</h3>Een opdracht in tekst die de agent leest: een bestand, een webpagina, een issue. Lees het eerst, en de diff erna.</div>
+    <div class="card step"><h3>Packages</h3>Een naam kan verzonnen zijn. Kijk op npmjs.com: bestaat het, hoe lang al, hoeveel downloads, is er broncode?</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">De onderdelen van je agent harness</div>
+  <h2>Wat komt wanneer in de context?</h2>
+  <table class="t tight">
+    <thead><tr><th>Onderdeel</th><th>Wat het is</th><th>In de context</th></tr></thead>
+    <tbody>
+      <tr><td><code>AGENTS.md</code></td><td>vaste afspraken voor het project</td><td>bij elk gesprek, volledig</td></tr>
+      <tr class="step"><td>skill</td><td>een werkwijze voor één soort taak</td><td>eerst naam en beschrijving. De rest als je vraag over die taak gaat, of met <code>/naam</code></td></tr>
+      <tr class="step"><td>MCP server</td><td>een programma dat de agent nieuwe tools geeft</td><td>de namen en beschrijvingen van de tools, bij elke vraag</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide statement">
+  <div class="kicker">Instructies en instellingen</div>
+  <div class="big">Wat in <code>AGENTS.md</code> of een skill staat, is geen <em>garantie</em>.</div>
+  <div class="after step">Het model kan een zin overslaan. Wat de agent zeker niet mag, stel je in in de agent harness.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">MCP · Model Context Protocol · een open standaard</div>
+  <h2>Zo verloopt een tool call</h2>
+  <div class="rules compact">
+    <div><span>De agent harness vraagt de MCP server welke tools hij heeft.</span></div>
+    <div class="step"><span>Het model kiest een tool op naam en beschrijving, en schrijft een tool call.</span></div>
+    <div class="step"><span><strong>Jij</strong> leest de tool call, en keurt ze goed.</span></div>
+    <div class="step"><span>De server voert de tool uit. Het antwoord komt in de context.</span></div>
+  </div>
+  <p class="mt muted step">Test een MCP server eerst zonder agent. Nooit een geheim in <code>.mcp.json</code>.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Het grootste risico</div>
+  <h2>De gevaarlijke combinatie</h2>
+  <div class="cards c3">
+    <div class="card"><span class="icon">🔒</span><h3>Privégegevens lezen</h3>je bestanden, je <code>.env</code></div>
+    <div class="card step"><span class="icon">📨</span><h3>Tekst van anderen lezen</h3>een issue, een webpagina, een kaart in Trello</div>
+    <div class="card bad step"><span class="icon">📤</span><h3>Iets naar buiten sturen</h3>een reactie, een bericht, een webadres</div>
+  </div>
+  <p class="mt step">Haal één van de drie weg. Dan kan een instructie in tekst van anderen je geheim niet meer naar buiten brengen.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vraag aan de klas</div>
+  <h2>Wat doe je?</h2>
+  <div class="qa long">
+    <div><span class="q">Je agent leest je mails, leest webpagina's, en mag zonder vragen mails versturen.</span><span class="a step">Haal één van de drie weg: bijvoorbeeld de tool die mails verstuurt, of vraag er goedkeuring voor.</span></div>
+    <div><span class="q">Welke tools zet je op Always Allow?</span><span class="a step">Alleen tools die alleen lezen, en die je vertrouwt.</span></div>
+    <div><span class="q">Een agent vindt "geen problemen" in je code. Is ze dan veilig?</span><span class="a step">Nee. Dat is geen bewijs. Controleer elk punt zelf.</span></div>
+  </div>
+</section>
+
+<!-- Practice exam -->
+
+<section class="slide" data-section="Proefexamen">
+  <div class="kicker">Na de pauze</div>
+  <h2>Het proefexamen: oefenen, zonder punten</h2>
+  <div class="rules compact">
+    <div><span><strong>54 vragen</strong> in 8 delen, over module 1 tot en met 9.</span></div>
+    <div><span><strong>60 minuten</strong>, in één keer.</span></div>
+    <div><span><strong>Alleen</strong>, zonder de cursus en zonder agent.</span></div>
+    <div><span>Na het indienen: je score, en uitleg bij elke vraag.</span></div>
+  </div>
+  <p class="note mt">Bij sommige vragen zijn meerdere antwoorden juist. Dat staat dan in de vraag.</p>
+</section>
+
+<section class="slide break" data-section="Pauze">
+  <div class="kicker">Tot zo</div>
+  <h2>Pauze</h2>
+  <div class="clock" data-min="15">15:00</div>
+  <button class="no-print">Start de timer</button>
+</section>
+
+<section class="slide" data-section="Proefexamen">
+  <div class="kicker">Proefexamen · telt niet mee</div>
+  <h2>Maak het proefexamen</h2>
+  <div class="cols wide-left middle">
+    <ul>
+      <li>Open het proefexamen.</li>
+      <li>Alleen, zonder de cursus en zonder agent.</li>
+      <li>Lees elke vraag tot het einde.</li>
+      <li>Klaar? Dien in, en lees de uitleg.</li>
+    </ul>
+    <div class="timerbox"><div class="clock" data-min="60">60:00</div><button class="no-print">Start de timer</button><div class="how">54 vragen · 8 delen</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Na het proefexamen</div>
+  <h2>Leer van je fouten</h2>
+  <div class="rules compact">
+    <div><span>Lees de uitleg bij elke vraag die je fout had.</span></div>
+    <div class="step"><span>Lees de sectie waar ze naar verwijst, zoals (zie 6.2).</span></div>
+    <div class="step"><span>Maak het proefexamen opnieuw, nadat je die secties las.</span></div>
+  </div>
+  <p class="mt muted step">Module 10 vat elk deel samen, met een Test jezelf na elke sectie.</p>
+</section>
+
+<section class="slide title" data-section="">
+  <div class="kicker">AI in Programming · Module 10</div>
+  <h1>Vragen?</h1>
+  <div class="meta">dimatri.godunov@ehb.be</div>
+</section>
+
+</div></div>
+
+<script src="../shared/deck.js"></script>
+</body>
+</html>

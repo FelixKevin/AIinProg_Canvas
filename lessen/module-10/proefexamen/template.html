@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proefexamen AI in Programming</title>
+<style>
+  :root {
+    --bg: #f7f7fa; --surface: #ffffff; --surface-2: #f0eef8; --line: #dcdae6;
+    --text: #17151f; --muted: #5c5a6b; --accent: #6d28d9; --accent-strong: #7c3aed;
+    --good: #15803d; --good-bg: #e8f7ee; --bad: #b91c1c; --bad-bg: #fdecec;
+    --part: #b45309; --part-bg: #fdf4e3; --code-bg: #1c1c26; --code-text: #f5f5f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #08080b; --surface: #13131a; --surface-2: #1c1c26; --line: #2e2e3d;
+      --text: #f5f5f7; --muted: #a6a6b5; --accent: #a78bfa; --accent-strong: #8b5cf6;
+      --good: #86efac; --good-bg: #12261a; --bad: #fca5a5; --bad-bg: #2a1414;
+      --part: #fcd34d; --part-bg: #2a2310; --code-bg: #1c1c26; --code-text: #f5f5f7;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 0 16px 80px; }
+  h1 { font-size: 30px; margin: 28px 0 8px; }
+  h2 { font-size: 22px; margin: 40px 0 12px; padding-top: 8px; border-top: 2px solid var(--line); }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: .92em; background: var(--surface-2);
+    padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); color: var(--code-text); padding: 14px 16px; border-radius: 8px;
+    overflow-x: auto; font: 14.5px/1.5 "JetBrains Mono", Consolas, monospace; margin: 10px 0 14px; }
+  .intro { color: var(--muted); }
+  .intro ul { padding-left: 20px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 0; }
+  .bar .stat { font-weight: 600; }
+  .bar .time { font-family: "JetBrains Mono", Consolas, monospace; font-size: 20px; min-width: 70px; }
+  .bar .time.low { color: var(--bad); }
+  .bar .spacer { flex: 1; }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--text); padding: 8px 14px; cursor: pointer; }
+  button.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .q legend, .q .qhead { display: block; width: 100%; font-weight: 600; padding: 0; margin-bottom: 6px; }
+  .q fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .q .num { color: var(--accent); font-family: "JetBrains Mono", Consolas, monospace; margin-right: 6px; }
+  .q .hint { color: var(--muted); font-size: 15px; margin: 2px 0 8px; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; padding: 7px 10px; border-radius: 8px;
+    border: 1px solid transparent; margin: 4px 0; cursor: pointer; }
+  .opt:hover { background: var(--surface-2); }
+  .opt input { margin-top: 5px; flex: none; }
+  .row { display: grid; grid-template-columns: 1fr minmax(180px, 46%); gap: 10px; align-items: center;
+    padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .row:last-child { border-bottom: 0; }
+  select { font: inherit; font-size: 15.5px; width: 100%; padding: 6px 8px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  ol.order { list-style: none; padding: 0; margin: 6px 0; counter-reset: o; }
+  ol.order li { counter-increment: o; display: flex; gap: 10px; align-items: center; padding: 8px 10px;
+    border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; background: var(--surface); }
+  ol.order li::before { content: counter(o) "."; font-weight: 600; color: var(--accent); min-width: 20px; }
+  ol.order li span { flex: 1; }
+  ol.order li button { padding: 2px 9px; }
+  /* results */
+  .q.good { border-left: 6px solid var(--good); }
+  .q.partial { border-left: 6px solid var(--part); }
+  .q.bad { border-left: 6px solid var(--bad); }
+  .score { float: right; margin-left: 14px; font-weight: 600; font-size: 15px; }
+  .q.good .score { color: var(--good); } .q.partial .score { color: var(--part); } .q.bad .score { color: var(--bad); }
+  .opt.is-correct { border-color: var(--good); background: var(--good-bg); }
+  .opt.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .row .verdict { grid-column: 1 / -1; font-size: 15px; }
+  .ok { color: var(--good); } .no { color: var(--bad); }
+  .fb { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: 15.5px; }
+  .fb p { margin: 4px 0; }
+  .fb .lbl { font-weight: 600; }
+  .summary { background: var(--surface); border: 2px solid var(--accent-strong); border-radius: 12px; padding: 18px 20px; margin: 20px 0; }
+  .summary .big { font-size: 34px; font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 15.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .banner { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad); border-radius: 8px;
+    padding: 10px 14px; margin: 12px 0; font-weight: 600; }
+  .hidden { display: none !important; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .row { grid-template-columns: 1fr; }
+    h1 { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Proefexamen AI in Programming</h1>
+  <div class="intro">
+    <p>Dit proefexamen gaat over de theorie van module 1 tot en met 9. Het telt niet mee voor je punten. Er zijn __COUNT__ vragen, in acht delen.</p>
+    <ul>
+      <li>Neem een uur. Werk alleen, zonder de cursus en zonder agent.</li>
+      <li>Bij sommige vragen zijn meerdere antwoorden juist. Dat staat in de vraag.</li>
+      <li>Klik op <strong>Indienen</strong> als je klaar bent. Je ziet dan je score, het juiste antwoord en uitleg bij elke vraag.</li>
+      <li>De uitleg verwijst naar een sectie, bijvoorbeeld (zie 6.2). Lees die sectie opnieuw in Canvas als je de vraag fout had.</li>
+      <li>Je antwoorden blijven bewaard in deze browser als je de pagina vernieuwt.</li>
+    </ul>
+  </div>
+
+  <div class="bar" role="region" aria-label="Voortgang">
+    <span class="stat" id="progress">0 van __COUNT__ beantwoord</span>
+    <span class="time" id="time" aria-live="off">60:00</span>
+    <button id="startTimer" type="button">Start de tijd</button>
+    <span class="spacer"></span>
+    <button id="submit" class="primary" type="button">Indienen</button>
+    <button id="again" class="hidden" type="button">Opnieuw beginnen</button>
+  </div>
+  <div id="timeUp" class="banner hidden" role="alert">De tijd is om. Dien je antwoorden in.</div>
+  <div id="summary" class="summary hidden" aria-live="polite"></div>
+  <div id="quiz"></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var DATA = /*__DATA__*/null;
+  var KEY = 'prg1-proefexamen-v1';
+  var LIMIT = 60 * 60;
+
+  var state = load() || { seed: Math.floor(Math.random() * 1e9), answers: {}, touched: {}, started: null, submitted: false };
+
+  function load() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* not available */ } }
+  function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) { /* not available */ } }
+
+  // Seeded shuffle, so a reload shows the same order.
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffled(list, seed) { var a = list.slice(), r = rng(seed); for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+  function uniq(list) { var out = []; list.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); return out; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var quiz = $('quiz');
+
+  function hint(q) {
+    if (q.type === 'meerkeuze') return 'Kies één antwoord.';
+    if (q.type === 'meerdere antwoorden') return 'Kies alle juiste antwoorden.';
+    if (q.type === 'juist/fout') return 'Juist of fout?';
+    if (q.type === 'koppelen') return 'Kies bij elke regel het juiste antwoord.';
+    if (q.type === 'ordenen') return 'Zet de regels in de juiste volgorde met de pijltjes.';
+    if (q.type === 'categoriseren') return 'Kies bij elke regel de juiste groep.';
+    return '';
+  }
+
+  function initialOrder(q) {
+    var n = q.order.length, ord = shuffled(range(n), state.seed + q.n * 7);
+    var same = ord.every(function (v, i) { return v === i; });
+    if (same) ord.push(ord.shift());
+    return ord;
+  }
+
+  function render() {
+    var html = '', lastPart = null;
+    DATA.questions.forEach(function (q) {
+      if (q.part !== lastPart) {
+        var p = DATA.parts.filter(function (x) { return x.id === q.part; })[0];
+        html += '<h2 id="deel-' + q.part + '">Deel ' + q.part + '. ' + p.title + '</h2>';
+        lastPart = q.part;
+      }
+      html += '<section class="q" id="q' + q.n + '" data-n="' + q.n + '"><fieldset><legend><span class="num">' + q.n + '.</span>' + q.question + '</legend>';
+      if (!/Kies (één|alle)/.test(q.question)) html += '<div class="hint">' + hint(q) + '</div>';
+      if (q.code) html += '<pre>' + q.code + '</pre>';
+      var name = 'q' + q.n;
+      if (q.type === 'meerkeuze' || q.type === 'meerdere antwoorden') {
+        var kind = q.type === 'meerkeuze' ? 'radio' : 'checkbox';
+        shuffled(q.options, state.seed + q.n * 11).forEach(function (o) {
+          html += '<label class="opt" data-letter="' + o.letter + '"><input type="' + kind + '" name="' + name + '" value="' + o.letter + '"><span>' + o.text + '</span></label>';
+        });
+      } else if (q.type === 'juist/fout') {
+        html += '<label class="opt" data-value="true"><input type="radio" name="' + name + '" value="true"><span>Juist</span></label>';
+        html += '<label class="opt" data-value="false"><input type="radio" name="' + name + '" value="false"><span>Fout</span></label>';
+      } else if (q.type === 'koppelen') {
+        var rights = shuffled(uniq(q.pairs.map(function (p) { return p[1]; }).concat(q.distractors)), state.seed + q.n * 13);
+        q._opts = rights;
+        q.pairs.forEach(function (p, i) {
+          html += '<div class="row" data-i="' + i + '"><div>' + p[0] + '</div><select data-i="' + i + '" aria-label="Antwoord bij regel ' + (i + 1) + '"><option value="">Kies…</option>';
+          rights.forEach(function (r, k) { html += '<option value="' + k + '">' + r + '</option>'; });
+          html += '</select></div>';
+        });
+      } else if (q.type === 'categoriseren') {
+        var cats = shuffled(uniq(q.items.map(function (p) { return p[1]; })), state.seed + q.n * 17);
+        if (q.distractors.length) cats.push('hoort bij geen groep');
+        q._opts = cats;
+        var items = q.items.concat(q.distractors.map(function (d) { return [d, 'hoort bij geen groep']; }));
+        q._items = items;
+        items.forEach(function (p, i) {
+          html += '<div class="row" data-i="' + i + '"><div>' + p[0] + '</div><select data-i="' + i + '" aria-label="Groep bij regel ' + (i + 1) + '"><option value="">Kies…</option>';
+          cats.forEach(function (c, k) { html += '<option value="' + k + '">' + c + '</option>'; });
+          html += '</select></div>';
+        });
+      } else if (q.type === 'ordenen') {
+        html += '<ol class="order"></ol>';
+      }
+      html += '<div class="result"></div></fieldset></section>';
+    });
+    quiz.innerHTML = html;
+    DATA.questions.forEach(function (q) { restore(q); wire(q); });
+    updateProgress();
+  }
+
+  function box(q) { return document.getElementById('q' + q.n); }
+
+  function renderOrder(q) {
+    var ol = box(q).querySelector('ol.order'), ord = state.answers[q.n];
+    ol.innerHTML = ord.map(function (idx, pos) {
+      return '<li data-pos="' + pos + '"><span>' + q.order[idx] + '</span>'
+        + '<button type="button" data-move="-1" aria-label="Naar boven"' + (pos === 0 ? ' disabled' : '') + '>↑</button>'
+        + '<button type="button" data-move="1" aria-label="Naar beneden"' + (pos === ord.length - 1 ? ' disabled' : '') + '>↓</button></li>';
+    }).join('');
+    if (state.submitted) ol.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+  }
+
+  function restore(q) {
+    var el = box(q), a = state.answers[q.n];
+    if (q.type === 'ordenen') { if (!a) state.answers[q.n] = initialOrder(q); renderOrder(q); return; }
+    if (a === undefined) return;
+    if (q.type === 'meerkeuze') { var r = el.querySelector('input[value="' + a + '"]'); if (r) r.checked = true; }
+    else if (q.type === 'meerdere antwoorden') { a.forEach(function (l) { var c = el.querySelector('input[value="' + l + '"]'); if (c) c.checked = true; }); }
+    else if (q.type === 'juist/fout') { var t = el.querySelector('input[value="' + a + '"]'); if (t) t.checked = true; }
+    else { el.querySelectorAll('select').forEach(function (s) { var k = q._opts.indexOf(a[s.dataset.i]); s.value = k >= 0 ? String(k) : ''; }); }
+  }
+
+  function wire(q) {
+    var el = box(q);
+    el.addEventListener('change', function () {
+      if (state.submitted) return;
+      if (q.type === 'meerkeuze' || q.type === 'juist/fout') {
+        var c = el.querySelector('input:checked'); state.answers[q.n] = c ? c.value : undefined;
+      } else if (q.type === 'meerdere antwoorden') {
+        state.answers[q.n] = Array.prototype.map.call(el.querySelectorAll('input:checked'), function (i) { return i.value; });
+      } else if (q.type === 'koppelen' || q.type === 'categoriseren') {
+        var vals = []; el.querySelectorAll('select').forEach(function (s) { vals[s.dataset.i] = s.value === '' ? '' : q._opts[+s.value]; }); state.answers[q.n] = vals;
+      }
+      state.touched[q.n] = true; save(); updateProgress();
+    });
+    if (q.type === 'ordenen') {
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-move]'); if (!b || state.submitted) return;
+        var pos = +b.parentNode.dataset.pos, to = pos + (+b.dataset.move), ord = state.answers[q.n];
+        var t = ord[pos]; ord[pos] = ord[to]; ord[to] = t;
+        state.touched[q.n] = true; save(); renderOrder(q); updateProgress();
+        var again = box(q).querySelectorAll('ol.order li')[to].querySelector('button[data-move="' + b.dataset.move + '"]:not([disabled])');
+        if (again) again.focus();
+      });
+    }
+  }
+
+  function answered(q) {
+    var a = state.answers[q.n];
+    if (q.type === 'ordenen') return !!state.touched[q.n];
+    if (q.type === 'meerdere antwoorden') return !!(a && a.length);
+    if (q.type === 'koppelen' || q.type === 'categoriseren') return !!(a && a.filter(Boolean).length);
+    return a !== undefined && a !== null && a !== '';
+  }
+
+  function updateProgress() {
+    var n = DATA.questions.filter(answered).length;
+    $('progress').textContent = n + ' van ' + DATA.questions.length + ' beantwoord';
+  }
+
+  // ---------- scoring ----------
+  function score(q) {
+    var a = state.answers[q.n];
+    if (q.type === 'meerkeuze') { var right = q.options.filter(function (o) { return o.correct; })[0]; return a === right.letter ? 1 : 0; }
+    if (q.type === 'juist/fout') return a === String(q.answer) ? 1 : 0;
+    if (q.type === 'meerdere antwoorden') {
+      a = a || []; var total = q.options.filter(function (o) { return o.correct; }).length, good = 0, bad = 0;
+      q.options.forEach(function (o) { if (a.indexOf(o.letter) >= 0) { if (o.correct) good++; else bad++; } });
+      return Math.max(0, good - bad) / total;
+    }
+    if (q.type === 'koppelen') { a = a || []; var ok = 0; q.pairs.forEach(function (p, i) { if (a[i] === p[1]) ok++; }); return ok / q.pairs.length; }
+    if (q.type === 'categoriseren') { a = a || []; var hit = 0; q._items.forEach(function (p, i) { if (a[i] === p[1]) hit++; }); return hit / q._items.length; }
+    if (q.type === 'ordenen') { if (!state.touched[q.n]) return 0; var o = a, c = 0; o.forEach(function (idx, pos) { if (idx === pos) c++; }); return c / o.length; }
+    return 0;
+  }
+
+  function fmt(x) { var r = Math.round(x * 10) / 10; return String(r).replace('.', ','); }
+
+  function showResult(q, pts) {
+    var el = box(q), a = state.answers[q.n], fb = '';
+    el.classList.add(pts >= 0.999 ? 'good' : pts > 0 ? 'partial' : 'bad');
+    el.querySelectorAll('input, select').forEach(function (i) { i.disabled = true; });
+    var head = '<span class="score">' + fmt(pts) + ' / 1</span>';
+    if (q.type === 'meerkeuze' || q.type === 'meerdere antwoorden') {
+      var chosen = q.type === 'meerkeuze' ? (a ? [a] : []) : (a || []);
+      q.options.forEach(function (o) {
+        var lab = el.querySelector('.opt[data-letter="' + o.letter + '"]');
+        if (o.correct) lab.classList.add('is-correct'); else if (chosen.indexOf(o.letter) >= 0) lab.classList.add('is-wrong');
+      });
+      var inOrder = shuffled(q.options, state.seed + q.n * 11);
+      var shown = q.type === 'meerkeuze'
+        ? inOrder.filter(function (o) { return chosen.indexOf(o.letter) >= 0 || o.correct; })
+        : inOrder;
+      shown.forEach(function (o) {
+        if (!o.feedback) return;
+        var picked = chosen.indexOf(o.letter) >= 0;
+        var mark = picked ? (o.correct ? 'Jouw keuze (juist)' : 'Jouw keuze (fout)') : (o.correct ? 'Juist antwoord, niet gekozen' : 'Niet gekozen, en terecht');
+        fb += '<p><span class="lbl">' + mark + ':</span> ' + o.text + '<br>' + o.feedback + '</p>';
+      });
+    } else if (q.type === 'juist/fout') {
+      el.querySelectorAll('.opt').forEach(function (lab) {
+        var v = lab.dataset.value;
+        if (v === String(q.answer)) lab.classList.add('is-correct'); else if (a === v) lab.classList.add('is-wrong');
+      });
+      fb += '<p><span class="lbl">Het juiste antwoord is:</span> ' + (q.answer ? 'juist' : 'fout') + '.</p>';
+    } else if (q.type === 'koppelen' || q.type === 'categoriseren') {
+      var list = q.type === 'koppelen' ? q.pairs : q._items;
+      el.querySelectorAll('.row').forEach(function (row) {
+        var i = +row.dataset.i, want = list[i][1], got = (a || [])[i];
+        var v = document.createElement('div'); v.className = 'verdict';
+        v.innerHTML = got === want ? '<span class="ok">✓ Juist</span>' : '<span class="no">✗ Juist is: ' + want + '</span>';
+        row.appendChild(v);
+      });
+    } else if (q.type === 'ordenen') {
+      renderOrder(q);
+      fb += '<p><span class="lbl">De juiste volgorde:</span></p><ol>' + q.order.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
+    }
+    if (q.feedback) fb += '<p>' + q.feedback + '</p>';
+    el.querySelector('.result').innerHTML = (fb ? '<div class="fb">' + fb + '</div>' : '');
+    el.querySelector('legend').insertAdjacentHTML('afterbegin', head);
+  }
+
+  function submit(skipConfirm) {
+    var open = DATA.questions.length - DATA.questions.filter(answered).length;
+    if (!skipConfirm && open > 0 && !confirm(open + ' vragen zijn nog niet beantwoord. Toch indienen?')) return;
+    state.submitted = true; save(); stopTimer();
+    var total = 0, perPart = {}, reread = [];
+    DATA.questions.forEach(function (q) {
+      var pts = score(q); total += pts; showResult(q, pts);
+      var p = perPart[q.part] || (perPart[q.part] = { got: 0, max: 0 }); p.got += pts; p.max += 1;
+      if (pts < 0.999 && reread.indexOf(q.section) < 0) reread.push(q.section);
+    });
+    reread.sort(function (x, y) { var a = x.split('.'), b = y.split('.'); return (a[0] - b[0]) || (a[1] - b[1]); });
+    var max = DATA.questions.length, rows = DATA.parts.map(function (p) {
+      var s = perPart[p.id] || { got: 0, max: 0 };
+      return '<tr><td><a href="#deel-' + p.id + '">Deel ' + p.id + '</a></td><td>' + p.title + '</td><td>' + fmt(s.got) + ' / ' + s.max + '</td></tr>';
+    }).join('');
+    var sum = $('summary');
+    sum.innerHTML = '<div class="big">' + fmt(total) + ' / ' + max + '</div>'
+      + '<p>Dat is ' + Math.round(total / max * 100) + '%. Dit proefexamen telt niet mee.</p>'
+      + '<table><thead><tr><th>Deel</th><th>Onderwerp</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      + (reread.length ? '<p><strong>Lees deze secties opnieuw:</strong> ' + reread.join(', ') + '.</p>' : '<p><strong>Alles juist.</strong></p>')
+      + '<p>Lees ook de uitleg bij elke vraag hieronder. Groen is juist, oranje deels juist, rood fout.</p>';
+    sum.classList.remove('hidden');
+    $('submit').classList.add('hidden'); $('startTimer').classList.add('hidden'); $('again').classList.remove('hidden');
+    $('timeUp').classList.add('hidden');
+    sum.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ---------- timer ----------
+  var tick = null;
+  function remaining() { return state.started ? Math.max(0, LIMIT - Math.floor((Date.now() - state.started) / 1000)) : LIMIT; }
+  function showTime() {
+    var r = remaining(), m = Math.floor(r / 60), s = r % 60, t = $('time');
+    t.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    t.classList.toggle('low', state.started && r <= 300);
+    if (state.started && r === 0 && !state.submitted) { $('timeUp').classList.remove('hidden'); stopTimer(); }
+  }
+  function startTimer() {
+    if (!state.started) { state.started = Date.now(); save(); }
+    $('startTimer').classList.add('hidden');
+    showTime(); clearInterval(tick); tick = setInterval(showTime, 1000);
+  }
+  function stopTimer() { clearInterval(tick); tick = null; }
+
+  $('startTimer').addEventListener('click', startTimer);
+  $('submit').addEventListener('click', function () { submit(false); });
+  $('again').addEventListener('click', function () {
+    if (!confirm('Je antwoorden worden gewist. Opnieuw beginnen?')) return;
+    clearSaved(); state = { seed: Math.floor(Math.random() * 1e9), answers: {}, touched: {}, started: null, submitted: false };
+    $('summary').classList.add('hidden'); $('summary').innerHTML = '';
+    $('submit').classList.remove('hidden'); $('startTimer').classList.remove('hidden'); $('again').classList.add('hidden');
+    $('timeUp').classList.add('hidden');
+    render(); showTime(); window.scrollTo(0, 0);
+  });
+
+  render();
+  showTime();
+  if (state.started && !state.submitted) startTimer();
+  if (state.submitted) submit(true);
+})();
+</script>
+</body>
+</html>
