@@ -1073,7 +1073,7 @@ Nieuwe termen:
 - kanban board: een bord met een lijst voor elke stap van je werk, zoals Te doen, Bezig en Klaar. Elke taak is een kaart, die naar de volgende lijst schuift als het werk vooruitgaat.
 - tool poisoning: een verborgen instructie in de beschrijving van een tool.
 - Dependabot, secret scanning: hulp van GitHub, die waarschuwt voor een package met een bekend lek en voor een geheim in je repository.
-- omgevingsvariabele: een instelling die een programma meekrijgt bij het starten, buiten de code.
+- omgevingsvariabele (environment variable): een instelling die een programma meekrijgt bij het starten, buiten de code (zie ook [3.6](./module-3.md#3_6)).
 
 Opnieuw gebruikt: model, agent harness, agent (1.3), context window (1.4), injection (7.5), prompt injection, package en permissions (8.5), `AGENTS.md` (8.2), decision record (6.4).
 

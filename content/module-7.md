@@ -47,7 +47,7 @@ De namen, adressen en nummers in het project zijn verzonnen. Je werkt ermee also
 
 ### Wie code schrijft, heeft er auteursrecht op
 
-Code die iemand schrijft, is beschermd door **auteursrecht** (copyright). Dat gebeurt vanzelf: de maker hoeft er niets voor te doen. Zonder toestemming van de maker mag je de code niet kopiëren, aanpassen of verder verspreiden.
+Code die iemand schrijft, is beschermd door **auteursrecht** (copyright). Auteursrecht is een vorm van **intellectueel eigendom** (IP): de rechten die iemand heeft op wat hij of zij maakte. Dat gebeurt vanzelf: de maker hoeft er niets voor te doen. Zonder toestemming van de maker mag je de code niet kopiëren, aanpassen of verder verspreiden.
 
 Die toestemming geeft de maker met een **licentie**: een tekst die zegt wat je met de code mag doen, en onder welke voorwaarden. Meestal staat de licentie in een bestand `LICENSE` in de hoofdmap van een project, of bovenaan in een bestand.
 
@@ -812,7 +812,7 @@ Feedback D: Dat kan wel, en daarom koos de agent het. Maar zo wordt ook de naam 
 
 Nieuwe termen:
 
-- auteursrecht (copyright): de bescherming die een maker vanzelf heeft op zijn of haar code.
+- auteursrecht (copyright): de bescherming die een maker vanzelf heeft op zijn of haar code. Het is een vorm van intellectueel eigendom (IP).
 - licentie: een tekst die zegt wat je met code mag doen, en onder welke voorwaarden.
 - permissieve licentie: een licentie die bijna alles toelaat, zolang de licentietekst blijft staan. Een voorbeeld is MIT.
 - copyleft: een licentie die vraagt dat je een programma met die code als geheel onder dezelfde licentie deelt. Een voorbeeld is de GPL.

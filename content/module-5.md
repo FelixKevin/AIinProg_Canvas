@@ -1494,7 +1494,7 @@ Belangrijkste regels:
 - Test één hypothese per keer, met één meting. Zoek eerst de oorzaak, en vraag daarna één wijziging. Loop na een oplossing alles af wat niet klopte.
 - Een code smell is een signaal, geen opdracht. Jij beslist welke je aanpakt.
 - Refactor in kleine stappen: leg het gedrag vast, zet één stap en controleer. Los een fout nooit op in dezelfde stap als een refactoring.
-- Schrijf na elke fout die je oplost een regression test. Zie ze eerst falen.
+- Schrijf voor elke fout die je oplost een regression test. Zie ze eerst falen, en los dan de fout op.
 - Laat een agent de tests uitvoeren, en controleer zelf: de tests, het testbestand en de nieuwe code.
 
 ## Veelgemaakte fouten

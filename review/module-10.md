@@ -9,31 +9,31 @@ Reviewer notes. This folder is never sent to Canvas.
 Module 10 is the last lecture: a rehearsal of modules 1–9, then a one-hour practice exam on the theory. The teacher decided on 2026-12-12: **no exercises** for this module (no exercise page, no fill-in file, no Canvas assignment), and the exam is **practice only, without points**: it shows students what they know of the theory, based on what they did in modules 1–9.
 
 - `content/module-10.md` repeats the essentials, organised by the five goals of the course (the ECTS sheet, 2026-27) plus the fundamentals of module 1 that all goals need. A table at the top maps each goal to the modules where it was taught and the sections where it is repeated. Every section links back to the source sections, reuses the course's own examples (`is_valid_email("@.")`, `new Date("03/04/2026")`, `calculateAverage([])`, the stack trace of 5.1, `getMedal(35)`) and ends with a Test jezelf of three questions (10.8 has four). No new terms: the Samenvatting lists, per module, the terms students must be able to explain.
-- `content/module-10-proefexamen.md` holds the practice exam: one Test jezelf block, `test-jezelf-10-proefexamen`, with 54 questions in eight parts (A–H). It becomes one Canvas New Quiz with the usual Test jezelf settings (unlimited attempts, feedback and correct answers after each attempt, not in the final grade).
+- `content/module-10-proefexamen.md` holds the practice exam: one Test jezelf block, `test-jezelf-10-proefexamen`, with 80 questions in eight parts (A–H). It becomes one Canvas New Quiz with the usual Test jezelf settings (unlimited attempts, feedback and correct answers after each attempt, not in the final grade).
 - Section numbering 10.1–10.10 does not collide with other modules, so "(zie 10.3)" in feedback links correctly.
 
 ## Coverage of the practice exam
 
 | Part | Topic | Questions | Goal of the course |
 | --- | --- | --- | --- |
-| A | model, LLM, tokens, training, agent harness, context, limitations, responsibility, QC | 1–9 | fundamentals; goal 2 (QC) |
-| B | prompts: four parts, edge cases, iteration, generate/adapt/evaluate | 10–13 | goal 1 |
-| C | explanations, fitting into a project, shortcomings, secrets in configuration | 14–17 | goals 1 and 2 |
-| D | taking over a project, assumptions, quality criteria, comparing implementations, describing a bug | 18–22 | goal 2 |
-| E | error messages and stack traces, the agent and the browser console, minimal example, code smells, refactoring, test types | 23–29 | goals 3 and 4 |
-| F | tests from the rules, boundary values, representative data, reliable and complete tests, changing a rule, documentation, explaining a change | 30–38 | goals 4 and 1 |
-| G | GPL, Stack Overflow, personal and sensitive data, anonymising, AI policy, mentioning AI use, safe code (`textContent`) | 39–45 | goal 5 |
-| H | git restore, AGENTS.md, the task routine, merge conflict, packages, prompt injection, skills, tool descriptions, checking an MCP server | 46–54 | goal 5; workflow |
+| A | model, LLM, tokens, training, agent harness, context, hallucination, responsibility, QC, a script counts instead of the model | 1–11 | fundamentals; goal 2 (QC) |
+| B | prompts: four parts, edge cases, iteration, generate/adapt/evaluate | 12–15 | goal 1 |
+| C | feedback points, testing an explanation, fitting into a project, shortcomings, secrets, a leaked key, checking generated configuration | 16–22 | goals 1, 2 and 5 |
+| D | taking over a project, assumptions, tracing code, testing a review remark, quality criteria, comparing implementations, describing a bug | 23–29 | goal 2 |
+| E | place and cause of an error, the browser console, minimal example, hypotheses, "the message gone is not the bug gone", code smells, refactoring, the test that fails first, an agent that changes test.js, test types | 30–41 | goals 3 and 4 |
+| F | tests from the rules, valid/reliable/complete, unstated rules go to the organiser, boundary values (also in code), representative data, changing a rule, documentation and generated docs, explaining a change, the "why" in an AI commit message | 42–55 | goals 4 and 1 |
+| G | GPL, Stack Overflow, no licence, Copilot "View matches", personal and sensitive data, doelbinding, anonymising, .gitignore does not stop an agent, confidential company code, AI policy, mentioning AI use, safe code | 56–67 | goal 5 |
+| H | commit before an agent starts, git restore, no commit of code you can't explain, updating AGENTS.md, AGENTS.md is no guarantee, the task routine, merge conflict, packages, prompt injection, the dangerous combination, skills, tool descriptions, checking an MCP server | 68–80 | goal 5; workflow |
 
-Types: 41 multiple choice, 6 multiple answer, 2 true/false (one true, one false), 2 matching, 2 categorising, 1 ordering. Correct letters are spread evenly (A 10, B 11, C 10, D 10), and options have about the same length, so the longest option is no longer a giveaway. Most questions are situations ("what do you do, and why"), not definitions. No question repeats a section Test jezelf of module 10 or a question on the slides. Every option of a multiple-choice or multiple-answer question has its own feedback with a section reference.
+Types: 67 multiple choice, 6 multiple answer (one with 4 of 5 correct), 2 true/false (one true, one false), 1 matching, 3 categorising, 1 ordering. Correct letters A 14, B 18, C 17, D 18.
 
-**Firewall check:** no SQL-like strings. Question 49 shows the merge-conflict markers `<<<<<<<`, `=======` and `>>>>>>>`, and some code questions contain `<` and `>`. Module 8 already published quizzes with the same markers without a 403; if a 403 still appears on publish, rephrase question 49 as "the markers that Git puts in the file".
+**Firewall check:** no SQL-like strings. Question 74 shows the merge-conflict markers `<<<<<<<`, `=======` and `>>>>>>>`, and some code questions contain `<` and `>`. Module 8 already published quizzes with the same markers without a 403; if a 403 still appears on publish, rephrase question 74 as "the markers that Git puts in the file".
 
 ## The offline version: `lessen/module-10/proefexamen/`
 
-- `proefexamen.html`: the same 54 questions as one self-contained page, without Canvas. It works offline from the file system or from Canvas Files: no CDN, no external fonts. It has a 60-minute timer (started by the student), progress, options shuffled per student (like Canvas, `shuffleChoices`), partial credit like Canvas (multiple answer: right minus wrong; matching, categorising and ordering: per item), feedback per option after submitting, marked "Jouw keuze (juist)" or "(fout)", a score per part, and the list of sections to reread. Answers survive a reload (localStorage, wrapped in try/catch). Light and dark mode; works at phone width.
+- `proefexamen.html`: the same 80 questions as one self-contained page, without Canvas. It works offline from the file system or from Canvas Files: no CDN, no external fonts. It has a 60-minute timer (started by the student), progress, options shuffled per student (like Canvas, `shuffleChoices`), partial credit like Canvas (multiple answer: right minus wrong; matching, categorising and ordering: per item), feedback per option after submitting, marked "Jouw keuze (juist)" or "(fout)", a score per part, and the list of sections to reread. Answers survive a reload (localStorage, wrapped in try/catch). Light and dark mode; works at phone width.
 - `build.js` and `template.html` generate it from `content/module-10-proefexamen.md` with `lib/quiz.js`, so the Canvas quiz and the file never drift apart. After changing a question, run `node lessen/module-10/proefexamen/build.js`. This is the only helper script in the repo for a module; it is there because the HTML is a deliverable derived from the content.
-- Tested in headless Chrome (2026-12-12): 54 questions render in 8 parts; an empty submit scores 0/54; answering everything correctly scores 54/54; answers survive a reload; reset clears them; no horizontal scroll at 390 px; no console errors.
+- Tested in headless Chrome (2026-12-12): 80 questions render in 8 parts; an empty submit scores 0/80; answering everything correctly scores 80/80; answers survive a reload; reset clears them; no horizontal scroll at 390 px; no console errors.
 - The page contains the answers in its source. That is fine for practice; it is not a secure exam.
 
 ## Lecture
@@ -67,4 +67,18 @@ GitHub had nothing newer than commit `9ccc35c` (2026-12-11), and the live module
 - the merge conflict routine of 8.4: buttons in Visual Studio Code, tests, finish with a commit, `git merge --abort`, the organiser decides on quiz rules (10.9 and note 58);
 - Samenvatting: front matter, workflow and kanban board added for module 9;
 - Excalidraw, MCP Apps and the "recipe and hands" image no longer appear anywhere in module 10.
+
+## Review by nine agents (2026-12-18) and what changed
+
+Nine read-only reviewers, one lens each: the five course goals, foundational knowledge beyond the sheet, the end competences (LO/GI) and the oral evaluation, exam-item quality, and the didactics of the rehearsal page. Every accuracy claim was checked against modules 1–9 before it was applied. The teacher decided: length does not matter (students finish the exam at their own pace), add the self-check questions, and fix wording in other modules where it improves the course.
+
+**Accuracy fixes in module 10:** an LLM does not "not calculate" (1.2: it builds the calculation step by step and can make mistakes); a new chat starts without the previous messages but already holds the harness instructions and AGENTS.md (9.2); only a very full context gets worse (1.4); the regression test comes before the fix (5.6); the agent does not read the browser console "by itself" (5.1); a `return 0` check is right only if the rule says so (5.1); 0 is a boundary value, the edge case is a missed round (6.2); the 10.5 review question follows 4.3 (the problem is real, solve it the project's way); the tool call has the six steps of 9.4; refusing a command is always allowed (8.5); saving a version in module 3 was a folder copy (3.1).
+
+**Exam:** from 54 to 80 questions. Added for coverage gaps (each flagged by one or more reviewers): hallucination, a script instead of the model counting, one feedback point per prompt, a leaked key, checking generated configuration, tracing code, testing a review remark, place vs cause, hypotheses, "the message gone", refactoring starts by recording behaviour, a test that never failed, an agent that changes test.js, valid, unstated rules, boundary bug in code, docs from code copy bugs, the "why" in a commit message, no licence, View matches, doelbinding, .gitignore and the agent, confidential company code, commit before an agent, no commit of code you can't explain, updating AGENTS.md, AGENTS.md is no guarantee, the dangerous combination. Replaced: the verbatim test-type matching (now a categorising item with situations), the duplicate true/false, the trivial three-step ordering (now five steps). Distractors that were giveaways were replaced; the correct option is the strictly longest in 23 of 67 multiple-choice items, mostly by a few characters.
+
+**Rehearsal page:** an intro paragraph on the January evaluation (portfolio 70 %, oral 30 %, explaining your own work, as 8.6 says) and three "Kan je dit uitleggen?" questions at the end of every section; a "why" for the rules that had none; a takeaway per section in the objective tone (what an agent does well, what you check); the tool loop as a concrete trace; denser parts split into lists and a table; the Samenvatting split into core and extra terms, with a "Verwar niet" table; IP named next to auteursrecht. Test jezelf 10.4 (leaked key, now in the exam) and 10.8 (textContent, now in the exam) got new questions on testing an explanation and on who chooses the licence.
+
+**Other modules (page text only, no quiz changes):** 7.1 and its summary name auteursrecht as a form of intellectual property (IP), because the course sheet names IP; module 5's summary says the regression test comes before the fix, as 5.6 does; module 1's common mistakes no longer say a new chat "begins empty"; module 9's summary glosses omgevingsvariabele with the English term environment variable. These pages change in Canvas at the next sync. Quizzes in modules 1–9 were left as they are: no reviewer found an error in them, and changing them would replace questions students already used.
+
+**Not followed:** a proposed code question with a ternary operator and a distractor with `trim()` (above the students' level); deployment (LO1) and deadlines (GI 8.5) were never taught, so only the portfolio can show them.
 

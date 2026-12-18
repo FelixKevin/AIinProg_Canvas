@@ -26,7 +26,7 @@ Notes for the lecturer. Slides: [slides.html](slides.html). Slide numbers match 
 ## Before class
 
 1. **Decide how students take the practice exam.** Two options; pick one.
-   - **In Canvas.** `content/module-10-proefexamen.md` holds the exam as one Test jezelf quiz ("Test jezelf 10 – Proefexamen", 54 questions). Its front matter says `published: false`, as does `content/module-10.md`. Publishing is your decision: set `published: true` in the files you want live, run `node sync.js --dry-run` and check the warnings, then `node sync.js --only module-10.md` and `node sync.js --only module-10-proefexamen.md` (two runs, one file each). The quiz gets the usual Test jezelf settings: unlimited attempts, feedback and correct answers after each attempt, not counted towards the grade. Once the page is published, students can open the exam before class. If you want it hidden until block 3, publish the exam page during the second break (in Canvas by hand, or with the sync then).
+   - **In Canvas.** `content/module-10-proefexamen.md` holds the exam as one Test jezelf quiz ("Test jezelf 10 – Proefexamen", 80 questions). Its front matter says `published: false`, as does `content/module-10.md`. Publishing is your decision: set `published: true` in the files you want live, run `node sync.js --dry-run` and check the warnings, then `node sync.js --only module-10.md` and `node sync.js --only module-10-proefexamen.md` (two runs, one file each). The quiz gets the usual Test jezelf settings: unlimited attempts, feedback and correct answers after each attempt, not counted towards the grade. Once the page is published, students can open the exam before class. If you want it hidden until block 3, publish the exam page during the second break (in Canvas by hand, or with the sync then).
    - **As a file.** Upload `lessen/module-10/proefexamen/proefexamen.html` to Canvas Files and link it in a module item or an announcement. It runs offline in a browser and shows the score and the feedback after submitting. Tell students to download it and open it in Chrome or Edge: a preview inside Canvas may not run the page. Open the file yourself once before class, answer a few questions and submit, so you know what students will see.
 2. Upload `slides.pdf` to Canvas Files if you want students to have the rehearsal. It contains the answers of the rehearsal questions, but no exam questions.
 3. Ask students (Canvas announcement) to bring a charged laptop. They need no Visual Studio Code and no agent harness today.
@@ -77,9 +77,9 @@ Total 50 + 15 + 40 + 15 + 60 = 180 minutes. Block 3 has no slack: have students 
 
 **7 · Model, agent harness, agent** (2 steps). Reveal the rows one by one. Then explain the tool loop in one sentence: the model asks for a tool ("lees `stats.js`"), the agent harness runs it and gives the result back, until the model is done.
 
-**8 · Only what is in the context** (1 step). Left: what is in the context. The step shows context management: one task, one chat; `/compact` summarises; `/clear` starts an empty chat; say where to look instead of letting it read the whole project. The rule for students: if the model does not know something, it is not in its context.
+**8 · Only what is in the context** (1 step). Left: what is in the context. The step shows context management: one task, one chat; `/compact` summarises; `/clear` starts a new chat without the previous messages (the agent harness instructions and `AGENTS.md` are already in it); say where to look instead of letting it read the whole project. The rule for students: if the model does not know something, it is not in its context.
 
-**9 · Question: what happens?** (2 steps). From Test jezelf 10.1. A new chat starts empty: the model guesses. An LLM predicts the tokens of a number; let the agent write and run a script for any calculation (8.3).
+**9 · Question: what happens?** (2 steps). From Test jezelf 10.1. A new chat has none of the previous messages: the model guesses. An LLM predicts the answer; for a big calculation it builds it step by step and can make a mistake, like you on paper (1.2). Let the agent write and run a script for any calculation (8.3).
 
 **10 · Section 10.2.**
 
@@ -137,11 +137,11 @@ Total 50 + 15 + 40 + 15 + 60 = 180 minutes. Block 3 has no slack: have students 
 
 **37 · Statement: the message gone is not the error gone** (1 step). The check makes the crash disappear; the player gets 0 points and the wrong data stays.
 
-**38 · Debugging with a method** (4 steps). Reproduce, minimal example, one hypothesis at a time with one measurement, the cause first and then one change, then check everything that was wrong. Changing things until it works is trial and error. To give an error to an agent: the full message and what you changed last; an agent does not read your browser console.
+**38 · Debugging with a method** (4 steps). Reproduce, minimal example, one hypothesis at a time with one measurement, then a test that fails because of the bug (5.6: write it before the fix, so you see it fail), then one change for the cause, and check everything that was wrong. Changing things until it works is trial and error. To give an error to an agent: the full message and what you changed last; an agent does not read your browser console by itself.
 
 **39 · Code smells and refactoring** (2 steps). Duplication, magic number, dead code: a signal, not an order. Refactoring changes the structure, not the behaviour: tests first, then small steps. Never fix a bug in the same step.
 
-**40 · Every kind of test checks something else** (1 step). Unit, integration, regression. After every fixed bug a regression test that you see fail first. Skipped by default (see the timing table); show it when ahead of time.
+**40 · Every kind of test checks something else** (1 step). Unit, integration, regression. Before you fix a bug, a regression test that you see fail first. Skipped by default (see the timing table); show it when ahead of time.
 
 **41 · Question: how do you approach it?** (3 steps). Trial and error; one measurement for a hypothesis (`console.log` or a breakpoint); why a refactoring and a fix never go together (Test jezelf 10.6).
 
@@ -183,23 +183,23 @@ Total 50 + 15 + 40 + 15 + 60 = 180 minutes. Block 3 has no slack: have students 
 
 **60 · Section 10.10.**
 
-**61 · Read what you approve** (2 steps). Permissions: three questions per command. Prompt injection: text the agent reads that contains an instruction. Packages: a model can invent a package name or one that looks like a known one, and a package can run code when it is installed.
+**61 · Read what you approve** (2 steps). Permissions: three questions per command; if you do not know a command, ask for an explanation or look it up first, and refusing is always allowed (8.5). Prompt injection: text the agent reads that contains an instruction. Packages: a model can invent a package name or one that looks like a known one, and a package can run code when it is installed.
 
 **62 · When each part is in the context** (2 steps). `AGENTS.md`, a skill (in `.github/skills/naam/SKILL.md`; the name equals the folder), an MCP server. Skipped by default (see the timing table); show it when ahead of time.
 
 **63 · Statement: no guarantee** (1 step). The model can skip a sentence in `AGENTS.md` or a skill. What the agent must never do, you set in the agent harness.
 
-**64 · A tool call** (4 steps). The model chooses a tool on its name and description; you approve; the server runs it; the answer goes into the context. Test a server without an agent first, restart it after a change, never a secret in `.mcp.json`. Skipped by default (see the timing table); show it when ahead of time.
+**64 · A tool call** (5 steps). The six steps of 9.4, the same as the ordering question in Test jezelf 10.10: the agent harness starts the server and asks for its tools; names and descriptions go into the context; the model chooses a tool and writes a tool call; you approve; the server runs it and returns text; that text goes into the context and the model answers. A vague description means the tool is not used. Test a server without an agent first, restart it after a change, never a secret in `.mcp.json`. Skipped by default (see the timing table); show it when ahead of time.
 
 **65 · The dangerous combination** (3 steps). Private data, text from others, sending something out. Take one away and an instruction in someone else's text can no longer get your secret out. To check someone else's MCP server: who made it, which tools, how it starts (a fixed version, no `@latest`), secrets, where data goes, what the agent reads through it, which approval. Always Allow only for read-only tools you trust.
 
 **66 · Question: what do you do?** (3 steps). From Test jezelf 10.10 and the text: take one of the three away; Always Allow; "no problems found" is no proof.
 
-**67 · How the practice exam works.** 54 questions in 8 parts (A to H), on modules 1 to 9. 60 minutes, in one go. Alone, without the course and without an agent: the point is to see what they know themselves. After submitting they see their score and an explanation per question with a section number. It counts for nothing. Some questions have several correct answers; the question says so. Say where they will find it (the Canvas page "Proefexamen", or the file `proefexamen.html` you shared), but ask them not to open it before block 3.
+**67 · How the practice exam works.** 80 questions in 8 parts (A to H), on modules 1 to 9. About an hour and a half of work: 60 minutes in class, and whoever is not done finishes at home (it counts for nothing, and the file keeps their answers in the browser). Alone, without the course and without an agent: the point is to see what they know themselves. After submitting they see their score and an explanation per question with a section number. It counts for nothing. Some questions have several correct answers; the question says so. Say where they will find it (the Canvas page "Proefexamen", or the file `proefexamen.html` you shared), but ask them not to open it before block 3.
 
 **68 · Break.** In the last minute, ask everyone to close Visual Studio Code and any chat with an agent, and to open the practice exam (in Canvas, or the downloaded `proefexamen.html` in Chrome or Edge) without starting.
 
-**69 · Practice exam, 60:00.** Click "Start de timer" when everyone has the exam open. Leave this slide up. Walk around only for technical problems; do not answer questions about the content. Students who finish early read the feedback of the questions they got wrong, quietly. If someone cannot open the exam: in Canvas, check the page is published; for the file, check it was downloaded and opened in a browser, not in the Canvas preview.
+**69 · Practice exam, 60:00.** Click "Start de timer" when everyone has the exam open. Leave this slide up. Walk around only for technical problems; do not answer questions about the content. Most students will not finish the 80 questions in 60 minutes, and that is fine: they submit what they have or continue at home (Canvas has no time limit; `proefexamen.html` keeps answers in the browser). Students who finish early read the feedback of the questions they got wrong, quietly. If someone cannot open the exam: in Canvas, check the page is published; for the file, check it was downloaded and opened in a browser, not in the Canvas preview.
 
 **70 · After the exam** (3 steps). When the timer ends. Read the explanation of every wrong answer, reread the section it points to, then do the exam again later. Module 10 has a summary of every part and a Test jezelf after each section. No class debrief of the exam.
 

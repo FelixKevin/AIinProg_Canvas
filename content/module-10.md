@@ -7,37 +7,41 @@ published: false
 
 # Module 10: Herhaling
 
-Dit is de laatste module. Er komt geen nieuwe leerstof bij. Je herhaalt de kern van module 1 tot en met 9: wat je moet kunnen uitleggen, en wat je moet kunnen doen. Elke sectie vat één deel samen, met de regels die je moet kennen en een voorbeeld uit de cursus. Wil je meer uitleg, volg dan de links naar de module waar het onderwerp thuishoort. Na elke sectie test je jezelf. Op het einde maak je het [proefexamen](./module-10-proefexamen.md): een uur, met vragen over de hele cursus.
+Dit is de laatste module. Er komt geen nieuwe leerstof bij. Je herhaalt de kern van module 1 tot en met 9: wat je moet kunnen uitleggen, en wat je moet kunnen doen. Elke sectie vat één deel samen, met de regels die je moet kennen, waarom ze er zijn, en een voorbeeld uit de cursus. Wil je meer uitleg, volg dan de links naar de module waar het onderwerp thuishoort. Na elke sectie test je jezelf. Op het einde maak je het [proefexamen](./module-10-proefexamen.md), met vragen over de hele cursus.
+
+**Het examen in januari.** Je evaluatie heeft twee delen: je portfolio (70 %) en een mondelinge evaluatie (30 %). Op de mondelinge evaluatie leg je je eigen werk uit, met de juiste termen: wat je code doet, waarom ze zo geschreven is, en hoe je ze controleerde (zie [8.6](./module-8.md#8_6)). Het proefexamen telt niet mee. Je oefent er de theorie mee.
+
+**Kan je dit uitleggen?** Na elke sectie staan drie vragen. Beantwoord ze in eigen woorden, hardop of op papier, met de juiste termen. Zo oefen je voor de mondelinge evaluatie. Het antwoord staat in de sectie, of in de sectie waar de vraag naar verwijst.
 
 De cursus heeft vijf doelen. Deze tabel toont waar je elk doel leerde, en waar je het in deze module herhaalt. De basis uit module 1 heb je voor alle vijf nodig: wat een model, een agent harness en context zijn.
 
 | Doel van de cursus | Geleerd in | Herhaald in |
 | --- | --- | --- |
 | Basis: wat een model is, hoe een agent werkt en waarom output niet vanzelf klopt | module 1 | [10.1](#10_1), [10.2](#10_2) |
-| 1. Met een agent code, documentatie en configuratie genereren, aanpassen en evalueren | modules 2, 3 en 6 | [10.3](#10_3), [10.4](#10_4), [10.7](#10_7) |
-| 2. Gegenereerde code begrijpen, verbeteren en inpassen in een project | modules 3 en 4 | [10.4](#10_4), [10.5](#10_5) |
+| 1. Met een agent code, documentatie en configuratie genereren, aanpassen en evalueren | modules 2, 3, 6, 8 en 9 | [10.3](#10_3), [10.4](#10_4), [10.7](#10_7), [10.9](#10_9) |
+| 2. Gegenereerde code begrijpen, verbeteren en inpassen in een project | modules 1, 3, 4 en 8 | [10.2](#10_2), [10.4](#10_4), [10.5](#10_5), [10.9](#10_9) |
 | 3. Fouten, slechte structuren en kansen voor refactoring vinden en aanpakken | module 5 | [10.6](#10_6) |
 | 4. Tests en testdata laten genereren, en ze beoordelen | modules 5 en 6 | [10.6](#10_6), [10.7](#10_7) |
-| 5. Verantwoord werken: licenties, privacy, security, AI-beleid en bronvermelding | modules 7, 8 en 9 | [10.8](#10_8), [10.10](#10_10) |
+| 5. Verantwoord werken: licenties, intellectueel eigendom, privacy, security, AI-beleid en bronvermelding | modules 3, 7, 8 en 9 | [10.4](#10_4), [10.8](#10_8), [10.10](#10_10) |
 | Werken in een echt project: Git, `AGENTS.md`, een taak in stappen | module 8 | [10.9](#10_9) |
 
 ### Leerdoelen
 
 Na deze module kan je:
 
-- de kernbegrippen van de cursus uitleggen in eigen woorden;
+- de kernbegrippen van de cursus uitleggen in eigen woorden, met de juiste termen;
 - voor elk doel van de cursus zeggen wat je een agent vraagt, en wat je zelf controleert;
 - met de Test jezelf en het proefexamen vinden welke delen je nog niet goed kent, en die delen opnieuw lezen.
 
 ## 10.1 Model, agent harness en context
 
-**Elk model is een voorspellingsmachine.** Bij **machine learning** leert een computer patronen uit voorbeelden, de **training data**. Het resultaat van de training is een **model**: het krijgt input en geeft een voorspelling. Elke voorspelling kan fout zijn (zie [1.1](./module-1.md#1_1)).
+**Elk model is een voorspellingsmachine.** Zonder machine learning schrijft een programmeur elke regel zelf, bijvoorbeeld voor een spamfilter. Bij **machine learning** leert een computer patronen uit voorbeelden, de **training data**. Het resultaat van de training is een **model**: het krijgt input en geeft een voorspelling. Elke voorspelling kan fout zijn (zie [1.1](./module-1.md#1_1)).
 
 **Een LLM voorspelt het volgende token.** Een **large language model** (LLM) werkt met **tokens**: kleine stukjes tekst. Het berekent voor elk mogelijk volgend token een kans, en kiest er een. Dat herhaalt het, token per token. Er zit bewust wat toeval in die keuze. De **temperature** bepaalt hoeveel. Daarom krijg je op dezelfde vraag niet altijd hetzelfde antwoord. Waarschijnlijke tekst is niet hetzelfde als juiste tekst (zie [1.2](./module-1.md#1_2)).
 
-Een LLM wordt in twee fases getraind. Bij **pretraining** leert het tokens voorspellen op heel veel tekst. Bij **fine-tuning** leert het vragen beantwoorden en instructies volgen. Na de training verandert het model niet meer. Wat na de **knowledge cutoff** gebeurde, kent het niet, tenzij het die informatie opzoekt of jij ze meegeeft.
+Een LLM wordt in twee fases getraind. Bij **pretraining** leert het tokens voorspellen op heel veel tekst. Bij **fine-tuning** leert het vragen beantwoorden en instructies volgen. Na de training verandert het model niet meer. Wat na de **knowledge cutoff** gebeurde, kent het niet, tenzij het die informatie opzoekt of jij ze meegeeft. Zeg daarom in je prompt of in `AGENTS.md` welke versie van een library je gebruikt.
 
-Een LLM is ook geen rekenmachine. Het voorspelt de tokens van een getal, het rekent niet. Moet er gerekend of geteld worden, laat de agent dan een script schrijven en uitvoeren (zie [8.3](./module-8.md#8_3)), of een tool van een MCP server gebruiken: die code controleer je één keer, en ze is bij elke vraag dezelfde (zie [9.4](./module-9.md#9_4)).
+Een LLM is ook geen rekenmachine. Het voorspelt het antwoord. Bij een grote berekening bouwt het die stap voor stap op, en net als jij op papier kan het zich daarbij vergissen. Moet er gerekend of geteld worden, laat de agent dan een script schrijven en uitvoeren. Dan telt het script, niet het model (zie [8.3](./module-8.md#8_3)).
 
 **Model, agent harness en agent.** Een model kan maar één ding: tekst krijgen en tekst teruggeven. Het kan zelf geen bestand openen en niets uitvoeren.
 
@@ -47,16 +51,33 @@ Een LLM is ook geen rekenmachine. Het voorspelt de tokens van een getal, het rek
 | agent harness | de software rond het model: de context samenstellen, het model tools geven, de tools uitvoeren en het resultaat teruggeven | GitHub Copilot in Visual Studio Code |
 | agent | een model dat via een agent harness zelf stappen zet naar een doel | Copilot die een test uitvoert, de output leest en een bestand aanpast |
 
-Het model vraagt om een **tool**, bijvoorbeeld "lees `stats.js`". De agent harness voert de tool uit, en geeft het resultaat terug aan het model. Dat herhaalt zich tot het model klaar is: de **tool loop** (zie [1.3](./module-1.md#1_3) en [9.1](./module-9.md#9_1)).
+Zo werkt dat, in de **tool loop** (zie [1.3](./module-1.md#1_3) en [9.1](./module-9.md#9_1)):
 
-**Context.** Een model onthoudt niets tussen twee gesprekken. Het weet alleen wat het leerde tijdens de training, en wat nu in zijn **context** staat: de instructies van de agent harness, `AGENTS.md`, het gesprek, de bestanden die het las en de output van tools. Het **context window** is de grens: hoeveel tokens het model tegelijk verwerkt. Een volle context geeft slechtere output. Daarom kies je zelf wat het model weet, en dat heet **context management** (zie [1.4](./module-1.md#1_4) en [9.2](./module-9.md#9_2)):
+```text
+1. Jij:            "Los de test op die faalt in cart.js."
+2. Model:          (tekst) "Gebruik tool read_file op cart.js."
+3. Agent harness:  leest cart.js en geeft de inhoud aan het model.
+4. Model:          (tekst) "Gebruik tool run_command: npm test."
+5. Agent harness:  voert npm test uit en geeft de output aan het model.
+   ... en zo verder, tot het model zegt dat het klaar is.
+```
+
+Het model schrijft dus alleen tekst: het vraagt om een **tool**. De agent harness voert het echte werk uit.
+
+**Context.** Een model onthoudt niets tussen twee gesprekken. Een nieuw gesprek begint zonder je vorige berichten. Er zit wel al iets in: de instructies van de agent harness en `AGENTS.md`. Het model weet alleen wat het leerde tijdens de training, en wat nu in zijn **context** staat: die instructies, het gesprek, de bestanden die het las en de output van tools. Het **context window** is de grens: hoeveel tokens het model tegelijk verwerkt. Meer context is meestal beter. Maar raakt de context heel vol, dan verliest het model details, en wordt de output slechter. Daarom kies je zelf wat het model weet, en dat heet **context management** (zie [1.4](./module-1.md#1_4) en [9.2](./module-9.md#9_2)):
 
 - één taak, één gesprek;
 - `/compact` vat het gesprek samen, en maakt plaats in de context;
-- `/clear` begint een nieuw, leeg gesprek;
+- `/clear` begint een nieuw gesprek, zonder de vorige berichten;
 - zeg het model waar het moet kijken, in plaats van het je hele project te laten lezen.
 
 Dit betekent voor jou: weet het model iets niet, dan staat het niet in zijn context. Geef het mee, of zeg waar het staat.
+
+**Kan je dit uitleggen?**
+
+- Waarom krijg je op dezelfde vraag niet altijd hetzelfde antwoord? (zie [1.2](./module-1.md#1_2))
+- Copilot voert `npm test` uit. Wat doet het model, en wat doet de agent harness? (zie [1.3](./module-1.md#1_3))
+- Waarom begin je een nieuwe taak in een nieuw gesprek? (zie [1.4](./module-1.md#1_4))
 
 ### Test jezelf 10.1 – Model, agent harness en context {#test-jezelf-10-1-model-agent-harness-en-context}
 
@@ -82,16 +103,16 @@ Opties:
   C. Het model kent de afspraak niet, en raadt.
   D. De agent harness voegt het oude gesprek toe.
 Juist: C
-Feedback A: Een model onthoudt niets tussen gesprekken. Elk nieuw gesprek begint leeg (zie 1.4).
+Feedback A: Een model onthoudt niets tussen gesprekken. Een nieuw gesprek begint zonder je vorige berichten (zie 1.4).
 Feedback B: Het model antwoordt wel, maar het moet raden wat je bedoelt (zie 1.4).
 Feedback C: Juist. Het gesprek van gisteren staat niet in zijn context. Geef de afspraak opnieuw mee, of zet ze in AGENTS.md: dat bestand komt bij elk gesprek in de context (zie 1.4 en 8.2).
-Feedback D: Een nieuw gesprek begint leeg. Alleen vaste bestanden zoals AGENTS.md komen er vanzelf in (zie 9.1).
+Feedback D: Het gesprek van gisteren komt er niet in. Alleen de instructies van de agent harness en vaste bestanden zoals AGENTS.md zitten al in een nieuw gesprek (zie 9.2).
 
 Sectie: 10.1
 Type: juist/fout
 Vraag: Een LLM berekent 4837 × 2963 op dezelfde manier als een rekenmachine.
 Juist: fout
-Feedback: Een LLM voorspelt de tokens van het antwoord. Het rekent niet. Laat de agent een script schrijven en uitvoeren als er gerekend moet worden (zie 1.2 en 8.3).
+Feedback: Een LLM voorspelt het antwoord. Bij een grote berekening bouwt het die stap voor stap op, en kan het zich vergissen. Laat de agent een script schrijven en uitvoeren als er gerekend moet worden (zie 1.2 en 8.3).
 ```
 
 ## 10.2 Beperkingen, verantwoordelijkheid en quality control
@@ -108,7 +129,7 @@ Een model schrijft wat waarschijnlijk is. Daardoor klopt de output niet vanzelf.
 
 **Wanneer is AI geschikt?** Als de taak duidelijk en klein is, je de output snel kan controleren, het om standaardpatronen of herhalend werk gaat, en een fout beperkte gevolgen heeft. Bij moeilijker werk kan AI ook helpen. Gebruik dan een sterk model, geef goede context en controleer grondiger (zie [1.6](./module-1.md#1_6)).
 
-**Jij bent verantwoordelijk** voor de code die je gebruikt, niet de tool. De **business logic**, de regels van je toepassing zoals hoe een prijs berekend wordt, beslis jij of de eigenaar van het project. Een model kiest geen regels.
+**Jij bent verantwoordelijk** voor de code die je gebruikt, niet de tool. Ook als een agent de code schreef. De **business logic**, de regels van je toepassing zoals hoe een prijs berekend wordt, beslis jij of de eigenaar van het project. Een model kiest geen regels.
 
 **Quality control** (QC) is de controle van output voor je ze gebruikt. Bij AI-output is QC nooit optioneel. Ze heeft vijf stappen (zie [1.7](./module-1.md#1_7)):
 
@@ -116,7 +137,7 @@ Een model schrijft wat waarschijnlijk is. Daardoor klopt de output niet vanzelf.
 2. Analyseer de aannames: waarom staat het er zo, past het bij jouw situatie, bleef het model binnen de scope?
 3. Controleer de consistentie met je codebase: namen, mappen en vaste patronen.
 4. Beschouw AI-output als onbewezen, tot je QC het tegendeel aantoont.
-5. Werk in kleine stappen: genereer een klein stuk, test het en integreer het, en ga dan pas verder.
+5. Werk in kleine stappen: genereer een klein stuk, test het en integreer het, en ga dan pas verder. Loopt er iets mis, dan weet je waar je moet zoeken.
 
 Een voorbeeld uit module 1. De code werkt, maar ze klopt niet:
 
@@ -133,7 +154,13 @@ True
 True
 ```
 
-Dit betekent voor jou: kan je een stuk AI-code niet volledig uitleggen aan een medestudent, dan is het nog niet klaar voor je project.
+Dit betekent voor jou: een agent schrijft snel een eerste versie, en kan ze ook testen. Jij controleert of de output klopt voor jouw situatie. Kan je een stuk AI-code niet volledig uitleggen aan een medestudent, dan is het nog niet klaar voor je project.
+
+**Kan je dit uitleggen?**
+
+- Wat is het verschil tussen een hallucination, sycophancy en scope creep? Geef van elk een voorbeeld. (zie [1.5](./module-1.md#1_5))
+- Wanneer is een taak geschikt voor AI, en wanneer moet je extra opletten? (zie [1.6](./module-1.md#1_6))
+- Wat zijn de vijf stappen van quality control? (zie [1.7](./module-1.md#1_7))
 
 ### Test jezelf 10.2 – Beperkingen en quality control {#test-jezelf-10-2-beperkingen-en-quality-control}
 
@@ -183,7 +210,7 @@ Feedback E: Loopt er dan iets mis, dan weet je niet waar je moet zoeken (zie 1.7
 
 Een **prompt** is alles wat je naar een model stuurt om het een taak te laten doen. Wat je niet zegt, beslist het model. Met een vage prompt geef je die beslissingen uit handen (zie [2.1](./module-2.md#2_1)).
 
-**Denk eerst na.** Wat wil je bouwen, waarom, en wat hoort er niet bij? Kan je dat niet zeggen, dan begrijp je het probleem nog niet goed genoeg om een oplossing te laten genereren. Vraag één ding tegelijk (zie [2.2](./module-2.md#2_2)).
+**Denk eerst na.** Wat wil je bouwen, waarom, en wat hoort er niet bij? Kan je dat niet zeggen, dan begrijp je het probleem nog niet goed genoeg om een oplossing te laten genereren. Vraag één ding tegelijk: zo kan je elk resultaat controleren, en weet je bij een fout welke vraag ze veroorzaakte (zie [2.2](./module-2.md#2_2)).
 
 **Een prompt is een specificatie** met vier delen: context, input, output en beperkingen (zie [2.3](./module-2.md#2_3)). Vergelijk:
 
@@ -214,7 +241,15 @@ In de eerste prompt kiest het model de taal, de grenzen, de namen en wat de func
 
 **Geef voorbeelden, ook van edge cases.** Een **edge case** is input die afwijkt van wat je normaal verwacht, zoals een lege lijst of `null`. Zonder voorbeelden dekt een model meestal alleen de **happy path**: het verloop waarin alles is zoals verwacht (zie [2.6](./module-2.md#2_6)).
 
-**Itereer in kleine stappen** (zie [2.7](./module-2.md#2_7)). Is een resultaat bijna goed, stuur dan een gerichte **vervolgprompt**, in plaats van opnieuw te beginnen. Een vervolgprompt mag kort zijn, zolang de context geladen is. In een nieuw gesprek werkt dezelfde korte prompt niet. Een model mag je helpen om je prompt te verbeteren, maar je leest het resultaat na: het blijft jouw prompt.
+**Itereer in kleine stappen** (zie [2.7](./module-2.md#2_7)). Is een resultaat bijna goed, stuur dan een gerichte **vervolgprompt**, in plaats van opnieuw te beginnen. Zo blijft behouden wat al klopt. Een vervolgprompt mag kort zijn, zolang de context geladen is. In een nieuw gesprek werkt dezelfde korte prompt niet. Een model mag je helpen om je prompt te verbeteren, maar je leest het resultaat na: het blijft jouw prompt.
+
+Dit betekent voor jou: een model doet goed wat je duidelijk vraagt. Hoe preciezer je prompt, hoe minder het model zelf moet kiezen, en hoe makkelijker je het resultaat controleert.
+
+**Kan je dit uitleggen?**
+
+- Welke vier delen heeft een goede prompt? (zie [2.3](./module-2.md#2_3))
+- Wat zeg je extra bij een aanpassing, en wat bij een evaluatie? (zie [2.5](./module-2.md#2_5))
+- Waarom geef je ook voorbeelden van edge cases mee? (zie [2.6](./module-2.md#2_6))
 
 ### Test jezelf 10.3 – Precies vragen {#test-jezelf-10-3-precies-vragen}
 
@@ -256,11 +291,11 @@ Feedback: Zolang de context geladen is, mag een vervolgprompt kort zijn. In een 
 
 ## 10.4 Code genereren en in je project inpassen
 
-**Een eerste versie.** Denk eerst na, en laat dan een eerste versie genereren met één precieze prompt. Die versie is een vertrekpunt, geen eindproduct. **Bewaar ze** voor je verder bouwt, met een **commit** in Git. Loopt een volgende stap mis, dan kan je terug (zie [3.1](./module-3.md#3_1)).
+**Een eerste versie.** Denk eerst na, en laat dan een eerste versie genereren met één precieze prompt. Die versie is een vertrekpunt, geen eindproduct. **Bewaar ze** voor je verder bouwt, zodat je terug kan als een volgende stap misloopt. In module 3 deed je dat met een kopie van je map. In een echt project doe je het met een **commit** in Git (zie [3.1](./module-3.md#3_1) en [10.9](#10_9)).
 
 **Begrijp wat je kreeg.** Lees de code eerst zelf. Vraag uitleg over één ding dat je niet begrijpt. Test die uitleg: voorspel wat er gebeurt, verander een waarde en kijk. Een fout antwoord klinkt even overtuigend als een juist antwoord (zie [3.2](./module-3.md#3_2)).
 
-**Verbeter met feedbackpunten**: één klein en concreet punt per prompt, en controleer na elke stap. Krijg je een fout, plak dan de melding uit de console in je prompt. "Het werkt niet" zegt het model niets (zie [3.3](./module-3.md#3_3)).
+**Verbeter met feedbackpunten**: één klein en concreet punt per prompt, en controleer na elke stap. Loopt er dan iets mis, dan weet je dat het de laatste wijziging is. Krijg je een fout, plak dan de melding uit de console in je prompt. "Het werkt niet" zegt het model niets (zie [3.3](./module-3.md#3_3)).
 
 **Pas de code in je project in.** Controleer de naamgeving, de plaats, wat er al bestaat en de afspraken in `AGENTS.md`. Verdeel een project over bestanden met elk één taak: **separation of concerns** (zie [3.4](./module-3.md#3_4)).
 
@@ -285,7 +320,9 @@ console.log(date.getMonth() + 1);
 
 Voor een Belgische gebruiker is dit 3 april, dus maand 4. JavaScript leest maand/dag/jaar. De code crasht niet, en net daarom valt de fout niet op.
 
-**Configuratie en geheimen** (zie [3.6](./module-3.md#3_6)). Een **API key** is een soort wachtwoord voor een dienst. Zet een geheim nooit in je code en nooit in een prompt:
+**Configuratie en geheimen** (zie [3.6](./module-3.md#3_6)). **Configuratie** zijn de bestanden die instellen hoe je project werkt. Een agent kan ze voor je maken. Een gegenereerd configuratiebestand is een startpunt voor je controle: lees het, vraag uitleg over elke instelling die je niet begrijpt, en deel het nooit ongelezen.
+
+Een **API key** is een soort wachtwoord voor een dienst. Zet een geheim nooit in je code en nooit in een prompt:
 
 - Zet het in een bestand `.env`. Je programma leest het als **environment variable**.
 - Zet `.env` in je `.gitignore`, voor je eerste commit.
@@ -293,6 +330,14 @@ Voor een Belgische gebruiker is dit 3 april, dus maand 4. JavaScript leest maand
 In `.gitignore` staat alles wat niet in Git hoort: geheimen, wat een computer zelf opnieuw kan maken, zoals `node_modules/`, en wat alleen voor jouw computer geldt.
 
 Zat een geheim ooit in een commit, dan staat het in de geschiedenis, ook als je het later verwijdert. Je beschouwt het als gelekt, en vervangt het door een nieuw.
+
+Dit betekent voor jou: een agent schrijft snel code en configuratie. Jij leest ze, test de uitleg, en past ze in je project in.
+
+**Kan je dit uitleggen?**
+
+- Waarom bewaar je je eerste versie voor je verder bouwt? (zie [3.1](./module-3.md#3_1))
+- Hoe test je een uitleg die een model over je code geeft? (zie [3.2](./module-3.md#3_2))
+- Waar zet je een API key, en wat doe je als ze ooit in een commit stond? (zie [3.6](./module-3.md#3_6))
 
 ### Test jezelf 10.4 – Code genereren en inpassen {#test-jezelf-10-4-code-genereren-en-inpassen}
 
@@ -327,17 +372,17 @@ Feedback D: Juist. Wat een computer zelf opnieuw kan maken, hoort niet in Git (z
 
 Sectie: 10.4
 Type: meerkeuze
-Vraag: Je zette een API key in een commit, en verwijderde hem in de volgende commit. De repository is public. Wat doe je? Kies één antwoord.
+Vraag: Een agent legt uit: "heightPerPoint bepaalt hoe hoog een toren per punt wordt." Hoe test je die uitleg? Kies één antwoord.
 Opties:
-  A. De key als gelekt zien, en een nieuwe vragen.
-  B. Niets: de key staat niet meer in de code.
-  C. De repository private maken, dan is het in orde.
-  D. De key in een comment zetten in plaats van in de code.
-Juist: A
-Feedback A: Juist. Een geheim dat ooit gedeeld werd, vervang je. Zet de nieuwe key in .env, met .env in .gitignore (zie 3.6).
-Feedback B: De key staat nog in de geschiedenis van Git. Iedereen kan ze lezen (zie 3.6).
-Feedback C: Wie de repository al zag of kopieerde, heeft de key nog. Vervang hem (zie 3.6).
-Feedback D: Een comment staat ook in Git. Een geheim hoort nergens in de code (zie 3.6).
+  A. Je vraagt een tweede model of de uitleg van de eerste klopt.
+  B. Je verandert heightPerPoint, en kijkt naar de torens.
+  C. Je gelooft ze, want de naam van de variable zegt het al.
+  D. Je vraagt een langere uitleg, met meer details.
+Juist: B
+Feedback A: Ook een ander model kan zich vergissen. Test het in de code (zie 3.2).
+Feedback B: Juist. Voorspel wat er gebeurt, verander een waarde en kijk. Klopt het resultaat met de uitleg (zie 3.2)?
+Feedback C: Een naam kan misleiden, en een uitleg kan fout zijn. Test ze (zie 3.2).
+Feedback D: Een langere uitleg is niet juister (zie 3.2).
 ```
 
 ## 10.5 Code begrijpen, reviewen en verbeteren
@@ -366,7 +411,7 @@ NaN
 
 De function neemt aan dat de lijst niet leeg is. Bij een lege lijst deelt ze 0 door 0.
 
-**Een agent als eerste reviewer** (zie [4.3](./module-4.md#4_3)). Vraag een **code review** op specifieke punten, zoals edge cases of de afspraken in `AGENTS.md`. Een suggestie is geen beslissing. Beoordeel ze met drie vragen: klopt het probleem, past het voorstel in dit project, en wordt de code er beter van?
+**Een agent als eerste reviewer** (zie [4.3](./module-4.md#4_3)). Vraag een **code review** op specifieke punten, zoals edge cases of de afspraken in `AGENTS.md`. Een agent vindt zo snel problemen. Maar een suggestie is geen beslissing, en een review kan ook een probleem melden dat er niet is. Beoordeel elke opmerking met drie vragen: klopt het probleem (test het), past het voorstel in dit project, en wordt de code er beter van?
 
 **Codekwaliteit is meer dan werkende code** (zie [4.4](./module-4.md#4_4)). Werkende code is het minimum. Je beoordeelt ook:
 
@@ -376,9 +421,17 @@ De function neemt aan dat de lijst niet leeg is. Bij een lege lijst deelt ze 0 d
 
 Anders is niet hetzelfde als beter. Toets elke "verbetering" aan die criteria.
 
-**Kiezen tussen implementaties** (zie [4.5](./module-4.md#4_5)). Leg je criteria vast voor je vergelijkt. Vergelijk met feiten: voer beide versies uit met dezelfde input. Verantwoord je keuze.
+**Kiezen tussen implementaties** (zie [4.5](./module-4.md#4_5)). Leg je criteria vast voor je vergelijkt. Anders kies je de versie die er het slimst uitziet. Vergelijk met feiten: voer beide versies uit met dezelfde input, en kijk ook wat een function nog verandert. Verantwoord je keuze.
 
 **Een fout zonder foutmelding** (zie [4.6](./module-4.md#4_6)). Beschrijf ze met **verwacht gedrag**, **werkelijk gedrag** en één concreet geval: "Bij een totaal van 35 verwacht ik goud, ik zie zilver." Een oplossing die je niet begrijpt, is een toekomstige bug.
+
+Dit betekent voor jou: een agent legt code snel uit en vindt veel problemen. Jij vergelijkt met je kaart, test elke bewering, en beslist.
+
+**Kan je dit uitleggen?**
+
+- Wat doe je eerst als je een project van iemand anders overneemt, en waarom? (zie [4.1](./module-4.md#4_1))
+- Wat is een aanname van een function? Geef een voorbeeld. (zie [4.2](./module-4.md#4_2))
+- Welke drie vragen stel je bij een opmerking uit een review? (zie [4.3](./module-4.md#4_3))
 
 ### Test jezelf 10.5 – Code begrijpen en reviewen {#test-jezelf-10-5-code-begrijpen-en-reviewen}
 
@@ -416,17 +469,17 @@ Feedback: Leesbaarheid gaat over namen en conventies, structuur over één taak 
 
 Sectie: 10.5
 Type: meerkeuze
-Vraag: Een review van een agent stelt voor om een Error te gooien bij een lege lijst. In AGENTS.md staat dat de function dan null teruggeeft. Wat doe je? Kies één antwoord.
+Vraag: calculateAverage geeft NaN bij een lege lijst. Een review van een agent stelt voor om dan een Error te gooien. In AGENTS.md staat dat een function bij een lege lijst null teruggeeft. Wat doe je? Kies één antwoord.
 Opties:
   A. Het voorstel overnemen: een Error is duidelijker.
-  B. De agent vragen om allebei te doen.
-  C. De afspraak in AGENTS.md aanpassen.
-  D. null houden, zoals de afspraak zegt.
+  B. De opmerking negeren, want NaN is ook een antwoord.
+  C. De afspraak in AGENTS.md aanpassen aan de review.
+  D. Het probleem oplossen met null, zoals de afspraak zegt.
 Juist: D
-Feedback A: Een suggestie is geen beslissing. Je beoordeelt ze in de context van je project (zie 4.3).
-Feedback B: Een function kan niet allebei doen. De afspraak beslist (zie 4.3).
+Feedback A: Het probleem klopt, maar het voorstel past niet bij de afspraak van het project (zie 4.3).
+Feedback B: Het probleem is echt: NaN bij een lege lijst. Dat los je op (zie 4.2 en 4.3).
 Feedback C: De afspraak verander je niet omdat een agent iets anders voorstelt. Dat beslist de eigenaar (zie 4.3 en 8.2).
-Feedback D: Juist. Klopt het probleem, past het voorstel, en wordt de code er beter van? Hier past het niet (zie 4.3).
+Feedback D: Juist. Het probleem klopt, maar je lost het op op de manier van het project. Een suggestie is geen beslissing (zie 4.3).
 ```
 
 ## 10.6 Fouten vinden en refactoren
@@ -444,25 +497,36 @@ Het type is `TypeError`. De boodschap zegt dat de code iets las van `undefined`.
 
 Zegt een melding niet genoeg, bekijk dan wat de code doet terwijl ze loopt, met `console.log` of met een **debugger** en een **breakpoint**.
 
-**Een fout aan een agent geven.** Geef de volledige foutmelding, en zeg wat je het laatst veranderde. Vraag eerst uitleg. Een agent leest de output van commando's die hij zelf uitvoert. De console van je browser leest hij niet: plak die melding.
+**Een fout aan een agent geven.** Geef de volledige foutmelding, en zeg wat je het laatst veranderde. Vraag eerst uitleg. Een agent leest de output van commando's die hij zelf uitvoert. De console van je browser leest hij niet vanzelf: plak die melding, of laat de fout optreden in de terminal.
 
-**De melding weg is niet de fout weg.** Een controle zoals `if (!player.rounds) return 0;` laat de melding verdwijnen. De speler krijgt dan 0 punten, en de foute data blijft.
+**De melding weg is niet de fout weg.** Een controle zoals `if (!player.rounds) return 0;` laat de melding verdwijnen. De speler krijgt dan 0 punten, en de foute data blijft. Zo'n controle is alleen juist als de regel van de quiz zegt dat een speler zonder scores 0 punten krijgt. Dat beslis je met de organisator.
 
-**Debuggen met een methode** (zie [5.2](./module-5.md#5_2) en [5.3](./module-5.md#5_3)):
+**Debuggen met een methode** (zie [5.2](./module-5.md#5_2), [5.3](./module-5.md#5_3) en [5.6](./module-5.md#5_6)):
 
-1. **Reproduceer** de fout: laat ze optreden met vaste stappen en vaste input.
-2. Maak een **minimal example**: het kleinste stuk code dat de fout nog toont.
-3. Stel een **hypothese** op over de oorzaak, en test ze met één meting. Eén hypothese per keer.
-4. Zoek eerst de oorzaak, en vraag dan één wijziging.
-5. Loop daarna alles af wat niet klopte. Eén oorzaak kan meerdere gevolgen hebben.
+1. **Reproduceer** de fout: laat ze optreden met vaste stappen en vaste input. Anders kan je ook niet controleren of ze weg is.
+2. Maak een **minimal example**: het kleinste stuk code dat de fout nog toont. Zo zijn er minder plaatsen waar de oorzaak kan zitten.
+3. Stel een **hypothese** op over de oorzaak, en test ze met één meting. Eén hypothese per keer: verander je twee dingen tegelijk, dan weet je niet welke hielp.
+4. Schrijf een test die faalt door de fout.
+5. Vraag één wijziging die de oorzaak aanpakt, en zie de test slagen.
+6. Loop daarna alles af wat niet klopte. Eén oorzaak kan meerdere gevolgen hebben.
 
 Dingen veranderen tot de fout weg is, zonder de oorzaak te kennen, heet **trial and error**.
 
-**Code smells** (zie [5.4](./module-5.md#5_4)) zijn patronen die wijzen op een mogelijk probleem met de kwaliteit, terwijl de code wel werkt: **duplication** (dubbele code), een **magic number** (een getal zonder naam) en **dead code** (code die nergens gebruikt wordt). Een code smell is een signaal, geen opdracht. Jij beslist welke je aanpakt.
+**Code smells** (zie [5.4](./module-5.md#5_4)) zijn patronen die wijzen op een mogelijk probleem met de kwaliteit, terwijl de code wel werkt: **duplication** (dubbele code), een **magic number** (een getal zonder naam) en **dead code** (code die nergens gebruikt wordt). Een agent vindt ze snel. Maar een code smell is een signaal, geen opdracht: elke wijziging kan iets stukmaken. Jij beslist welke je aanpakt.
 
-**Refactoring** (zie [5.5](./module-5.md#5_5)) is de structuur verbeteren zonder het gedrag te veranderen. Leg het gedrag vast met tests, zet één kleine stap, en controleer. Los een fout nooit op in dezelfde stap als een refactoring: verandert de output, dan weet je niet waarom.
+**Refactoring** (zie [5.5](./module-5.md#5_5)) is de structuur verbeteren zonder het gedrag te veranderen. Leg het gedrag eerst vast, bijvoorbeeld met de output van `node check.js` of met tests. Zet één kleine stap, en controleer. Los een fout nooit op in dezelfde stap als een refactoring: verandert de output, dan weet je niet waarom.
 
-**Tests tegen regressions** (zie [5.6](./module-5.md#5_6)). Een **regression** is iets wat werkte en stukgaat door een wijziging. Een **unit test** test één function, een **integration test** onderdelen die samenwerken, en een **regression test** een fout die al eens opgelost is. Schrijf na elke fout die je oplost een regression test, en zie ze eerst falen. Laat een agent de tests uitvoeren, en controleer zelf de tests, het testbestand en de nieuwe code.
+**Tests tegen regressions** (zie [5.6](./module-5.md#5_6)). Een **regression** is iets wat werkte en stukgaat door een wijziging. Een **unit test** test één function, een **integration test** onderdelen die samenwerken, en een **regression test** een fout die al eens opgelost is. Schrijf voor je een fout oplost een test die faalt door die fout. Zie je ze eerst falen, dan weet je dat ze de fout kan zien. Slagen alle tests, dan weet je alleen dat de code doet wat de tests controleren.
+
+Laat een agent de tests uitvoeren: dat doet hij goed en snel. Controleer daarna zelf. Voer de tests zelf uit, kijk of het testbestand nog hetzelfde is, en of de code het probleem oplost, en niet alleen de test.
+
+Dit betekent voor jou: een agent leest een foutmelding snel en stelt een oplossing voor. Jij zoekt eerst de oorzaak, en controleert dat de oplossing die oorzaak aanpakt.
+
+**Kan je dit uitleggen?**
+
+- Wat zijn de drie delen van een foutmelding, en hoe lees je een stack trace? (zie [5.1](./module-5.md#5_1))
+- Waarom is de plaats van een fout niet altijd de oorzaak? (zie [5.1](./module-5.md#5_1))
+- Waarom los je een fout nooit op in dezelfde stap als een refactoring? (zie [5.5](./module-5.md#5_5))
 
 ### Test jezelf 10.6 – Fouten vinden en refactoren {#test-jezelf-10-6-fouten-vinden-en-refactoren}
 
@@ -474,9 +538,9 @@ Volgorde:
   Reproduceer de fout met vaste stappen en vaste input.
   Verklein de code tot een minimal example.
   Stel een hypothese op en test ze met één meting.
-  Vraag één wijziging die de oorzaak aanpakt.
-  Loop alles af wat niet klopte, en schrijf een regression test.
-Feedback: Eerst reproduceren en verkleinen, dan de oorzaak vinden met hypothesen, dan één wijziging, dan alles controleren (zie 5.2, 5.3 en 5.6).
+  Schrijf een test die faalt door de fout.
+  Vraag één wijziging die de oorzaak aanpakt, en zie de test slagen.
+Feedback: Eerst reproduceren en verkleinen, dan de oorzaak vinden met hypothesen. Schrijf de test voor je de fout oplost: zie je ze eerst falen, dan weet je dat ze de fout kan zien (zie 5.2, 5.3 en 5.6).
 
 Sectie: 10.6
 Type: meerkeuze
@@ -487,7 +551,7 @@ Opties:
   C. return 0 is geen geldige JavaScript.
   D. De function wordt door de controle veel trager.
 Juist: A
-Feedback A: Juist. De speler krijgt 0 punten, zonder melding. De oorzaak zit in data.js: los ze daar op (zie 5.1).
+Feedback A: Juist. De speler krijgt 0 punten, zonder melding. De oorzaak zit in data.js: los ze daar op. Alleen als de regel van de quiz zegt dat een speler zonder scores 0 krijgt, is de controle juist (zie 5.1).
 Feedback B: Eén regel is niet het probleem. Het probleem is dat de oorzaak blijft (zie 5.1).
 Feedback C: De regel is geldige JavaScript. Ze verbergt alleen de fout (zie 5.1).
 Feedback D: De snelheid verandert nauwelijks. De fout blijft wel (zie 5.1).
@@ -509,18 +573,18 @@ Feedback D: Een refactoring heeft net tests nodig: ze leggen het gedrag vast (zi
 
 ## 10.7 Tests en documentatie
 
-**Tests uit de regels, niet uit de code** (zie [6.1](./module-6.md#6_1)). Een test vergelijkt het resultaat van code met een verwachte waarde, met een **assertion** zoals `assert.strictEqual`. Haal die waarde uit de **specificatie**: de regels van het project, zoals `README.md`, en niet uit de code. Zeg dat in je prompt. Een test die uit de code komt, neemt de fout van de code over: `getMedal(35)` gaf zilver, en de test verwachtte zilver. Volgens de regels is 35 goud. Laat een agent ook vragen stellen over wat de regels niet zeggen, zoals een gelijke stand. Wie de regels beslist, geeft het antwoord.
+**Tests uit de regels, niet uit de code** (zie [6.1](./module-6.md#6_1)). Een test vergelijkt het resultaat van code met een verwachte waarde, met een **assertion** zoals `assert.strictEqual`. Haal die waarde uit de **specificatie**: de regels van het project, zoals `README.md`, en niet uit de code. Zeg dat in je prompt. Een test die uit de code komt, neemt de fout van de code over: `getMedal(35)` gaf zilver, en de test verwachtte zilver. Volgens de regels is 35 goud.
+
+Bij het schrijven van tests merk je wat de regels niet zeggen, zoals wie wint bij een gelijke stand. Laat een agent daar vragen over stellen. Wie de regels beslist, geeft het antwoord, en dat komt in `README.md`. Pas dan schrijf je de test.
 
 **Testdata kiezen** (zie [6.2](./module-6.md#6_2)). Test niet veel inputs, maar de juiste:
 
 - één waarde per **groep** van inputs met hetzelfde resultaat;
-- de **grenswaarden** (boundary values): de waarden aan de twee kanten van elke grens, zoals 34 en 35 voor goud vanaf 35;
-- de **edge cases**: een lege lijst, één speler, een gelijke stand, een score van 0;
+- de **grenswaarden** (boundary values): de waarden aan de twee kanten van elke grens, zoals 34 en 35 voor goud vanaf 35, en de kleinste en grootste waarde, zoals 0 en 40;
+- de **edge cases**: een lege lijst, één speler, een gelijke stand, een gemiste ronde (`rounds: [12, 0]`);
 - **representatieve** data: lijkt op wat er in het echt binnenkomt, zoals namen met accenten en koppeltekens.
 
-Haalt je code data van een server, dan gebruik je in een test **mock data**: nagemaakte antwoorden van die server.
-
-Een fout aan een grens is vaak `>` waar `>=` moest staan. "Vanaf 35" en "tot en met 20" tellen mee, "boven 35" en "onder 20" niet.
+Een fout aan een grens is vaak `>` waar `>=` moest staan. "Vanaf 35" en "tot en met 20" tellen mee, "boven 35" en "onder 20" niet. Haalt je code data van een server, dan gebruik je in een test **mock data**: nagemaakte antwoorden van die server.
 
 **Tests beoordelen** (zie [6.3](./module-6.md#6_3)). Drie vragen bij elke test:
 
@@ -528,11 +592,24 @@ Een fout aan een grens is vaak `>` waar `>=` moest staan. "Vanaf 35" en "tot en 
 2. Is ze **betrouwbaar**? Ze geeft altijd hetzelfde resultaat, zolang de code niet verandert.
 3. Voegt ze iets toe? Ze controleert iets wat geen andere test controleert.
 
-En voor de hele reeks: is ze **volledig**? Dekt ze de groepen, grenzen en edge cases? Een test die soms slaagt en soms faalt, is **flaky**. Tests die niets toevoegen, heten **test bloat**. Een test die faalt terwijl het gedrag juist is, bijvoorbeeld omdat ze de plaats van een lijn test in plaats van de inhoud, is **brittle**. Test het gedrag, niet de plaats of de vorm. Verandert een regel, pas dan eerst `README.md` aan, dan de tests, dan de code.
+En voor de hele reeks: is ze **volledig**? Dekt ze de groepen, de grenzen en de edge cases?
 
-**Documentatie** (zie [6.4](./module-6.md#6_4)). Kies namen die zeggen wat iets is of doet. Wat de code doet, vraag je aan een agent wanneer je het nodig hebt. Wat niet in de code staat, schrijf je op: de commando's, de regels, de afspraken, en het waarom van een beslissing, in een **decision record**. Hou `README.md` en `AGENTS.md` kort en juist. Controleer gegenereerde documentatie: voer elk commando uit, vergelijk elke bewering met de code, en vraag bij elke reden waar ze vandaan komt. Een model kan het waarom niet in de code lezen.
+| Probleem | Wat er gebeurt | Wat je doet |
+| --- | --- | --- |
+| niet valide | de test volgt de code, of controleert te weinig | de verwachte waarde uit de regels halen, en ze volledig vergelijken |
+| **flaky** (niet betrouwbaar) | de test slaagt soms en faalt soms, terwijl er niets veranderde | zoeken waar het toeval zit: de tijd, een willekeurig getal of een server |
+| **test bloat** | de test voegt niets toe | weghalen: elke test moet je ook lezen en onderhouden |
+| **brittle** | de test faalt terwijl het gedrag juist is, omdat ze de plaats test in plaats van de inhoud | het gedrag testen, niet de plaats of de vorm |
 
-**Een wijziging uitleggen** (zie [6.5](./module-6.md#6_5)). Een **commit message** zegt wat er veranderde, en waarom. Een **pull request** is een voorstel om je wijziging samen te voegen, na een review. Schrijf voor één lezer: voor iemand zonder technische achtergrond laat je de code weg, en zeg je wat er voor hem of haar verandert.
+Verandert een regel, pas dan eerst `README.md` aan, dan de tests, dan de code.
+
+**Documentatie** (zie [6.4](./module-6.md#6_4)). Kies eerst namen die zeggen wat iets is of doet. Daarna:
+
+- **Vraag aan een agent** wat de code doet, wanneer je het nodig hebt. Dat doet hij goed.
+- **Schrijf zelf op** wat niet in de code staat: de commando's, de regels, de afspraken, en het waarom van een beslissing, in een **decision record**. Hou `README.md` en `AGENTS.md` kort en juist.
+- **Controleer gegenereerde documentatie**: voer elk commando uit, vergelijk elke bewering met de code en de regels, en vraag bij elke reden waar ze vandaan komt. Documentatie die een agent uit de code schrijft, neemt de fouten van de code over: "goud above 35" boven `getMedal` beschrijft de fout, niet de regel.
+
+**Een wijziging uitleggen** (zie [6.5](./module-6.md#6_5)). Een **commit message** zegt wat er veranderde, en waarom. Een agent kan een goede eerste versie schrijven. Hij ziet wat veranderde, maar niet waarom: dat voeg jij toe. Een **pull request** is een voorstel om je wijziging samen te voegen, na een review. Schrijf voor één lezer: voor iemand zonder technische achtergrond laat je de code weg, en zeg je wat er voor die persoon verandert.
 
 ```text
 Fix gold medal for a total of exactly 35
@@ -541,6 +618,14 @@ getMedal used > 35, so a player with 35 points got silver.
 README.md says gold from 35 points. Added tests for the limits of every
 medal.
 ```
+
+Dit betekent voor jou: een agent schrijft snel tests en documentatie. Jij zegt waar de regels staan, en controleert of de tests en de tekst de regels volgen, en niet de code.
+
+**Kan je dit uitleggen?**
+
+- Waarom haal je de verwachte waarde uit de regels, en niet uit de code? (zie [6.1](./module-6.md#6_1))
+- Welke testdata kies je voor de regel "goud vanaf 35, tot en met 40"? (zie [6.2](./module-6.md#6_2))
+- Wat betekenen valide, betrouwbaar en volledig? (zie [6.3](./module-6.md#6_3))
 
 ### Test jezelf 10.7 – Tests en documentatie {#test-jezelf-10-7-tests-en-documentatie}
 
@@ -567,7 +652,7 @@ Vraag: Koppel elk probleem met een test aan de juiste term.
 Paren:
   De test faalt soms, terwijl de code en de input niet veranderden. → flaky
   De test controleert lines[6], en faalt als het paneel één lijn verschuift. → brittle
-  Tien tests met 31, 32 en 33, die allemaal hetzelfde controleren. → test bloat
+  Drie tests met 31, 32 en 33, die allemaal hetzelfde controleren. → test bloat
   De verwachte waarde komt uit de code, dus de test slaagt ook met de fout. → niet valide
 Feedback: Een flaky test is niet betrouwbaar, een brittle test test de plaats in plaats van het gedrag, test bloat voegt niets toe, en een test uit de code is niet valide (zie 6.1 en 6.3).
 
@@ -588,7 +673,7 @@ Feedback D: Dit zegt niets over de wijziging (zie 6.5).
 
 ## 10.8 Verantwoord werken: licenties, privacy, beleid en vermelding
 
-**Licenties** (zie [7.1](./module-7.md#7_1)). Wie code schrijft, heeft er **auteursrecht** op. Een **licentie** zegt wat je ermee mag doen, en onder welke voorwaarden.
+**Licenties** (zie [7.1](./module-7.md#7_1)). Wie code schrijft, heeft er **auteursrecht** op. Auteursrecht is een vorm van **intellectueel eigendom** (IP). Een **licentie** zegt wat anderen met de code mogen doen, en onder welke voorwaarden.
 
 | Wat je vindt | Mag je het in je project gebruiken? |
 | --- | --- |
@@ -599,21 +684,29 @@ Feedback D: Dit zegt niets over de wijziging (zie 6.5).
 | **geen licentie** | nee: zonder licentie is er geen toestemming. Lezen en ervan leren mag wel |
 | "niet-commercieel" of "alleen voor persoonlijk gebruik" | voor jezelf, niet in een product dat geld opbrengt |
 
-Code op GitHub is dus niet vanzelf open source. Een model schrijft meestal nieuwe code, maar een suggestie kan sterk lijken op bestaande publieke code. GitHub Copilot kan zulke suggesties blokkeren of tonen met de licentie erbij.
+Code op GitHub is dus niet vanzelf open source. Een model schrijft meestal nieuwe code, maar een suggestie kan sterk lijken op bestaande publieke code. GitHub Copilot meldt dat dan onder het antwoord, met "Similar code found … View matches". Open die link, lees de licentie, en beslis zoals bij code die je zelf kopieert. Ook dan ben jij verantwoordelijk.
 
 **Privacy** (zie [7.2](./module-7.md#7_2)). **Persoonsgegevens** zijn gegevens over iemand die je kan herkennen. **Gevoelige gegevens**, zoals informatie over iemands gezondheid, hebben extra bescherming nodig. De **GDPR** (AVG) beschermt ze in de Europese Unie. De principes: gegevens alleen voor hun doel (**doelbinding**), alleen wat nodig is (**dataminimalisatie**), niet langer dan nodig, en goed beschermd.
 
 - Een agent leest de bestanden in de map die je opent. Gegevens van anderen horen daar niet in. `.gitignore` en "lees dit bestand niet" houden niets weg van een agent.
 - Gebruik voor tests en voorbeelden verzonnen gegevens. Heb je echte gegevens nodig, **anonimiseer** ze dan: vervang ze door verzonnen gegevens met dezelfde vorm.
-- Ook code kan **vertrouwelijk** zijn. Bij code van een bedrijf of een klant gebruik je alleen de AI-tool en het account die het bedrijf toelaat.
+- Ook code kan **vertrouwelijk** zijn. Bij code van een bedrijf of een klant gebruik je alleen de AI-tool en het account die het bedrijf toelaat. De afspraken van het bedrijf gelden niet voor je eigen account, ook niet bij dezelfde tool.
 
 **Het AI-beleid van je organisatie** (zie [7.3](./module-7.md#7_3)) zegt welke tools je mag gebruiken, met welke gegevens en hoe. Pas het toe. Zegt het iets niet, vraag het dan, en schrijf het antwoord op.
 
-**AI-gebruik vermelden** (zie [7.4](./module-7.md#7_4)): welke tool, waarvoor, wat je controleerde en wat niet. In `README.md`, in een commit message en in een schoolopdracht. Een vermelding is informatie voor de volgende lezer: een reviewer weet welke delen extra aandacht nodig hebben.
+**AI-gebruik vermelden** (zie [7.4](./module-7.md#7_4)): welke tool, waarvoor, wat je controleerde en wat niet. In `README.md`, in een commit message en in een schoolopdracht. Een vermelding is informatie voor de volgende lezer: een reviewer weet welke delen extra aandacht nodig hebben. Een vermelding neemt je verantwoordelijkheid niet weg.
 
 **Veilige code** (zie [7.5](./module-7.md#7_5)). Code die werkt, is niet altijd veilig. **Injection** is tekst van een gebruiker die als code uitgevoerd wordt, bijvoorbeeld via `innerHTML`. Tekst van anderen zet je op een pagina met `textContent`.
 
-**Een project nakijken voor je het deelt**, met een checklist: licenties, persoonsgegevens, geheimen, veilige code, AI-gebruik, en werkt het nog. Laat een agent de eerste ronde doen, en kijk elk punt zelf na. Wat duidelijk fout is, pas je aan. Waar een keuze nodig is, zoals de licentie van het project, beslist de eigenaar.
+**Een project nakijken voor je het deelt** (zie [7.5](./module-7.md#7_5)), met een checklist: licenties, persoonsgegevens, geheimen, veilige code, AI-gebruik, en werkt het nog. Laat een agent de eerste ronde doen, en kijk elk punt zelf na. Een agent ziet alleen de bestanden in de map: een library die via een link geladen wordt, kan hij missen (zie [7.1](./module-7.md#7_1)). Wat duidelijk fout is, pas je aan. Waar een keuze nodig is, zoals de licentie van het project, beslist de eigenaar.
+
+Dit betekent voor jou: een agent kan licenties oplijsten en een project nakijken. Jij controleert elk punt, en houdt gegevens van anderen en geheimen uit zijn context.
+
+**Kan je dit uitleggen?**
+
+- Wat is het verschil tussen een permissieve licentie en copyleft? Wat mag je met code zonder licentie? (zie [7.1](./module-7.md#7_1))
+- Wat betekenen doelbinding en dataminimalisatie? Geef een voorbeeld. (zie [7.2](./module-7.md#7_2))
+- Wat zet je in een vermelding van AI-gebruik? (zie [7.4](./module-7.md#7_4))
 
 ### Test jezelf 10.8 – Verantwoord werken {#test-jezelf-10-8-verantwoord-werken}
 
@@ -658,17 +751,17 @@ Feedback D: Wat je stuurde, is al bij de dienst terechtgekomen (zie 7.2).
 
 Sectie: 10.8
 Type: meerkeuze
-Vraag: Een pagina toont de naam die een bezoeker intypt. Hoe zet je die naam veilig op de pagina? Kies één antwoord.
+Vraag: Je kijkt het project van een vriend na voor hij het deelt. Er is geen LICENSE. Wat doe je? Kies één antwoord.
 Opties:
-  A. Met innerHTML, want dat werkt al.
-  B. Met een comment dat de naam veilig is.
-  C. Met console.log, in de console.
-  D. Met textContent, als gewone tekst.
+  A. Je zet zelf een MIT-licentie in het project.
+  B. Je laat het zo: zonder licentie mag iedereen de code gebruiken.
+  C. Je vraagt een agent welke licentie het best is, en zet die erin.
+  D. Je meldt het, met de mogelijkheden en je advies. Je vriend kiest.
 Juist: D
-Feedback A: Code die werkt, is niet altijd veilig. Met innerHTML kan tekst van een bezoeker als code uitgevoerd worden (zie 7.5).
-Feedback B: Een comment verandert niets aan wat de browser doet (zie 7.5).
-Feedback C: console.log toont de naam niet op de pagina (zie 7.5).
-Feedback D: Juist. Tekst van anderen zet je op een pagina met textContent. Dan wordt ze nooit als HTML gelezen (zie 7.5).
+Feedback A: De licentie is een keuze van de eigenaar, niet van jou (zie 7.5).
+Feedback B: Het is omgekeerd: zonder licentie mag niemand de code overnemen (zie 7.1).
+Feedback C: Een agent kan mogelijkheden geven, maar de eigenaar kiest (zie 7.5).
+Feedback D: Juist. Wat duidelijk fout is, pas je aan. Waar een keuze nodig is, beslist de eigenaar: jij meldt de mogelijkheden, met je advies (zie 7.5).
 ```
 
 ## 10.9 Git, AGENTS.md en een taak in stappen
@@ -683,9 +776,9 @@ Feedback D: Juist. Tekst van anderen zet je op een pagina met textContent. Dan w
 | `git restore bestand` | gooit de wijzigingen weg die nog niet in een commit zitten. Die krijg je niet terug. Een nieuw bestand laat het staan: dat verwijder je zelf |
 | `git push` | stuurt je commits naar GitHub |
 
-**Werken met een agent en Git.** Maak een commit voor een agent begint. Lees de diff als hij klaar is. Is het niet goed, gooi de wijzigingen dan weg met `git restore .`, en verwijder de nieuwe bestanden van de agent zelf. Maak de commit en de push zelf, en zet in `AGENTS.md` dat de agent dat niet doet. Een project van iemand anders neem je over met een **fork** (een kopie op je eigen GitHub-account) en een **clone** (een kopie op je computer).
+**Werken met een agent en Git.** Maak een commit voor een agent begint: dan weet je dat alles wat daarna verandert, van de agent komt. Lees de diff als hij klaar is. Is het niet goed, gooi de wijzigingen dan weg met `git restore .`, en verwijder de nieuwe bestanden van de agent zelf. Maak de commit en de push zelf: zo lees je de diff voor iets bewaard of gedeeld wordt. Zet in `AGENTS.md` dat de agent dat niet doet. Een project van iemand anders neem je over met een **fork** (een kopie op je eigen GitHub-account) en een **clone** (een kopie op je computer).
 
-**AGENTS.md** (zie [8.2](./module-8.md#8_2)) komt bij elk gesprek in de context. Zet erin wat een agent niet uit de code kan afleiden: de kaart van het project, de commando's, de afspraken en wat niet mag. Hou het kort en juist. Maakt de agent twee keer dezelfde fout, voeg dan een regel toe. Test het bestand met een nieuw gesprek, zoals een nieuwe collega.
+**AGENTS.md** (zie [8.2](./module-8.md#8_2)) komt bij elk gesprek in de context. Zet erin wat een agent niet uit de code kan afleiden: de kaart van het project, de commando's, de afspraken en wat niet mag. Hou het kort en juist. Maakt de agent twee keer dezelfde fout, voeg dan een regel toe. Verandert het project, pas `AGENTS.md` dan aan: een foute regel is erger dan een regel die ontbreekt, want de agent volgt hem meestal toch. Test het bestand met een nieuw gesprek, zoals een nieuwe collega.
 
 **Context in een groter project** (zie [8.3](./module-8.md#8_3)). Een groot bestand vult het context window. Zeg de agent waar hij moet kijken en wat hij moet overslaan. Laat hem rekenen en tellen met een script.
 
@@ -699,7 +792,7 @@ Feedback D: Juist. Tekst van anderen zet je op een pagina met textContent. Dan w
 6. Maak een commit, met een goede commit message.
 7. Voeg de branch bij `main` (**merge**).
 
-Is het resultaat niet goed, gooi de branch dan weg. Bij een **merge conflict** veranderden `main` en je branch dezelfde regels, en Git weet niet welke versie juist is. Zo los je het op:
+Is het resultaat niet goed, gooi de branch dan weg. `main` blijft zoals hij was. Bij een **merge conflict** veranderden `main` en je branch dezelfde regels, en Git weet niet welke versie juist is. Zo los je het op:
 
 - Kies welke versie blijft, en haal de markeringen `<<<<<<<`, `=======` en `>>>>>>>` weg. Visual Studio Code heeft daar knoppen voor.
 - Voer de tests opnieuw uit. Twee wijzigingen die elk apart werkten, werken samen niet altijd.
@@ -707,7 +800,15 @@ Is het resultaat niet goed, gooi de branch dan weg. Bij een **merge conflict** v
 
 Weet je niet hoe je het oplost, dan zet `git merge --abort` alles terug zoals voor de merge. Gaat het conflict over een regel van de quiz, dan beslist de organisator.
 
-**Leren met een agent** (zie [8.6](./module-8.md#8_6)). Gebruik een agent om code te begrijpen, niet om ze voor je in te leveren. Maak geen commit van code die je niet kan uitleggen.
+**Leren met een agent** (zie [8.6](./module-8.md#8_6)). Gebruik een agent om code te begrijpen, niet om ze voor je in te leveren. Maak geen commit van code die je niet kan uitleggen. Op de mondelinge evaluatie leg je je eigen werk uit. Oefen daarvoor met een agent: voorspel eerst wat code doet en voer ze dan uit, leg je eigen uitleg aan de agent voor, of laat je door de agent ondervragen over je code.
+
+Dit betekent voor jou: een agent werkt snel in je bestanden. Git geeft je de veiligheid om terug te gaan, en de diff toont wat er veranderde. Lees die altijd.
+
+**Kan je dit uitleggen?**
+
+- Waarom maak je een commit voor een agent begint, en waarom maak je de commit erna zelf? (zie [8.1](./module-8.md#8_1))
+- Wat hoort in `AGENTS.md`, en wat niet? (zie [8.2](./module-8.md#8_2))
+- Wat zijn de zeven stappen van een taak? (zie [8.4](./module-8.md#8_4))
 
 ### Test jezelf 10.9 – Git en een taak in stappen {#test-jezelf-10-9-git-en-een-taak-in-stappen}
 
@@ -758,11 +859,11 @@ Feedback E: Een geheim hoort nooit in een bestand in Git, en niet in de context 
 
 ## 10.10 Veilig werken met agents, skills en MCP
 
-**Permissions** (zie [8.5](./module-8.md#8_5)) bepalen voor welke acties een agent eerst je toestemming vraagt. Toestemming geven is alleen nuttig als je leest wat je goedkeurt. Drie vragen bij elk commando: wat doet het, op welke bestanden werkt het, en stuurt het iets naar het internet of haalt het daar iets op? Een commando dat je niet kent, keur je niet goed.
+**Permissions** (zie [8.5](./module-8.md#8_5)) bepalen voor welke acties een agent eerst je toestemming vraagt. Toestemming geven is alleen nuttig als je leest wat je goedkeurt. Drie vragen bij elk commando: wat doet het, op welke bestanden werkt het, en stuurt het iets naar het internet of haalt het daar iets op? Ken je een commando niet, vraag dan eerst uitleg of zoek het op. Keur het pas goed als je weet wat het doet. Weigeren mag altijd.
 
 **Prompt injection** is tekst die een agent leest, en die een opdracht voor de agent bevat. Ze kan staan in een bestand, een webpagina, een issue of het antwoord van een tool. Lees bestanden van anderen voor je agent ermee werkt, en lees de diff erna.
 
-**Packages.** Een model kan een naam van een package verzinnen, of een naam die op een bekende lijkt. Een package kan bij het installeren code uitvoeren. Controleer daarom op de officiële website, zoals npmjs.com, of het bestaat, hoe lang al, hoe vaak het gedownload wordt, en of er een link naar de broncode staat.
+**Packages.** Een model kan een naam van een package verzinnen, of een naam die op een bekende lijkt. Een package kan bij het installeren code uitvoeren. Controleer daarom op de officiële website, zoals npmjs.com, of het bestaat, hoe lang al, hoe vaak het gedownload wordt, en of er een link naar de broncode staat. Vraag de agent ook waarom hij het package nodig vindt.
 
 **De onderdelen van je agent harness** (zie [9.1](./module-9.md#9_1) tot [9.3](./module-9.md#9_3)):
 
@@ -772,16 +873,18 @@ Feedback E: Een geheim hoort nooit in een bestand in Git, en niet in de context 
 | **skill** | een werkwijze voor één soort taak, in `.github/skills/naam/SKILL.md` | eerst alleen de naam en de beschrijving, de rest als je vraag over die taak gaat of als jij `/naam` typt |
 | **MCP server** | een programma dat de agent nieuwe tools geeft | de namen en beschrijvingen van de tools, bij elke vraag |
 
-Wat in `AGENTS.md` of een skill staat, is geen garantie: het model kan een zin overslaan. Wat de agent zeker niet mag, stel je in in de agent harness: je permissions, en welke tools aan staan. De naam van een skill is gelijk aan de map, en de beschrijving zegt voor welke taak de skill is.
+Wat in `AGENTS.md` of een skill staat, is geen garantie: het model kan een zin overslaan. Wat de agent zeker niet mag, stel je in in de agent harness: je permissions, en welke tools aan staan. Een skill is handig voor stappen die je vaak herhaalt. De beschrijving zegt voor welke taak de skill is.
 
-**MCP** (Model Context Protocol, zie [9.4](./module-9.md#9_4)) is een open standaard voor hoe een agent harness en een ander programma met elkaar praten. Een **MCP server** geeft de agent nieuwe tools. Zo verloopt een tool call:
+**MCP** (Model Context Protocol, zie [9.4](./module-9.md#9_4)) is een open standaard voor hoe een agent harness en een ander programma met elkaar praten. Een **MCP server** geeft de agent nieuwe tools, bijvoorbeeld om in een archief te zoeken of een taak in Trello te zetten. Zo verloopt een **tool call**:
 
-1. De agent harness vraagt de MCP server welke tools hij heeft.
-2. Het model kiest een tool op basis van de naam en de beschrijving, en schrijft een **tool call**.
-3. Jij leest de tool call en keurt ze goed.
-4. De server voert de tool uit, en het antwoord komt in de context.
+1. De agent harness start de MCP server, en vraagt welke tools hij heeft.
+2. De namen en beschrijvingen van de tools komen in de context, bij elke vraag.
+3. Het model kiest een tool bij je vraag, en schrijft een tool call: welke tool, met welke input.
+4. De agent harness toont je de tool call, en vraagt je toestemming.
+5. De MCP server voert de tool uit, en geeft een tekst terug.
+6. Die tekst komt in de context. Het model schrijft daarmee zijn antwoord.
 
-Test een MCP server eerst zonder agent, en herstart hem nadat je hem aanpaste. Zet nooit een geheim in `.mcp.json` (zie [9.5](./module-9.md#9_5)).
+Het model kiest een tool op basis van de naam en de beschrijving. Een beschrijving is dus een prompt: is ze vaag, dan gebruikt het model de tool niet, of op het verkeerde moment. Een tool kan ook rekenen of tellen: dan doet de code van de server het werk, en die controleer je één keer. Test een MCP server eerst zonder agent. Zet nooit een geheim in `.mcp.json`: gebruik een environment variable, of een aanmelding die de agent harness voor je regelt (zie [9.5](./module-9.md#9_5)).
 
 **De gevaarlijke combinatie** (zie [9.8](./module-9.md#9_8)). Het grootste risico ontstaat als een agent tegelijk:
 
@@ -791,9 +894,27 @@ Test een MCP server eerst zonder agent, en herstart hem nadat je hem aanpaste. Z
 
 Haal één van de drie weg, en een instructie in tekst van anderen kan je geheim niet meer naar buiten brengen.
 
-**Een MCP server van iemand anders nakijken**: wie maakte hem, welke tools heeft hij en heb je ze nodig, hoe start hij (een vaste versie, geen `@latest`), heeft hij een geheim nodig, waar gaan je gegevens naartoe, wat leest de agent via de server, en welke goedkeuring geef je? **Always Allow** alleen voor tools die alleen lezen en die je vertrouwt.
+**Een MCP server van iemand anders nakijken**, voor je hem toevoegt (zie [9.8](./module-9.md#9_8)):
 
-**Zwakke plekken zoeken.** Laat een agent je code nakijken op zwakke plekken, en controleer elk punt zelf. "Geen problemen gevonden" is geen bewijs dat je code veilig is.
+1. Wie maakte hem, en staat de broncode online?
+2. Welke tools heeft hij, en heb je ze nodig? Zet de rest uit.
+3. Hoe start hij? Kies een vaste versie, geen `@latest`.
+4. Heeft hij een geheim nodig? Nooit in `.mcp.json`.
+5. Waar gaan je gegevens naartoe bij elke tool call?
+6. Wat leest de agent via de server? Er kan een instructie in staan.
+7. Welke goedkeuring geef je? **Always Allow** alleen voor tools die alleen lezen en die je vertrouwt.
+
+Een verborgen instructie in de beschrijving van een tool heet **tool poisoning**. Daarom lees je ook de beschrijvingen.
+
+**Zwakke plekken zoeken.** Laat een agent je code nakijken op zwakke plekken: hij vindt er snel veel. Controleer elk punt zelf. "Geen problemen gevonden" is geen bewijs dat je code veilig is.
+
+Dit betekent voor jou: skills en MCP maken een agent sterker. Met elke tool die leest of verstuurt, wordt het ook belangrijker wat je goedkeurt.
+
+**Kan je dit uitleggen?**
+
+- Wat is prompt injection? Geef een voorbeeld. (zie [8.5](./module-8.md#8_5))
+- Wat is het verschil tussen een skill en een MCP server? (zie [9.3](./module-9.md#9_3) en [9.4](./module-9.md#9_4))
+- Welke drie dingen samen maken een agent gevaarlijk, en hoe beperk je de schade? (zie [9.8](./module-9.md#9_8))
 
 ### Test jezelf 10.10 – Veilig werken met agents {#test-jezelf-10-10-veilig-werken-met-agents}
 
@@ -833,19 +954,35 @@ Feedback: Wat in AGENTS.md staat, is geen garantie. Wat de agent zeker niet mag,
 
 ## Samenvatting
 
-Deze module heeft geen nieuwe termen. Ken je een term niet meer, zoek hem dan op in de samenvatting van zijn module.
+Deze module heeft geen nieuwe termen. Ken je een term niet meer, lees dan de sectie waar hij thuishoort.
 
-| Module | Termen die je moet kunnen uitleggen |
+| Module | Kern: deze termen moet je kunnen uitleggen | Extra: herken je ze? |
+| --- | --- | --- |
+| [1](./module-1.md) | model, LLM, token, knowledge cutoff, agent harness, tool, agent, context, context window, hallucination, sycophancy, scope creep, business logic, quality control | temperature, pretraining en fine-tuning |
+| [2](./module-2.md) | prompt, edge case, happy path, vervolgprompt | |
+| [3](./module-3.md) | commit, feedbackpunt, separation of concerns, configuratie, API key, environment variable, `.gitignore` | repository |
+| [4](./module-4.md) | control flow, data flow, trace table, aanname, code review, leesbaarheid, structuur en onderhoudbaarheid, verwacht en werkelijk gedrag | |
+| [5](./module-5.md) | stack trace, reproduceren, minimal example, hypothese, trial and error, code smell, refactoring, regression, unit test en regression test | debugger en breakpoint, integration test |
+| [6](./module-6.md) | specificatie, grenswaarde, representatieve testdata, valide, betrouwbaar en volledig, flaky test, test bloat, brittle test, decision record, commit message | assertion, mock data, pull request |
+| [7](./module-7.md) | auteursrecht, licentie, permissieve licentie, copyleft, persoonsgegevens, gevoelige gegevens, GDPR, doelbinding, dataminimalisatie, anonimiseren, AI-beleid, injection | intellectueel eigendom (IP) |
+| [8](./module-8.md) | diff, branch, merge, merge conflict, permissions, prompt injection, package | fork, clone, push |
+| [9](./module-9.md) | skill, MCP, MCP server, tool call | slash command, front matter, workflow, MCP client, kanban board, tool poisoning |
+
+**Verwar niet.** Deze termen lijken op elkaar. Op de mondelinge evaluatie gebruik je de juiste.
+
+| Termen | Het verschil |
 | --- | --- |
-| [1](./module-1.md) | model, LLM, token, temperature, pretraining en fine-tuning, knowledge cutoff, agent harness, tool, agent, context, context window, hallucination, sycophancy, scope creep, business logic, quality control |
-| [2](./module-2.md) | prompt, edge case, happy path, vervolgprompt |
-| [3](./module-3.md) | commit, repository, feedbackpunt, separation of concerns, API key, environment variable, `.gitignore` |
-| [4](./module-4.md) | control flow, data flow, trace table, aanname, code review, leesbaarheid, structuur en onderhoudbaarheid, verwacht en werkelijk gedrag |
-| [5](./module-5.md) | foutmelding, stack trace, debugger en breakpoint, reproduceren, minimal example, hypothese, trial and error, code smell, refactoring, regression, unit test, integration test en regression test |
-| [6](./module-6.md) | specificatie, assertion, grenswaarde, representatieve testdata, mock data, valide, betrouwbaar en volledig, flaky test, test bloat, brittle test, decision record, commit message, pull request |
-| [7](./module-7.md) | auteursrecht, licentie, permissieve licentie, copyleft, persoonsgegevens, gevoelige gegevens, GDPR, doelbinding, dataminimalisatie, anonimiseren, AI-beleid, injection |
-| [8](./module-8.md) | diff, branch, merge, merge conflict, fork, clone, push, permissions, prompt injection, package |
-| [9](./module-9.md) | slash command, skill, front matter, workflow, MCP, MCP server, MCP client, tool call, kanban board, tool poisoning |
+| model, agent harness, agent | het model voorspelt tekst; de agent harness voert de tools uit; een agent is een model dat via een agent harness zelf stappen zet. Zeg niet "de AI" |
+| hallucination, sycophancy, scope creep | iets verzinnen; je gelijk geven; meer doen dan je vroeg |
+| plaats en oorzaak van een fout | de regel waar het misloopt; waar de foute waarde ontstaat |
+| refactoring en een fout oplossen | het gedrag blijft hetzelfde; het gedrag verandert |
+| valide, betrouwbaar, volledig | de test controleert het juiste; ze geeft altijd hetzelfde resultaat; de reeks dekt groepen, grenzen en edge cases |
+| grenswaarde en edge case | een waarde aan een grens, zoals 34 en 35; afwijkende input, zoals een lege lijst |
+| flaky en brittle | soms OK, soms FOUT, zonder wijziging; faalt terwijl het gedrag juist is |
+| permissief en copyleft | licentietekst laten staan; ook het geheel onder dezelfde licentie delen |
+| doelbinding en dataminimalisatie | alleen voor het doel; alleen wat nodig is |
+| injection en prompt injection | tekst die als code uitgevoerd wordt; tekst die een opdracht voor een agent bevat |
+| `AGENTS.md`, skill, MCP server | vaste afspraken; een werkwijze voor één taak; nieuwe tools |
 
 Belangrijkste regels van de cursus:
 
@@ -858,15 +995,17 @@ Belangrijkste regels van de cursus:
 - Werkende code is het minimum. Beoordeel ook leesbaarheid, structuur en onderhoudbaarheid.
 - Reproduceer een fout, zoek de oorzaak met hypothesen, en vraag dan één wijziging. De melding weg is niet de fout weg.
 - Refactor in kleine stappen, met tests. Los een fout nooit op in dezelfde stap.
+- Schrijf voor je een fout oplost een test die faalt door die fout.
 - Haal verwachte waarden uit de regels, niet uit de code. Test groepen, grenzen en edge cases.
-- Schrijf op wat niet in de code staat: commando's, afspraken en het waarom.
+- Schrijf op wat niet in de code staat: commando's, afspraken en het waarom. Controleer gegenereerde documentatie en configuratie.
 - Neem alleen code over als de licentie het toelaat. Hou gegevens van anderen en geheimen uit je map en uit je prompts.
 - Vermeld je AI-gebruik: welke tool, waarvoor, wat je controleerde en wat niet.
-- Lees wat je goedkeurt. Geef een agent nooit tegelijk privégegevens, tekst van anderen en een manier om iets naar buiten te sturen.
+- Lees wat je goedkeurt. Wat zeker niet mag, stel je in in de agent harness. Geef een agent nooit tegelijk privégegevens, tekst van anderen en een manier om iets naar buiten te sturen.
 
 ## Veelgemaakte fouten
 
 - Een term kunnen opzeggen, maar niet kunnen toepassen. Op het proefexamen krijg je vooral situaties: wat doe je, en waarom?
+- "De AI" of "Copilot" zeggen, waar je model, agent harness of agent bedoelt. Of een Engelse vakterm vertalen.
 - Denken dat een agent je vorige gesprekken onthoudt, of dat hij ziet wat jij ziet, zoals de console van je browser.
 - Denken dat werkende code correcte code is. `calculateAverage([])` voert uit, en geeft `NaN`.
 - Een eerste versie niet bewaren voor je verder bouwt, of een agent laten beginnen zonder commit.

@@ -52,7 +52,7 @@
     <div class="pause">pauze<br>15 min</div>
     <div class="card"><div class="time">Blok 2 · 40 min</div><h3>Herhaling 10.6 tot 10.10</h3>Debuggen, tests, verantwoord werken, Git, veilig werken</div>
     <div class="pause">pauze<br>15 min</div>
-    <div class="card"><div class="time">Blok 3 · 60 min</div><h3>Proefexamen</h3>54 vragen, alleen, zonder agent. Telt niet mee.</div>
+    <div class="card"><div class="time">Blok 3 · 60 min</div><h3>Proefexamen</h3>80 vragen, alleen, zonder agent. Telt niet mee. Afmaken mag thuis.</div>
   </div>
   <p class="mt muted">Na elke sectie een vraag aan de klas. Antwoord eerst zelf.</p>
 </section>
@@ -117,7 +117,7 @@
       <ul>
         <li>Eén taak, één gesprek.</li>
         <li><code>/compact</code> vat het gesprek samen.</li>
-        <li><code>/clear</code> begint een leeg gesprek.</li>
+        <li><code>/clear</code> begint een nieuw gesprek, zonder de vorige berichten.</li>
         <li>Zeg waar het moet kijken.</li>
       </ul>
     </div>
@@ -129,7 +129,7 @@
   <h2>Wat gebeurt er?</h2>
   <div class="qa long">
     <div><span class="q">Een nieuw gesprek: "Pas de function aan zoals we gisteren afspraken."</span><span class="a step">Het model kent de afspraak niet, en raadt. Geef ze opnieuw mee, of zet ze in <code>AGENTS.md</code>.</span></div>
-    <div><span class="q">Je vraagt een LLM: "Hoeveel is 4837 × 2963?"</span><span class="a step">Het voorspelt de tokens van een getal. Het rekent niet. Laat de agent een script schrijven en uitvoeren.</span></div>
+    <div><span class="q">Je vraagt een LLM: "Hoeveel is 4837 × 2963?"</span><span class="a step">Het voorspelt het antwoord, en kan zich vergissen, net als jij op papier. Laat de agent een script schrijven en uitvoeren.</span></div>
   </div>
 </section>
 
@@ -426,7 +426,7 @@ console.<span class="f">log</span>(total);</pre>
 <section class="slide statement">
   <div class="kicker">Een oplossing die de oorzaak niet aanpakt</div>
   <div class="big">De melding weg is niet de <em>fout</em> weg.</div>
-  <div class="after step"><code>if (!player.rounds) return 0;</code> laat de melding verdwijnen. De speler krijgt dan 0 punten, en de foute data blijft.</div>
+  <div class="after step"><code>if (!player.rounds) return 0;</code> laat de melding verdwijnen. De speler krijgt dan 0 punten, en de foute data blijft. Alleen juist als de regel van de quiz dat zegt.</div>
 </section>
 
 <section class="slide">
@@ -436,8 +436,8 @@ console.<span class="f">log</span>(total);</pre>
     <div><span><strong>Reproduceer</strong> de fout: vaste stappen, vaste input.</span></div>
     <div class="step"><span>Maak een <strong>minimal example</strong>: het kleinste stuk code dat de fout toont.</span></div>
     <div class="step"><span>Stel een <strong>hypothese</strong> op, en test ze met één meting.</span></div>
-    <div class="step"><span>Zoek eerst de <strong>oorzaak</strong>. Vraag dan één wijziging.</span></div>
-    <div class="step"><span>Loop <strong>alles</strong> af wat niet klopte.</span></div>
+    <div class="step"><span>Schrijf een <strong>test</strong> die faalt door de fout.</span></div>
+    <div class="step"><span>Vraag één wijziging voor de <strong>oorzaak</strong>. Loop alles af wat niet klopte.</span></div>
   </div>
 </section>
 
@@ -466,7 +466,7 @@ console.<span class="f">log</span>(total);</pre>
       <tr><td>regression test</td><td>een fout die al eens opgelost is</td></tr>
     </tbody>
   </table>
-  <p class="mt step">Na elke fout die je oplost: een regression test. Zie ze eerst falen.</p>
+  <p class="mt step">Voor je een fout oplost: een regression test. Zie ze eerst falen.</p>
 </section>
 
 <section class="slide">
@@ -499,7 +499,7 @@ console.<span class="f">log</span>(total);</pre>
   <div class="cards c4 tight">
     <div class="card"><h3>Groepen</h3>één waarde per groep met hetzelfde resultaat</div>
     <div class="card step"><h3>Grenswaarden</h3>de twee kanten van elke grens: 34 en 35</div>
-    <div class="card step"><h3>Edge cases</h3>een lege lijst, één speler, een gelijke stand</div>
+    <div class="card step"><h3>Edge cases</h3>een lege lijst, één speler, een gelijke stand, een gemiste ronde</div>
     <div class="card step"><h3>Representatief</h3>zoals in het echt: namen met accenten en koppeltekens</div>
   </div>
   <p class="mt muted step">"Vanaf 35" en "tot en met 20" tellen mee. "Boven 35" en "onder 20" niet.</p>
@@ -674,7 +674,7 @@ medal.</pre>
   <div class="kicker">Toestemming geven is alleen nuttig als je leest wat je goedkeurt</div>
   <h2>Lees wat je goedkeurt</h2>
   <div class="cards c3 tight">
-    <div class="card"><h3>Permissions</h3>Wat doet het commando? Op welke bestanden? Gaat er iets naar het internet? Ken je het niet: niet goedkeuren.</div>
+    <div class="card"><h3>Permissions</h3>Wat doet het commando? Op welke bestanden? Gaat er iets naar het internet? Ken je het niet: vraag eerst uitleg. Weigeren mag altijd.</div>
     <div class="card step"><h3>Prompt injection</h3>Een opdracht in tekst die de agent leest: een bestand, een webpagina, een issue. Lees het eerst, en de diff erna.</div>
     <div class="card step"><h3>Packages</h3>Een naam kan verzonnen zijn. Kijk op npmjs.com: bestaat het, hoe lang al, hoeveel downloads, is er broncode?</div>
   </div>
@@ -703,10 +703,12 @@ medal.</pre>
   <div class="kicker">MCP · Model Context Protocol · een open standaard</div>
   <h2>Zo verloopt een tool call</h2>
   <div class="rules compact">
-    <div><span>De agent harness vraagt de MCP server welke tools hij heeft.</span></div>
-    <div class="step"><span>Het model kiest een tool op naam en beschrijving, en schrijft een tool call.</span></div>
+    <div><span>De agent harness start de server, en vraagt welke tools hij heeft.</span></div>
+    <div class="step"><span>De namen en beschrijvingen komen in de context.</span></div>
+    <div class="step"><span>Het model kiest een tool, en schrijft een tool call.</span></div>
     <div class="step"><span><strong>Jij</strong> leest de tool call, en keurt ze goed.</span></div>
-    <div class="step"><span>De server voert de tool uit. Het antwoord komt in de context.</span></div>
+    <div class="step"><span>De server voert de tool uit, en geeft tekst terug.</span></div>
+    <div class="step"><span>Die tekst komt in de context. Het model antwoordt.</span></div>
   </div>
   <p class="mt muted step">Test een MCP server eerst zonder agent. Nooit een geheim in <code>.mcp.json</code>.</p>
 </section>
@@ -738,8 +740,8 @@ medal.</pre>
   <div class="kicker">Na de pauze</div>
   <h2>Het proefexamen: oefenen, zonder punten</h2>
   <div class="rules compact">
-    <div><span><strong>54 vragen</strong> in 8 delen, over module 1 tot en met 9.</span></div>
-    <div><span><strong>60 minuten</strong>, in één keer.</span></div>
+    <div><span><strong>80 vragen</strong> in 8 delen, over module 1 tot en met 9.</span></div>
+    <div><span><strong>60 minuten</strong> in de les. Niet klaar? Maak het thuis af.</span></div>
     <div><span><strong>Alleen</strong>, zonder de cursus en zonder agent.</span></div>
     <div><span>Na het indienen: je score, en uitleg bij elke vraag.</span></div>
   </div>
@@ -763,7 +765,7 @@ medal.</pre>
       <li>Lees elke vraag tot het einde.</li>
       <li>Klaar? Dien in, en lees de uitleg.</li>
     </ul>
-    <div class="timerbox"><div class="clock" data-min="60">60:00</div><button class="no-print">Start de timer</button><div class="how">54 vragen · 8 delen</div></div>
+    <div class="timerbox"><div class="clock" data-min="60">60:00</div><button class="no-print">Start de timer</button><div class="how">80 vragen · 8 delen</div></div>
   </div>
 </section>
 

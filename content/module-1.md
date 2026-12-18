@@ -892,7 +892,7 @@ Belangrijkste regels:
 ## Veelgemaakte fouten
 
 - Denken dat ChatGPT hetzelfde is als AI. ChatGPT is een product. AI is veel breder, en achter één product zitten vaak meerdere modellen.
-- Denken dat het model je vorige gesprekken onthoudt. Elk nieuw gesprek begint leeg. Geef de belangrijke informatie opnieuw mee.
+- Denken dat het model je vorige gesprekken onthoudt. Een nieuw gesprek begint zonder je vorige berichten. Geef de belangrijke informatie opnieuw mee.
 - Een vraag stellen zonder de nodige context. Zonder je code kan het model alleen raden.
 - Doorwerken in een gesprek dat veel te lang is geworden. Start een nieuw gesprek als het model regels vergeet of meer fouten maakt.
 - Denken dat werkende code correcte code is. `is_valid_email("@.")` geeft `True`, ook al is `@.` geen e-mailadres. Test daarom ook ongewone input.
