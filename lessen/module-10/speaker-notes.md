@@ -15,7 +15,7 @@ Notes for the lecturer. Slides: [slides.html](slides.html). Slide numbers match 
 9. **10.9** Git, `AGENTS.md` and a task in steps: five commands; commit before an agent starts, read the diff after; the seven steps.
 10. **10.10** Working safely with agents, skills and MCP: read what you approve; when each part is in the context; no guarantee; a tool call; the dangerous combination.
 
-**The blocks differ from the usual 60/45/45.** You decided on a full hour for the practice exam, so the blocks are **50, 40 and 60 minutes**, with the two usual breaks of 15 minutes. Block 1 and 2 are rehearsal, block 3 is the exam.
+**The blocks differ from the usual 60/45/45.** You decided on a full hour for the practice exam, so the blocks are **50, 40 and 60 minutes**, with the two usual breaks of 15 minutes. Blocks 1 and 2 are rehearsal, block 3 is the exam.
 
 **Something to do every 10 minutes.** Every section ends with a "Vraag aan de klas" slide (`.qa`): a question on the left, the answer appears on the right with a click. Read the question aloud, give 20 to 30 seconds, ask one or two students, then click. Keep it short: one sentence of explanation per answer, and point at the section number so students know where to reread.
 
@@ -55,7 +55,7 @@ Notes for the lecturer. Slides: [slides.html](slides.html). Slide numbers match 
 
 Total 50 + 15 + 40 + 15 + 60 = 180 minutes. Block 3 has no slack: have students open the exam at the end of the second break, so the countdown starts on time.
 
-**Block 2 is full: skip three slides by default.** Block 2 has 32 slides in 40 minutes, and the exam after the break has no slack. Plan block 2 without slide 40 (three kinds of tests), slide 62 (when each part is in the context) and slide 64 (a tool call): the course page covers them in 10.6 and 10.10. Show them only if you are ahead of time.
+**Block 2 is full: skip three slides by default.** Block 2 has 33 slides in 40 minutes, and the exam after the break has no slack. Plan block 2 without slide 40 (three kinds of tests), slide 62 (when each part is in the context) and slide 64 (a tool call): the course page covers them in 10.6 and 10.10. Show them only if you are ahead of time.
 
 **Late anyway?** The exam keeps its full 60 minutes; cut in the rehearsal instead. In block 1: slide 4 (the five goals), slide 20 (edge cases and follow-up prompt) and slide 24 (the shortcomings table: say the five aloud). On a question slide, ask only the first question. Never cut the `statement` slides, slide 52 (the only slide on policy, disclosure and safe code) or the dangerous combination (65): they are the core of each section.
 
@@ -87,7 +87,7 @@ Total 50 + 15 + 40 + 15 + 60 = 180 minutes. Block 3 has no slack: have students 
 
 **12 · `is_valid_email`** (2 steps). The example from module 1. Ask first: what does the second line print? The code runs and gives `True` for `"@."`. Working code is not correct code.
 
-**13 · Five QC steps** (4 steps). Quality control is never optional for AI output. Step 4 is an attitude: AI output is unproven until QC shows otherwise.
+**13 · Five QC steps** (4 steps). Quality control is never optional for AI output. Rule 4 (third click) is an attitude: AI output is unproven until QC shows otherwise.
 
 **14 · Statement: you are responsible** (1 step). Not the tool. Business logic (how a price is calculated, which medal at which total) is decided by you or the owner, never by a model. If you cannot explain a piece of AI code to a fellow student, it is not ready. If asked "when is AI a good fit?": a clear, small task, output you can check quickly, standard patterns, limited consequences of a mistake (1.6).
 
@@ -161,13 +161,13 @@ Total 50 + 15 + 40 + 15 + 60 = 180 minutes. Block 3 has no slack: have students 
 
 **49 · Licences.** Read the table top to bottom. For Stack Overflow: a link to the source, and share what you make with it under the same licence (CC BY-SA).
 
-**50 · Statement: code on GitHub is not automatically open source** (1 step). No licence, no permission. Reading and learning from it is fine.
+**50 · Statement: code on GitHub is not automatically open source** (1 step). No licence, no permission. Reading and learning from it is fine. Copilot: with "Suggestions matching public code" on Block it hides such suggestions; on Allow it shows "Similar code found … View matches" with the licence (7.1).
 
 **51 · Privacy** (3 steps). The four GDPR principles as chips. Then the three rules: an agent reads every file in the folder you open, and `.gitignore` or "don't read this file" keeps nothing away from it; made-up data for tests, or anonymise real data (replace it with made-up data of the same form); code of a company can be confidential too.
 
 **52 · Policy, disclosure, safe code** (2 steps). Three cards, one per click. AI policy: apply it; if it says nothing about a situation, ask and write the answer down (7.3). Mentioning AI use: which tool, for what, what you checked and what not, in `README.md`, a commit message or a school assignment (7.4). Safe code: text from others goes on a page with `textContent`, never with `innerHTML`, because with `innerHTML` such text can run as code (7.5). Mention the checklist before sharing a project (licences, personal data, secrets, safe code, AI use, does it still work): an agent does the first round, you check every point, the owner decides on choices such as the project's licence. Keep this slide: it is the only one on these three topics, and the exam asks about all three.
 
-**53 · Question: is it allowed, what do you do?** (3 steps). A noncommercial licence, data minimisation, and code without a licence on a blog.
+**53 · Question: is it allowed, what do you do?** (3 steps). A noncommercial licence, data minimisation, and a missing LICENSE: the owner chooses (Test jezelf 10.8).
 
 **54 · Section 10.9.**
 
@@ -179,7 +179,7 @@ Total 50 + 15 + 40 + 15 + 60 = 180 minutes. Block 3 has no slack: have students 
 
 **58 · A task in seven steps.** One task, one branch, one chat. If the result is not good, throw the branch away. A merge conflict: you choose the version (Visual Studio Code has buttons for it), remove the markers, run the tests again, and finish the merge with a commit. Not sure? `git merge --abort` undoes the merge. If the conflict is about a quiz rule, the organiser decides (8.4). Learning with an agent: use it to understand code, never commit code you cannot explain.
 
-**59 · Question: what happens, is it allowed?** (3 steps). `git restore` (Test jezelf 10.9), no secret in `AGENTS.md`, no commit of code you cannot explain.
+**59 · Question: what happens, is it allowed?** (3 steps). `git restore` (Test jezelf 10.9), no secret in `AGENTS.md`, and throwing away a branch that is not good.
 
 **60 · Section 10.10.**
 
@@ -189,13 +189,13 @@ Total 50 + 15 + 40 + 15 + 60 = 180 minutes. Block 3 has no slack: have students 
 
 **63 · Statement: no guarantee** (1 step). The model can skip a sentence in `AGENTS.md` or a skill. What the agent must never do, you set in the agent harness.
 
-**64 · A tool call** (5 steps). The six steps of 9.4, the same as the ordering question in Test jezelf 10.10: the agent harness starts the server and asks for its tools; names and descriptions go into the context; the model chooses a tool and writes a tool call; you approve; the server runs it and returns text; that text goes into the context and the model answers. A vague description means the tool is not used. Test a server without an agent first, restart it after a change, never a secret in `.mcp.json`. Skipped by default (see the timing table); show it when ahead of time.
+**64 · A tool call** (6 steps). The six steps of 9.4, the same as the ordering question in Test jezelf 10.10: the agent harness starts the server and asks for its tools; names and descriptions go into the context; the model chooses a tool and writes a tool call; you approve; the server runs it and returns text; that text goes into the context and the model answers. A vague description means the tool is not used. Test a server without an agent first, restart it after a change, never a secret in `.mcp.json`. Skipped by default (see the timing table); show it when ahead of time.
 
 **65 · The dangerous combination** (3 steps). Private data, text from others, sending something out. Take one away and an instruction in someone else's text can no longer get your secret out. To check someone else's MCP server: who made it, which tools, how it starts (a fixed version, no `@latest`), secrets, where data goes, what the agent reads through it, which approval. Always Allow only for read-only tools you trust.
 
 **66 · Question: what do you do?** (3 steps). From Test jezelf 10.10 and the text: take one of the three away; Always Allow; "no problems found" is no proof.
 
-**67 · How the practice exam works.** 80 questions in 8 parts (A to H), on modules 1 to 9. About an hour and a half of work: 60 minutes in class, and whoever is not done finishes at home (it counts for nothing, and the file keeps their answers in the browser). Alone, without the course and without an agent: the point is to see what they know themselves. After submitting they see their score and an explanation per question with a section number. It counts for nothing. Some questions have several correct answers; the question says so. Say where they will find it (the Canvas page "Proefexamen", or the file `proefexamen.html` you shared), but ask them not to open it before block 3.
+**67 · How the practice exam works.** 80 questions in 8 parts (A to H), on modules 1 to 9. About an hour and a half of work: 60 minutes in class, and whoever is not done finishes at home (it counts for nothing, and the file keeps their answers in the browser). Alone, without the course and without an agent: the point is to see what they know themselves. After submitting they see their score and an explanation per question with a section number. Some questions have several correct answers; the question says so. Say where they will find it (the Canvas page "Proefexamen", or the file `proefexamen.html` you shared), but ask them not to open it before block 3.
 
 **68 · Break.** In the last minute, ask everyone to close Visual Studio Code and any chat with an agent, and to open the practice exam (in Canvas, or the downloaded `proefexamen.html` in Chrome or Edge) without starting.
 

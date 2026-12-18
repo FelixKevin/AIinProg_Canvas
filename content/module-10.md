@@ -589,7 +589,7 @@ Een fout aan een grens is vaak `>` waar `>=` moest staan. "Vanaf 35" en "tot en 
 **Tests beoordelen** (zie [6.3](./module-6.md#6_3)). Drie vragen bij elke test:
 
 1. Is ze **valide**? Ze controleert wat haar naam zegt, en ze faalt als de code fout is.
-2. Is ze **betrouwbaar**? Ze geeft altijd hetzelfde resultaat, zolang de code niet verandert.
+2. Is ze **betrouwbaar**? Ze geeft altijd hetzelfde resultaat, zolang de code niet verandert. Een test op data die verandert, zoals `data.js` of de datum van vandaag, is dat niet.
 3. Voegt ze iets toe? Ze controleert iets wat geen andere test controleert.
 
 En voor de hele reeks: is ze **volledig**? Dekt ze de groepen, de grenzen en de edge cases?

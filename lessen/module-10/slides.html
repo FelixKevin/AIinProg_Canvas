@@ -64,11 +64,11 @@
     <thead><tr><th>Doel</th><th>Herhaald in</th></tr></thead>
     <tbody>
       <tr><td>Basis: model, agent harness en context</td><td>10.1 · 10.2</td></tr>
-      <tr><td>1 · Code, documentatie en configuratie genereren, aanpassen en evalueren</td><td>10.3 · 10.4 · 10.7</td></tr>
-      <tr><td>2 · Gegenereerde code begrijpen, verbeteren en inpassen</td><td>10.4 · 10.5</td></tr>
+      <tr><td>1 · Code, documentatie en configuratie genereren, aanpassen en evalueren</td><td>10.3 · 10.4 · 10.7 · 10.9</td></tr>
+      <tr><td>2 · Gegenereerde code begrijpen, verbeteren en inpassen</td><td>10.2 · 10.4 · 10.5 · 10.9</td></tr>
       <tr><td>3 · Fouten en refactoring</td><td>10.6</td></tr>
       <tr><td>4 · Tests en testdata</td><td>10.6 · 10.7</td></tr>
-      <tr><td>5 · Verantwoord werken</td><td>10.8 · 10.10</td></tr>
+      <tr><td>5 · Verantwoord werken</td><td>10.4 · 10.8 · 10.10</td></tr>
       <tr><td>Een echt project: Git, <code>AGENTS.md</code></td><td>10.9</td></tr>
     </tbody>
   </table>
@@ -90,7 +90,7 @@
 
 <section class="slide">
   <div class="kicker">Het model schrijft tekst. De agent harness voert de tools uit.</div>
-  <h2>Model, agent harness en agent</h2>
+  <h2>Model, agent harness en agent doen elk iets anders</h2>
   <table class="t tight">
     <thead><tr><th></th><th>Wat het doet</th><th>Voorbeeld</th></tr></thead>
     <tbody>
@@ -178,7 +178,7 @@ True</pre>
   <h2>Vijf stappen voor je AI-output gebruikt</h2>
   <div class="rules compact">
     <div><span><strong>Verifieer:</strong> voer de code uit en test ze, ook als ze logisch lijkt.</span></div>
-    <div class="step"><span><strong>Analyseer de aannames:</strong> past het bij jouw situatie, en bij de scope?</span></div>
+    <div class="step"><span><strong>Analyseer de aannames:</strong> past het bij jouw situatie, en bleef het model binnen de scope?</span></div>
     <div class="step"><span><strong>Controleer de consistentie:</strong> namen, mappen, vaste patronen.</span></div>
     <div class="step"><span>AI-output is <strong>onbewezen</strong>, tot je QC het tegendeel aantoont.</span></div>
     <div class="step"><span>Werk in <strong>kleine stappen</strong>: genereer, test, integreer.</span></div>
@@ -231,7 +231,7 @@ Beperkingen: geen libraries. Verander geen andere functions.</div></div>
 
 <section class="slide">
   <div class="kicker">Kies de soort vraag</div>
-  <h2>Genereren, aanpassen of evalueren</h2>
+  <h2>Zeg welke soort vraag je stelt</h2>
   <table class="t tight">
     <thead><tr><th>Soort</th><th>Wat je vraagt</th><th>Waar je op let</th></tr></thead>
     <tbody>
@@ -391,7 +391,7 @@ console.<span class="f">log</span>(total);</pre>
   <div class="qa long">
     <div><span class="q">De variables heten <code>a</code> en <code>x</code>.</span><span class="a step">Leesbaarheid: kies namen die zeggen wat iets is.</span></div>
     <div><span class="q">Eén function berekent de scores, tekent het paneel en bewaart de data.</span><span class="a step">Structuur: een function doet één ding.</span></div>
-    <div><span class="q">Een review wil een Error bij een lege lijst. <code>AGENTS.md</code> zegt: <code>null</code>.</span><span class="a step">Je houdt <code>null</code>. Het voorstel past niet bij de afspraak van het project.</span></div>
+    <div><span class="q">Een review stelt voor om een Error te gooien bij een lege lijst. <code>AGENTS.md</code> zegt: <code>null</code>.</span><span class="a step">Je lost het probleem op met <code>null</code>. Het voorstel past niet bij de afspraak van het project.</span></div>
   </div>
 </section>
 
@@ -426,7 +426,7 @@ console.<span class="f">log</span>(total);</pre>
 <section class="slide statement">
   <div class="kicker">Een oplossing die de oorzaak niet aanpakt</div>
   <div class="big">De melding weg is niet de <em>fout</em> weg.</div>
-  <div class="after step"><code>if (!player.rounds) return 0;</code> laat de melding verdwijnen. De speler krijgt dan 0 punten, en de foute data blijft. Alleen juist als de regel van de quiz dat zegt.</div>
+  <div class="after step"><code>if (!player.rounds) return 0;</code> laat de melding verdwijnen. De speler krijgt dan 0 punten, en de foute data blijft. Dat is alleen juist als de regel van de quiz dat zegt.</div>
 </section>
 
 <section class="slide">
@@ -443,7 +443,7 @@ console.<span class="f">log</span>(total);</pre>
 
 <section class="slide">
   <div class="kicker">De code werkt, maar de kwaliteit kan beter</div>
-  <h2>Code smells en refactoring</h2>
+  <h2>Refactor met tests, in kleine stappen</h2>
   <div class="cols">
     <div>
       <div class="chips"><span class="chip">duplication</span><span class="chip">magic number</span><span class="chip">dead code</span></div>
@@ -573,14 +573,14 @@ medal.</pre>
   <div class="chips"><span class="chip">doelbinding</span><span class="chip">dataminimalisatie</span><span class="chip">niet langer dan nodig</span><span class="chip">goed beschermd</span></div>
   <ul class="mt">
     <li class="step">Een agent leest de bestanden in de map die je opent. <code>.gitignore</code> houdt niets weg.</li>
-    <li class="step">Tests: verzonnen gegevens. Echte nodig? Anonimiseer ze.</li>
+    <li class="step">Tests: verzonnen gegevens. Echte gegevens nodig? Anonimiseer ze.</li>
     <li class="step">Ook code kan vertrouwelijk zijn. Gebruik de tool en het account die het bedrijf toelaat.</li>
   </ul>
 </section>
 
 <section class="slide">
   <div class="kicker">Verantwoord werken</div>
-  <h2>Beleid, vermelding en veilige code</h2>
+  <h2>Volg het beleid, vermeld je AI-gebruik, schrijf veilige code</h2>
   <div class="cards c3">
     <div class="card"><h3>AI-beleid</h3>Pas het toe. Zegt het iets niet? Vraag het, en schrijf het antwoord op.</div>
     <div class="card step"><h3>AI-gebruik vermelden</h3>Welke tool, waarvoor, wat je controleerde en wat niet.</div>
@@ -594,7 +594,7 @@ medal.</pre>
   <div class="qa long">
     <div><span class="q">Je wil een app verkopen. Een library heeft de licentie PolyForm Noncommercial.</span><span class="a step">Niet overnemen: niet-commercieel laat geen product toe dat geld opbrengt.</span></div>
     <div><span class="q">Het scorebord bewaart de e-mailadressen van de spelers, maar gebruikt ze nergens.</span><span class="a step">Dataminimalisatie: bewaar alleen wat je echt nodig hebt.</span></div>
-    <div><span class="q">Op een blog staat een handige function, zonder licentie. Neem je ze over?</span><span class="a step">Nee: zonder licentie is er geen toestemming. Lezen en ervan leren mag wel.</span></div>
+    <div><span class="q">Het project van een vriend heeft geen LICENSE. Zet je er zelf een MIT-licentie in?</span><span class="a step">Nee. Meld het, met de mogelijkheden en je advies. De eigenaar kiest.</span></div>
   </div>
 </section>
 
@@ -628,7 +628,7 @@ medal.</pre>
 
 <section class="slide">
   <div class="kicker">AGENTS.md komt bij elk gesprek in de context</div>
-  <h2>Wat de agent niet uit de code kan afleiden</h2>
+  <h2>AGENTS.md zegt wat de agent niet uit de code kan afleiden</h2>
   <div class="cards c4 tight">
     <div class="card"><h3>De kaart</h3>welk bestand welke taak heeft</div>
     <div class="card"><h3>Commando's</h3>zoals de tests uitvoeren</div>
@@ -658,7 +658,7 @@ medal.</pre>
   <div class="qa long">
     <div><span class="q">Een agent paste <code>data.js</code> aan. Je typt <code>git restore data.js</code>.</span><span class="a step"><code>data.js</code> gaat terug naar de laatste commit. Wat de agent veranderde, is weg.</span></div>
     <div><span class="q">Hoort de API key van het project in <code>AGENTS.md</code>?</span><span class="a step">Nee. Een geheim hoort niet in Git, en niet in de context.</span></div>
-    <div><span class="q">Je kan code van de agent niet uitleggen. Maak je er een commit van?</span><span class="a step">Nee. Eerst uitleg vragen, en die testen.</span></div>
+    <div><span class="q">Het resultaat op je branch is niet goed. Wat doe je?</span><span class="a step">Gooi de branch weg. <code>main</code> blijft zoals hij was.</span></div>
   </div>
 </section>
 
@@ -715,7 +715,7 @@ medal.</pre>
 
 <section class="slide">
   <div class="kicker">Het grootste risico</div>
-  <h2>De gevaarlijke combinatie</h2>
+  <h2>Drie dingen samen maken een agent gevaarlijk</h2>
   <div class="cards c3">
     <div class="card"><span class="icon">🔒</span><h3>Privégegevens lezen</h3>je bestanden, je <code>.env</code></div>
     <div class="card step"><span class="icon">📨</span><h3>Tekst van anderen lezen</h3>een issue, een webpagina, een kaart in Trello</div>

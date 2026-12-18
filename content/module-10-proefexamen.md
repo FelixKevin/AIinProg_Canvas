@@ -25,7 +25,7 @@ De meeste vragen zijn situaties uit de praktijk: wat doe je, en waarom? Je kan z
 
 ## Zo maak je het proefexamen {#zo}
 
-- Reken op ongeveer anderhalf uur. In de les heb je een uur. Ben je dan niet klaar, maak het dan af op je eigen tempo.
+- Reken op ongeveer anderhalf uur. In de les heb je een uur. Ben je dan niet klaar, maak het dan af in je eigen tempo.
 - Werk alleen, zonder de cursus en zonder agent. Zo zie je wat je zelf kent.
 - Lees elke vraag tot het einde. Bij sommige vragen zijn meerdere antwoorden juist. Dat staat dan in de vraag.
 - Na het indienen zie je bij elke vraag of je antwoord juist is, met uitleg. De uitleg verwijst naar een sectie, bijvoorbeeld (zie 6.2). Lees die sectie opnieuw als je de vraag fout had.
@@ -170,12 +170,12 @@ Opties:
 Juist: C
 Feedback A: Door sycophancy krijg je vaak "ja". Test het zelf (zie 1.5).
 Feedback B: Werk in kleine stappen: eerst testen, dan integreren (zie 1.7).
-Feedback C: Juist. is_valid_email("@.") geeft ook True. Eén juist resultaat bewijst niet dat de code klopt: AI-output is onbewezen tot je het tegendeel toont (zie 1.7 en 2.6).
+Feedback C: Juist. is_valid_email("@.") geeft ook True. Eén juist resultaat bewijst niet dat de code klopt: AI-output is onbewezen tot je toont dat ze klopt (zie 1.7 en 2.6).
 Feedback D: Tests uit de code nemen de fouten van de code over (zie 6.1).
 
 Sectie: 1.2
 Type: meerkeuze
-Vraag: Je wil weten welke speler het vaakst goud haalde. Het archief heeft 2 135 regels. Welke aanpak geeft het betrouwbaarste antwoord? Kies één antwoord.
+Vraag: Je wil weten welke speler het vaakst goud haalde. Het archief van de quizclub heeft 2 135 regels. Welke aanpak geeft het betrouwbaarste antwoord? Kies één antwoord.
 Opties:
   A. De agent leest het hele archief, en telt zelf.
   B. Je kiest een groter model, en laat het zelf tellen.
@@ -295,7 +295,7 @@ Juist: A, C, E
 Feedback A: Juist. Scope creep (zie 3.5 en 1.5).
 Feedback B: Code van een model voert meestal uit. De fouten zitten vaker in wat de code doet (zie 3.5).
 Feedback C: Juist (zie 3.5).
-Feedback D: Veel fouten geven geen foutmelding, zoals de datum 03/04/2026 die maand 3 wordt. Daarom lees en test je kritisch (zie 3.5).
+Feedback D: Veel fouten geven geen foutmelding, zoals new Date("03/04/2026"), die maand 3 geeft in plaats van 4. Daarom lees en test je kritisch (zie 3.5).
 Feedback E: Juist. Een model kent een library zoals ze was tot zijn knowledge cutoff (zie 3.5).
 
 Sectie: 3.6
@@ -512,7 +512,7 @@ Sectie: 5.1
 Type: meerkeuze
 Vraag: Je pagina is leeg. In de console van je browser staat een TypeError. Je vraagt de agent wat er mis is, en hij vindt niets. Wat is de waarschijnlijkste reden? Kies één antwoord.
 Opties:
-  A. De agent mag uit veiligheid geen fouten in de browser zoeken.
+  A. De agent mag om veiligheidsredenen geen fouten in de browser zoeken.
   B. De melding verdwijnt zodra je de chat opent.
   C. De agent leest de console van je browser niet vanzelf.
   D. Het model is te klein om een TypeError te herkennen.
@@ -552,7 +552,7 @@ Feedback D: Dan verdwijnt het symptoom, maar de oorzaak blijft (zie 5.1).
 
 Sectie: 5.1
 Type: meerkeuze
-Vraag: Het paneel crasht, omdat één speler in data.js geen name heeft. Een agent zet in getLabel: if (player.name === undefined) { return ''; }. Het paneel toont nu een lege lijn, zonder melding. Wat is je oordeel? Kies één antwoord.
+Vraag: Het paneel crasht, omdat één speler in data.js geen veld name heeft. Een agent zet in getLabel: if (player.name === undefined) { return ''; }. Het paneel toont nu een lege lijn, zonder melding. Wat is je oordeel? Kies één antwoord.
 Opties:
   A. In orde: er staat geen foutmelding meer.
   B. In orde: een extra controle maakt code altijd beter.
@@ -670,7 +670,7 @@ Juist: B
 Feedback A: De lengte is niet het probleem, wel waar de verwachte waarde vandaan komt (zie 6.1).
 Feedback B: Juist. Haal de verwachte waarden uit de regels, zoals README.md, en zeg dat in je prompt (zie 6.1).
 Feedback C: Meer tests uit de code nemen dezelfde fout over (zie 6.1).
-Feedback D: De agent volgde de code. Net daarom slaagt de fout (zie 6.1).
+Feedback D: De agent volgde de code. Net daarom slagen de tests, met de fout erin (zie 6.1).
 
 Sectie: 6.3
 Type: meerkeuze
@@ -697,7 +697,7 @@ Opties:
 Juist: D
 Feedback A: Dan beslist de code de regel, en niemand koos die (zie 6.1).
 Feedback B: Redelijk is niet beslist. Wie de regels maakt, kiest (zie 6.1 en 1.6).
-Feedback C: Een gelijke stand komt in het echt voor. Ze hoort getest (zie 6.2).
+Feedback C: Een gelijke stand komt in het echt voor. Je test ze dus ook (zie 6.2).
 Feedback D: Juist. Bij het schrijven van tests merk je wat de regels niet zeggen. Wie de regels beslist, kiest. Dan schrijf je de test (zie 6.1).
 
 Sectie: 6.2
@@ -760,7 +760,7 @@ Opties:
   C. Ze is brittle.
   D. Ze voegt niets toe.
 Juist: A
-Feedback A: Juist. Een betrouwbare test geeft altijd hetzelfde resultaat, zolang de code niet verandert. Zo'n test heet flaky. Dat gebeurt vaak bij tests die afhangen van de tijd (zie 6.3).
+Feedback A: Juist. Een betrouwbare test geeft altijd hetzelfde resultaat, zolang de code niet verandert. Deze test hangt af van de datum van vandaag, zoals een test op data.js afhangt van de scores (zie 6.3).
 Feedback B: Valide gaat over wat ze controleert. Het probleem is dat het resultaat elke dag anders is (zie 6.3).
 Feedback C: Een brittle test faalt bij een verschuiving in de output, zoals een lijn in het paneel. Hier verandert de datum (zie 6.3).
 Feedback D: Dat zegt de vraag niet. Het probleem is dat het resultaat elke dag anders is (zie 6.3).
@@ -832,7 +832,7 @@ Juist: A
 Feedback A: Juist. Het commentaar beschrijft wat de code doet, met de fout erin. Documentatie die uit de code komt, neemt de fouten van de code over. Vergelijk elke bewering met de regels (zie 6.4 en 6.1).
 Feedback B: Het model beschreef de code, met de fout erin (zie 6.4).
 Feedback C: Dan klopt het commentaar, maar de fout in de code blijft verborgen (zie 6.4).
-Feedback D: De regels beslist de organisator, niet de code (zie 6.3).
+Feedback D: De organisator beslist de regels, niet de code (zie 6.1).
 
 Sectie: 6.5
 Type: meerkeuze
@@ -860,7 +860,7 @@ Juist: D
 Feedback A: Welke bestanden veranderden, toont Git al (zie 6.5).
 Feedback B: Dat zie je in de diff. Het waarom zie je er niet (zie 6.5).
 Feedback C: Het model ziet wat veranderde, niet waarom (zie 6.5).
-Feedback D: Juist. Een speler met 35 punten kreeg zilver. Na een lege regel volgt de uitleg: waarom, en wat er met de tests gebeurde. Dat weet alleen jij (zie 6.5).
+Feedback D: Juist. Bijvoorbeeld: een speler met 35 punten kreeg zilver. Na een lege regel volgt de uitleg: waarom, en wat er met de tests gebeurde. Dat weet alleen jij (zie 6.5).
 
 Sectie: 7.1
 Type: meerkeuze
@@ -1153,7 +1153,7 @@ Opties:
   C. Het model onthoudt de issues, en gebruikt ze in andere projecten.
   D. De MCP server van GitHub stuurt .env vanzelf mee naar GitHub.
 Juist: A
-Feedback A: Juist. Privégegevens, tekst van anderen en iets naar buiten sturen, alle drie tegelijk. Haal er één weg: goedkeuring vragen voor reacties, of geen .env in je map (zie 9.8).
+Feedback A: Juist. Hier zijn alle drie er tegelijk: privégegevens (.env), tekst van anderen (de issues) en iets naar buiten sturen (een reactie). Haal er één weg: goedkeuring vragen voor reacties, of geen .env in je map (zie 9.8).
 Feedback B: Een paar issues passen in de context. Het gevaar is wat erin staat (zie 9.8).
 Feedback C: Een model onthoudt niets tussen gesprekken (zie 1.4).
 Feedback D: De server stuurt alleen wat de agent hem vraagt te sturen (zie 9.8).
