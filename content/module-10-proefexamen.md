@@ -3,7 +3,7 @@ module: 10
 order: 2
 tocMode: page
 tocLabel: Proefexamen
-published: false
+published: true
 ---
 
 # Proefexamen

@@ -2,7 +2,7 @@
 module: 10
 order: 1
 moduleTitle: "10: Herhaling"
-published: false
+published: true
 ---
 
 # Module 10: Herhaling
