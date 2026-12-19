@@ -30,6 +30,7 @@ The course **AI in Programming (PRG1)** for first-year associate-degree students
 | `opdrachten/module-N/` | Canvas assignment material: a fill-in `.docx` for the exercises, an `opdracht-module-N.html` description and, where exercises need code, starter files (`starter/` plus a zip of it). Never published by `sync.js`; the teacher uploads or pastes it into Canvas. See [opdrachten/README.md](opdrachten/README.md). |
 | `opdrachten/startgids/` | Setup guide for students (Visual Studio Code with GitHub Copilot): HTML source and the PDF that is shared on Canvas. |
 | `lessen/module-N/` | Lecture material: `slides.html` (+ `slides.pdf` for students), `speaker-notes.md`, browser demos in `demos/`, prepared projects for live demos in `live/`. `lessen/shared/` holds the slide engine, demo styles and fonts. Never published by `sync.js`. See [lessen/README.md](lessen/README.md). |
+| `evaluation/incidents/` | One file per incident: something that went wrong with material that was already in use or published (an external service that stopped working, an exercise that could not be done, wording students could not follow). Front matter for a later evaluation pipeline. Never published. See [evaluation/README.md](evaluation/README.md). |
 | `sync.js`, `lib/` | The generator (render, quizzes, images, Canvas client) |
 | `course.config.json` | Canvas URL, course id, quiz settings, block logos |
 | `template.html`, `css/`, `theme/` | Page template and styling |
