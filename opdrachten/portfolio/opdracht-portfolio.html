@@ -3,7 +3,7 @@
 <p>Je docent beoordeelt twee dingen: <strong>wat je maakte</strong>, en <strong>hoe je werkte</strong>. Hoe je werkte, ziet je docent in je Git-geschiedenis en in je werklog. Een mooie app met drie commits en zonder werklog haalt geen voldoende.</p>
 <p>Je mag AI gebruiken, en dat is ook de bedoeling van deze cursus. De regels van de school blijven gelden. Op de mondelinge evaluatie leg je je project uit zonder internet en zonder AI.</p>
 
-<h3>Wat telt dit project mee?</h3>
+<h3>Hoeveel telt dit project mee?</h3>
 <p>Je eindcijfer voor AI in Programming heeft drie delen:</p>
 <ul>
   <li>de oefeningen die je tijdens de cursus indiende: 35 %;</li>
@@ -11,7 +11,7 @@
   <li>de mondelinge evaluatie in januari, waar je je werk uitlegt: 30 %.</li>
 </ul>
 <p>De oefeningen en dit project vormen samen je portfolio (70 %).</p>
-<p>Je hebt de kerstvakantie om het te bouwen: ongeveer twee weken. Spreid je werk over die twee weken.</p>
+<p>Je hebt de kerstvakantie om het te bouwen: ongeveer twee weken.</p>
 
 <h3>Taal van je project</h3>
 <p>Je code, je documentatie en je commit messages mag je in het Engels schrijven, en dat heeft de voorkeur. De meeste modellen werken in het Engels iets beter en preciezer, zeker voor code. Daarom zijn ook de termen uit deze cursus meestal Engels. En een project in het Engels toon je makkelijker aan een werkgever.</p>
@@ -40,24 +40,29 @@
 <h3>Wat je app minstens doet</h3>
 <p>Elke app, wat het onderwerp ook is, doet deze zeven dingen.</p>
 <ol>
-  <li><strong>Business logic.</strong> Minstens drie regels uit je specificatie, zoals een prijs, een score of een planning (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-1-wat-ai-is-en-vooral-wat-niet#1_7">1.7</a>). De regels staan in een eigen bestand, los van de code die het scherm tekent. Elke regel heeft tests.</li>
-  <li><strong>Gegevens beheren.</strong> De gebruiker kan iets toevoegen, bekijken, aanpassen en verwijderen (CRUD, zie <a href="https://canvas.ehb.be/courses/48518/pages/module-1-wat-ai-is-en-vooral-wat-niet#1_6">1.6</a>).</li>
-  <li><strong>Gegevens bewaren.</strong> Herlaadt de gebruiker de pagina, dan zijn zijn gegevens er nog, bijvoorbeeld met <code>localStorage</code>.</li>
+  <li><strong>Business logic.</strong> Minstens drie regels uit je specificatie, zoals een prijs, een score of een planning (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-1-wat-ai-is-en-vooral-wat-niet#1_6">1.6</a>). De regels staan in een eigen bestand, los van de code die het scherm tekent. Elke regel heeft tests.</li>
+  <li><strong>Gegevens beheren.</strong> De gebruiker kan iets toevoegen, bekijken, aanpassen en verwijderen (CRUD, zie <a href="https://canvas.ehb.be/courses/48518/pages/module-1-wat-ai-is-en-vooral-wat-niet#1_6">1.6</a>). In een spel kan dat bijvoorbeeld een speler, een level of een highscore zijn.</li>
+  <li><strong>Gegevens bewaren.</strong> Herlaadt de gebruiker de pagina, dan zijn zijn gegevens er nog. Dat kan bijvoorbeeld met <code>localStorage</code>: een plaats in de browser waar je pagina gegevens bewaart. Opent iemand je app voor de eerste keer, dan toont ze voorbeeldgegevens, zodat je docent meteen ziet wat ze doet.</li>
   <li><strong>Invoer controleren.</strong> De app controleert elke invoer in de browser. Lege of foute invoer geeft een duidelijke melding. De app loopt niet vast.</li>
-  <li><strong>Tekst van de gebruiker veilig tonen.</strong> Tekst die de gebruiker typt, zet je op de pagina met <code>textContent</code>, niet met <code>innerHTML</code> (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-7-licenties-privacy-en-verantwoordelijkheid#7_5">7.5</a>).</li>
+  <li><strong>Tekst van de gebruiker veilig tonen.</strong> Tekst die de gebruiker typt, zet je op de pagina met <code>textContent</code>, niet met <code>innerHTML</code> (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-7-licenties-privacy-en-verantwoordelijkheid#7_5">7.5</a>). Gebruik je React of Vue, dan toon je tekst met <code>{tekst}</code> of <code>{{ tekst }}</code>, niet met <code>dangerouslySetInnerHTML</code> of <code>v-html</code>.</li>
   <li><strong>Werkt overal.</strong> De pagina past zich aan de breedte van het scherm aan. Je test ze in minstens twee browsers, zoals Chrome en Firefox, en op een echte gsm.</li>
   <li><strong>Het sterke punt.</strong> Je beschrijft het in je <code>README.md</code>, bij het doel van je project.</li>
 </ol>
 
 <h3>Technische regels</h3>
 <ul>
-  <li><strong>HTML, CSS en JavaScript.</strong> Een framework zoals React of Vue mag. Zonder framework is ook goed.</li>
+  <li><strong>HTML, CSS en JavaScript.</strong> Een framework zoals React of Vue mag. Zonder framework is ook goed. <strong>Tip:</strong> React en Vue zagen we niet in de lessen, maar ze zijn krachtig. Met één commando maak je een nieuw project met een vaste structuur, en daarop bouw je verder. Hoe je begint, staat in de documentatie: <a href="https://react.dev/learn/build-a-react-app-from-scratch">React</a> en <a href="https://vuejs.org/guide/quick-start">Vue</a>.</li>
   <li><strong>Libraries mogen</strong>, bijvoorbeeld three.js, p5.js, Chart.js of Tailwind CSS. Voorwaarde: je leest de licentie, ze laat je gebruik toe, en je zet de library met haar licentie in je <code>README.md</code> (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-7-licenties-privacy-en-verantwoordelijkheid#7_1">7.1</a>). Hetzelfde geldt voor afbeeldingen, fonts, geluiden en 3D-modellen. Maakte je ze met AI, vermeld dat dan ook.</li>
-  <li><strong>Geen server en geen database.</strong> Je app bewaart haar gegevens in de browser, of leest ze uit bestanden in je project, zoals een JSON-bestand. Heeft je app een back end nodig, bijvoorbeeld om een afspraak te boeken? Simuleer die dan met lokale bestanden, alsof het werkt.</li>
+  <li><strong>Alles draait in de browser.</strong> In deze cursus leerde je geen back end en geen database. Daarom mag je logica die in een echte app op een server hoort, zoals een prijs berekenen of een boeking controleren, in de browser laten draaien. Gegevens bewaar je met <code>localStorage</code> of in een JSON-bestand in je project. Moet je app iets opslaan, zoals een afspraak? Simuleer dat dan zo, alsof het werkt. Om je app te openen tijdens het bouwen gebruik je de extensie Live Server, of <code>npm run dev</code> bij React of Vue. Zet in je <code>README.md</code> hoe je je app start.</li>
   <li><strong>Geen API keys in je project.</strong> Alles wat in de browser draait, kan iedereen lezen, ook een key (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-3-code-genereren#3_6">3.6</a>).</li>
   <li><strong>Geen persoonsgegevens.</strong> Ook voor een echte zaak of club gebruik je alleen verzonnen gegevens van klanten, leden en spelers. Wat de zaak of club zelf toont, zoals haar naam en openingsuren, mag met toestemming. Niets in je project mag onder de GDPR vallen (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-7-licenties-privacy-en-verantwoordelijkheid#7_2">7.2</a>).</li>
-  <li><strong>Je app staat online</strong>, bijvoorbeeld op GitHub Pages. Zet de link bovenaan in je <code>README.md</code>.</li>
+  <li><strong>Je app staat online</strong>, bijvoorbeeld op GitHub Pages of Netlify. Hoe je dat doet, zoek je zelf uit, bijvoorbeeld met een tutorial. GitHub Pages is de eenvoudigste weg: je zet het aan in de instellingen van je repository. Gebruik je een framework, dan moet je app eerst gebouwd worden voor ze online kan. Een agent kan je helpen om dat juist in te stellen. Controleer daarna zelf of de online versie werkt. Zet de link bovenaan in je <code>README.md</code>.</li>
   <li><strong>Iemand anders kan je project starten</strong> met de stappen in je <code>README.md</code>.</li>
+</ul>
+<p><strong>Let op: zo is je app een demo, geen echt product.</strong> Een gebruiker kan in de browser alles aanpassen: een prijs, een controle, de gegevens in <code>localStorage</code>. In een echte app controleert een server dat opnieuw.</p>
+<ul>
+  <li><strong>Voor deze opdracht lever je je app zo in.</strong> Dat is de bedoeling.</li>
+  <li><strong>Voor een echte klant lever je ze niet zo op</strong>, als de app logica heeft die niemand mag kunnen aanpassen, zoals prijzen, betalingen of boekingen. Dat is gevaarlijk. Eerst refactor je de app: die logica en die gegevens verhuizen naar een beveiligde server met een back end. Pas dan lever je ze op. Een eenvoudige app zonder zulke logica kan je wel zo opleveren.</li>
 </ul>
 
 <h3>Wat je uit de cursus toepast</h3>
@@ -74,12 +79,12 @@
     </tr>
     <tr>
       <td><a href="https://canvas.ehb.be/courses/48518/pages/module-2-prompts-en-context">2</a>: prompts</td>
-      <td>Je schrijft eerst een specificatie. Je prompts hebben context, input, output en beperkingen, met edge cases (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-2-prompts-en-context#2_3">2.3</a> en <a href="https://canvas.ehb.be/courses/48518/pages/module-2-prompts-en-context#2_6">2.6</a>). In je werklog staat minstens één prompt van elk soort: genereren, aanpassen en evalueren (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-2-prompts-en-context#2_5">2.5</a>).</td>
+      <td>Je schrijft eerst een specificatie. Je belangrijkste prompts hebben context, input, output en beperkingen, met edge cases (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-2-prompts-en-context#2_3">2.3</a> en <a href="https://canvas.ehb.be/courses/48518/pages/module-2-prompts-en-context#2_6">2.6</a>). In je werklog staat minstens één prompt van elk soort: genereren, aanpassen en evalueren (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-2-prompts-en-context#2_5">2.5</a>).</td>
       <td><code>docs/specificatie.md</code>, werklog</td>
     </tr>
     <tr>
       <td><a href="https://canvas.ehb.be/courses/48518/pages/module-3-code-genereren">3</a>: code genereren</td>
-      <td>Je eerste versie komt uit één precieze prompt. Daarna verbeter je met feedbackpunten: één punt per prompt (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-3-code-genereren#3_3">3.3</a>). Elk bestand heeft één taak (separation of concerns, zie <a href="https://canvas.ehb.be/courses/48518/pages/module-3-code-genereren#3_4">3.4</a>). Je <code>.gitignore</code> is in orde (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-3-code-genereren#3_6">3.6</a>).</td>
+      <td>De eerste versie van elke feature komt uit één precieze prompt. Daarna verbeter je met feedbackpunten: één punt per prompt (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-3-code-genereren#3_3">3.3</a>). Elk bestand heeft één taak (separation of concerns, zie <a href="https://canvas.ehb.be/courses/48518/pages/module-3-code-genereren#3_4">3.4</a>). Je <code>.gitignore</code> is in orde (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-3-code-genereren#3_6">3.6</a>).</td>
       <td>werklog, je mappen en bestanden, <code>.gitignore</code></td>
     </tr>
     <tr>
@@ -94,7 +99,7 @@
     </tr>
     <tr>
       <td><a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai">6</a>: tests en documentatie</td>
-      <td>Je tests gebruiken <code>node:test</code>, Vitest of Jest, en je voert ze uit met één commando. De verwachte waarden komen uit je specificatie, niet uit de code. Per regel test je de groepen, de twee kanten van elke grens en de edge cases (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_1">6.1</a> en <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_2">6.2</a>). Je hebt minstens drie decision records. Elk commando in je <code>README.md</code> heb je zelf uitgevoerd (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_4">6.4</a>).</td>
+      <td>Je kiest zelf hoe je test: met een eigen <code>check</code> zoals in de cursus, of met een bestaand test framework zoals <code>node:test</code>, Vitest of Jest. Je voert de tests uit met één commando. In je <code>README.md</code> staat hoe je test en welk commando je gebruikt. De verwachte waarden komen uit je specificatie, niet uit de code. Per regel test je de groepen, de twee kanten van elke grens en de edge cases (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_1">6.1</a> en <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_2">6.2</a>). Je hebt minstens drie decision records. Elk commando in je <code>README.md</code> heb je zelf uitgevoerd (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_4">6.4</a>).</td>
       <td>tests, <code>docs/beslissingen/</code>, <code>README.md</code></td>
     </tr>
     <tr>
@@ -104,13 +109,13 @@
     </tr>
     <tr>
       <td><a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow">8</a>: workflow</td>
-      <td>Elke feature volgt de stappen van <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_4">8.4</a>: de beslissing opschrijven, een plan vragen, tests en code laten schrijven, controleren, een commit maken en pushen. Een branch is niet verplicht (zie "Git" hieronder). Eén taak, één gesprek (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_3">8.3</a>). Je houdt <code>AGENTS.md</code> bij: maakt de agent twee keer dezelfde fout, dan voeg je een regel toe (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_2">8.2</a>). Je test je documentatie met een nieuw gesprek, als nieuwe collega. Je permissions staan zo dat je elke wijziging leest (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_5">8.5</a>).</td>
+      <td>Elke feature volgt de stappen van <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_4">8.4</a>: de beslissing opschrijven, een plan vragen, tests en code laten schrijven, controleren, een commit maken en pushen. Een branch is niet verplicht (zie "Git" hieronder). Eén taak, één gesprek (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_3">8.3</a>). Je houdt <code>AGENTS.md</code> bij: maakt de agent twee keer dezelfde fout, dan voeg je een regel toe (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_2">8.2</a>). Je test je documentatie met een nieuw gesprek, als nieuwe collega (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_2">8.2</a>). Je permissions staan zo dat je elke wijziging leest (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_5">8.5</a>).</td>
       <td>Git-geschiedenis, de geschiedenis van <code>AGENTS.md</code>, werklog</td>
     </tr>
     <tr>
       <td><a href="https://canvas.ehb.be/courses/48518/pages/module-9-je-agent-harness-uitbreiden">9</a>: je agent harness uitbreiden</td>
       <td>Je maakt minstens één eigen skill voor een taak die je vaak doet, bijvoorbeeld een controle voor elke commit, of een decision record schrijven (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-9-je-agent-harness-uitbreiden#9_3">9.3</a>). Je test ze in een nieuw gesprek. Op het einde laat je een agent zoeken naar zwakke plekken in je code, en je kijkt elk punt zelf na (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-9-je-agent-harness-uitbreiden#9_8">9.8</a>). Extra: je plant je taken op een kanban board in Trello (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-9-je-agent-harness-uitbreiden#9_7">9.7</a>).</td>
-      <td><code>.github/skills/</code>, werklog</td>
+      <td><code>.github/skills/</code> (of de map die je agent harness gebruikt), werklog</td>
     </tr>
   </tbody>
 </table>
@@ -129,13 +134,13 @@
     <tr><td>je code</td><td>Eén taak per bestand. De business logic staat apart.</td></tr>
     <tr><td>je tests</td><td>De tests van je business logic.</td></tr>
     <tr><td><code>docs/specificatie.md</code></td><td>Wat je app moet doen, met de regels, voorbeelden en edge cases. Je begint ze voor de code, en past ze aan als je iets nieuws beslist.</td></tr>
-    <tr><td><code>docs/beslissingen/</code></td><td>Minstens drie decision records, één bestand per beslissing (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_4">6.4</a>).</td></tr>
-    <tr><td><code>.github/skills/</code></td><td>Je eigen skill of skills.</td></tr>
+    <tr><td><code>docs/beslissingen/</code></td><td>Minstens drie decision records, één bestand per beslissing (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_4">6.4</a>). Eén ervan gaat over de keuze dat alles in de browser draait: waarom, wat dat betekent (een gebruiker kan prijzen en controles aanpassen, en de gegevens staan maar op één toestel), en welke delen van je code in een echte app naar een back end moeten.</td></tr>
+    <tr><td><code>.github/skills/</code></td><td>Je eigen skill of skills. Een andere agent harness gebruikt soms een andere map (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-9-je-agent-harness-uitbreiden#9_1">9.1</a>).</td></tr>
   </tbody>
 </table>
 
 <h3>Het werklog</h3>
-<p>Naast je project hou je een <strong>werklog</strong> bij, in een apart invulbestand: <a href="[LINK NAAR HET INVULBESTAND]">werklog-portfolio-invulbestand.docx</a>. Je levert het in als <code>.docx</code> of <code>.pdf</code>. <strong>Hou het buiten je projectmap</strong>, en schrijf het zelf, niet met een agent. Zo ziet je docent in je eigen woorden hoe je werkte.</p>
+<p>Naast je project hou je een <strong>werklog</strong> bij, in een apart invulbestand: <a href="https://canvas.ehb.be/courses/48518/files/4340028">werklog-portfolio-invulbestand.docx</a>. Je levert het in als <code>.docx</code> of <code>.pdf</code>. <strong>Hou het buiten je projectmap</strong>, en schrijf het zelf, niet met een agent. Zo ziet je docent in je eigen woorden hoe je werkte.</p>
 <p>Bovenaan in het invulbestand zet je je naam, de naam van je project, de link naar je repository op GitHub, de link naar de online versie en het doel van je project. Daarna vul je voor elke werksessie een tabel in:</p>
 <ul>
   <li>de datum, en wanneer je begon en stopte;</li>
@@ -159,10 +164,11 @@ specificatie.
 Misliep: de prijzen werden afgerond op hele euro's, de specificatie
 zegt centen. Eerst een test met 19,99 geschreven, ze zien falen, en
 dan de aanpassing gevraagd.</code></pre>
+<p>Ook de dingen uit "Wat je uit de cursus toepast" die in je werklog horen, schrijf je in de sessie waarin je ze deed: een prompt die genereert, aanpast of evalueert, de review met je oordeel per punt, de fout die je volledig uitwerkte, en de controle op zwakke plekken.</p>
 <p>Schrijf gerust meer: wat je probeerde, waarom je iets weggooide, een screenshot. Dat helpt je docent. Een werklog met weinig erin is een probleem: dan lijkt het alsof een agent het project bouwde en jij alleen keek.</p>
 
 <h3>Zo werk je: in fasen en werkpakketten</h3>
-<p>Begin klein, en bouw stap voor stap verder. Werk op minstens zes verschillende dagen, gespreid over de vakantie.</p>
+<p>Begin klein, en bouw stap voor stap verder.</p>
 <p>Deel je werk op in <strong>werkpakketten</strong>. Een werkpakket is één afgebakende taak: je zegt vooraf wat erbij hoort en wat niet, je werkt het af in één gesprek, je controleert het, en je maakt een commit. Bijvoorbeeld: "de navigatie tussen de pagina's", "de kleuren en de fonts", "de prijs berekenen". Vraag nooit je hele app in één keer.</p>
 <p>De fasen lopen in elkaar over: je hoeft een fase niet helemaal af te hebben voor je aan de volgende begint.</p>
 <ol>
@@ -175,12 +181,25 @@ dan de aanpassing gevraagd.</code></pre>
   <li><strong>Werk af.</strong> Test je app grondig in verschillende browsers en op een gsm, en los op wat niet werkt. Laat een agent je code reviewen en zoeken naar zwakke plekken, en kijk elk punt zelf na. Loop de checklist uit 7.5 af, en kijk na of de sectie AI-gebruik klopt. Test je documentatie met een nieuw gesprek. Oefen de uitleg van je project (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_6">8.6</a>).</li>
 </ol>
 
+<h3>Iets bouwen wat je nog niet kent</h3>
+<p>Je komt in dit project zeker dingen tegen die je nog niet zag of niet begrijpt: een library, een framework, een effect, of een deel waarvan je niet weet hoe je het bouwt. Dat is normaal, en het is de bedoeling. Deze opdracht haalt je soms uit je comfortzone. Je gebruikt AI dan niet alleen om code te schrijven, maar ook om te leren.</p>
+<p>Zo pak je het aan:</p>
+<ol>
+  <li><strong>Vraag eerst uitleg.</strong> "Verander nog niets. Leg uit wat dit is, en hoe het in mijn project zou passen."</li>
+  <li><strong>Vraag mogelijkheden.</strong> "Geef twee of drie manieren om dit te bouwen, met de voor- en nadelen voor mijn project."</li>
+  <li><strong>Kies zelf.</strong> Vergelijk de mogelijkheden met criteria die voor jouw project tellen (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-4-code-begrijpen-reviewen-en-verbeteren#4_5">4.5</a>). Is het een belangrijke keuze, schrijf ze dan op in een decision record.</li>
+  <li><strong>Controleer wat je leerde.</strong> Voorspel wat de code doet, en kijk of het klopt. Leg je eigen uitleg voor aan de agent, en vraag wat eraan fout is: een model geeft je graag gelijk. Kijk ook in de officiële documentatie (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-8-ai-in-je-dagelijkse-workflow#8_6">8.6</a>).</li>
+  <li><strong>Bouw het dan</strong>, als een werkpakket, zoals elke andere feature.</li>
+</ol>
+<p>Een werksessie mag ook alleen uit vragen en uitzoeken bestaan. Zet ze in je werklog zoals elke andere sessie: wat je wou weten, welke mogelijkheden de agent gaf, welke je koos en waarom, en hoe je controleerde dat het klopt. Ook dat toont hoe je werkt.</p>
+<p>Begrijp je iets nog niet, vraag het dan opnieuw, op een andere manier: met een voorbeeld, of stap voor stap. En maak geen commit van code die je niet kan uitleggen.</p>
+
 <h3>Git</h3>
 <p>Je docent leest je Git-geschiedenis. Ze is een van de belangrijkste delen van je beoordeling.</p>
 <ul>
   <li>Je repository staat op GitHub vanaf de eerste dag, en is openbaar. Push na elke werksessie naar GitHub, zodat je geschiedenis er altijd staat.</li>
-  <li>Maak kleine commits: één wijziging per commit, gespreid over de dagen dat je werkte.</li>
-  <li>Een commit message zegt wat er veranderde en waarom (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_5">6.5</a>). Maakte een agent een deel van de wijziging, zet dat erbij, met wat je controleerde.</li>
+  <li>Maak kleine commits: één wijziging per commit.</li>
+  <li>Een commit message zegt wat er veranderde en waarom (zie <a href="https://canvas.ehb.be/courses/48518/pages/module-6-tests-en-documentatie-met-ai#6_5">6.5</a>). Maakte een agent een deel van de wijziging, zet dat erbij, met wat je controleerde en wat niet.</li>
   <li>Maak geen commit van code die je niet kan uitleggen.</li>
   <li>Niet in Git: <code>node_modules/</code>, <code>.env</code>, geheimen, persoonsgegevens.</li>
 </ul>
@@ -191,20 +210,21 @@ dan de aanpassing gevraagd.</code></pre>
 The specification says prices are in cents. calculatePrice rounded
 to whole euros. A test with 19.99 failed before the fix.
 
-AI: fix suggested by GitHub Copilot. Checked: all tests pass,
-diff read, three prices checked in the browser.</code></pre>
+AI: fix suggested by GitHub Copilot (model Auto). Checked: all
+tests pass, diff read, three prices checked in the browser.
+Not checked: prices with a discount code.</code></pre>
 <p>Wat je docent niet wil zien: alles in een paar grote commits op het einde, commit messages zoals "update" of "fix", en een geschiedenis die je achteraf herschreef.</p>
 
 <h3>Als je AI credits op zijn</h3>
 <p>Je tegoed in GitHub Copilot is beperkt. Is het op, dan werk je verder met een andere agent harness. Deze kan je gratis gebruiken:</p>
 <ul>
-  <li><strong>Codex</strong> (OpenAI) en <strong>Antigravity</strong> (Google): zoek ze in de Extensions van Visual Studio Code. Je meldt je aan met een gratis account.</li>
+  <li><strong>Codex</strong> (OpenAI) en <strong>Antigravity</strong> (Google): zoek ze in de Extensions van Visual Studio Code. Je meldt je aan met een gratis account: voor Codex een ChatGPT-account, voor Antigravity een Google-account.</li>
   <li><strong>OpenCode</strong>: een agent harness in de terminal, met enkele gratis modellen. Installeer het met de stappen op <a href="https://opencode.ai/docs">opencode.ai/docs</a>. Kies het sterkste gratis model dat je kan gebruiken. Een goede keuze is DeepSeek V4.1 Flash, als het gratis beschikbaar is.</li>
 </ul>
 <p>Zoek op welk instructiebestand je agent harness leest. Codex leest bijvoorbeeld <code>AGENTS.md</code>, Claude Code leest <code>CLAUDE.md</code> (zie de startgids). Zet in je werklog wanneer je van agent harness of model wisselde. Geen credits meer is geen reden om te laat in te dienen.</p>
 
 <h3>De mondelinge evaluatie</h3>
-<p>Op de mondelinge evaluatie wijst je docent naar delen van je project, en stelt hij vragen over de structuur en je keuzes. Je krijgt geen vragen over elke regel code. Je antwoordt zonder internet en zonder AI, met de juiste termen. Voorbeelden:</p>
+<p>Op de mondelinge evaluatie wijst je docent naar delen van je project, en krijg je vragen over de structuur en je keuzes. Je krijgt geen vragen over elke regel code. Je antwoordt zonder internet en zonder AI, met de juiste termen. Voorbeelden:</p>
 <ul>
   <li>Welke taak heeft dit bestand? Welke bestanden gebruiken het?</li>
   <li>Wat doet deze function? Wie roept ze op, en wat geeft ze terug?</li>
@@ -227,7 +247,7 @@ diff read, three prices checked in the browser.</code></pre>
     <tr><td>Structuur en codekwaliteit</td><td>Eén taak per bestand, business logic apart, goede namen, geen dode code. Leesbaar en onderhoudbaar. Minstens één refactoring.</td><td>2, 3</td><td>15 %</td></tr>
     <tr><td>Tests</td><td>Tests voor elke regel uit de specificatie, met grenswaarden en edge cases. Een regression test voor een opgeloste fout.</td><td>3, 4</td><td>10 %</td></tr>
     <tr><td>Documentatie</td><td><code>README.md</code> met de kaart en de bronnen, <code>AGENTS.md</code>, de specificatie en de decision records zijn volledig en kloppen met de code.</td><td>1</td><td>15 %</td></tr>
-    <tr><td>Werkwijze</td><td>De punten uit "Wat je uit de cursus toepast". Een Git-geschiedenis met kleine commits, gespreid over de vakantie. Een volledig werklog.</td><td>1 tot 5</td><td>25 %</td></tr>
+    <tr><td>Werkwijze</td><td>De punten uit "Wat je uit de cursus toepast". Een Git-geschiedenis met kleine commits, die toont dat je stap voor stap werkte. Een volledig werklog.</td><td>1 tot 5</td><td>25 %</td></tr>
     <tr><td>Verantwoord werken</td><td>Licenties, geen persoonsgegevens of geheimen, AI-gebruik correct vermeld, de checklist uit 7.5.</td><td>5</td><td>10 %</td></tr>
   </tbody>
 </table>
